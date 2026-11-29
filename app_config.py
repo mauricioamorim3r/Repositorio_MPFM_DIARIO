@@ -27,10 +27,12 @@ STARTUP_BACKUP_ENABLED: bool = os.getenv("MPFM_STARTUP_BACKUP", "false").lower()
 DAILY_BACKUP_ENABLED: bool = os.getenv("MPFM_DAILY_BACKUP", "true").lower() not in {"0", "false", "no", "off"}
 BACKUP_DB_RETENTION: int = max(1, int(os.getenv("MPFM_BACKUP_DB_RETENTION", "7")))
 BACKUP_ZIP_RETENTION: int = max(1, int(os.getenv("MPFM_BACKUP_ZIP_RETENTION", "4")))
+STARTUP_HEALTH_ENABLED: bool = os.getenv("MPFM_STARTUP_HEALTH", "true").lower() not in {"0", "false", "no", "off"}
+STARTUP_LLM_PROBE_ENABLED: bool = os.getenv("MPFM_STARTUP_LLM_PROBE", "true").lower() not in {"0", "false", "no", "off"}
 
 APP_TITLE = "MPFM Manager"
 APP_VERSION = "4.1"
-DEFAULT_HOST = os.getenv("MPFM_HOST", "0.0.0.0")
+DEFAULT_HOST = os.getenv("MPFM_HOST", "127.0.0.1")
 DEFAULT_PORT = int(os.getenv("MPFM_PORT", "8765"))
 PUBLIC_BASE_URL = os.getenv("MPFM_PUBLIC_BASE_URL", f"http://localhost:{DEFAULT_PORT}")
 
@@ -68,13 +70,8 @@ ANTHROPIC_MODEL: str = os.getenv("ANTHROPIC_MODEL", "claude-3-5-sonnet-20241022"
 
 # --- Google Gemini ---
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-flash-lite-latest")
 AI_MASTER_PROMPT: str = os.getenv("AI_MASTER_PROMPT", "")
-
-# --- Moonshot / Kimi ---
-MOONSHOT_API_KEY: str = os.getenv("MOONSHOT_API_KEY", "")
-MOONSHOT_BASE_URL: str = os.getenv("MOONSHOT_BASE_URL", "https://api.moonshot.ai/v1")
-MOONSHOT_MODEL: str = os.getenv("MOONSHOT_MODEL", "moonshot-v1-8k")
 
 # Provider padrão: Gemini é o único provider habilitado na interface corporativa.
 AI_DEFAULT_PROVIDER: str = os.getenv("AI_DEFAULT_PROVIDER", "gemini")
@@ -84,7 +81,8 @@ COMPANY_NAME: str = os.getenv("MPFM_COMPANY_NAME", "Equinor Brasil Energia Ltda.
 COMPANY_INTERNAL_NOTE: str = "Sistema de medição multifásica — uso interno"
 
 # --- Autenticação HTTP Basic ---
-AUTH_ENABLED: bool = os.getenv("MPFM_AUTH_ENABLED", "true").lower() not in {"0", "false", "no", "off"}
+_auth_default = str(DEFAULT_HOST).strip().lower() not in {"127.0.0.1", "localhost", "::1"}
+AUTH_ENABLED: bool = os.getenv("MPFM_AUTH_ENABLED", str(_auth_default)).lower() not in {"0", "false", "no", "off"}
 AUTH_USERNAME: str = os.getenv("MPFM_AUTH_USER", "")
 AUTH_PASSWORD: str = os.getenv("MPFM_AUTH_PASS", "")
 
@@ -114,3 +112,26 @@ def get_inactive_tag_associados() -> list[str]:
                 if sistema:
                     inactive.append(sistema.replace(" ", "_"))
     return inactive
+
+
+def get_tag_validity_rules() -> list[dict[str, str | bool]]:
+    """Return per-TAG operational status and optional historical validity bounds."""
+    cad_path = WORK_DIR / "cadastro.json"
+    try:
+        with open(cad_path, encoding="utf-8") as f:
+            cad = json.load(f)
+    except Exception:
+        return []
+    rules: list[dict[str, str | bool]] = []
+    for section in ("banks_subsea", "banks_topside"):
+        for entry in cad.get(section, []):
+            tag = str(entry.get("sistema", "")).strip().replace(" ", "_")
+            if not tag:
+                continue
+            rules.append({
+                "tag": tag,
+                "active": entry.get("ativo", True) is not False,
+                "valid_from": str(entry.get("valid_from", "")).strip(),
+                "valid_to": str(entry.get("valid_to", "")).strip(),
+            })
+    return rules

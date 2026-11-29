@@ -1,0 +1,2435 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-calendar-mode="manage" data-visualize-standalone="" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882" data-theme="light"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Calendario Regulatorio Bacalhau 2026</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bacalhau-calendar-theme-v1")||"light";}catch(_){document.documentElement.dataset.theme="light";}</script>
+<style>:root {
+  color-scheme: light dark;
+  background-color: transparent !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --main-surface-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: light-dark(rgb(26 28 31), rgb(255 255 255));
+  --card: color-mix(in oklab, var(--foreground) 5%, transparent);
+  --card-foreground: var(--foreground);
+  --popover: light-dark(rgb(255 255 255), rgb(45 45 45));
+  --popover-foreground: var(--foreground);
+  --primary: light-dark(rgb(51 156 255), rgb(131 195 255));
+  --primary-foreground: light-dark(rgb(255 255 255), rgb(13 13 13));
+  --secondary: light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%));
+  --secondary-foreground: var(--foreground);
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: light-dark(
+    rgb(26 28 31 / 49.4%),
+    rgb(255 255 255 / 49.8%)
+  );
+  --accent: light-dark(rgb(229 242 255), rgb(13 39 63));
+  --accent-foreground: var(--primary);
+  --destructive: light-dark(rgb(226 85 7), rgb(255 133 73));
+  --border: light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%));
+  --input: light-dark(
+    rgb(26 28 31 / 11.8%),
+    color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+  );
+  --ring: light-dark(rgb(51 156 255), rgb(131 195 255 / 76%));
+  --font-size-base: 14px;
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans: -apple-system, system-ui, "Segoe UI", sans-serif;
+  --font-mono:
+    ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 430;
+  --font-weight-medium: 500;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --radius: 10px;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 1.6);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Cpath d='M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z'/%3E%3C/svg%3E");
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+  --color-background-primary: var(--background);
+  --color-text-primary: var(--foreground);
+  --color-border-secondary: var(--border);
+}
+
+:root[data-visualize-standalone] {
+  background-color: var(--background) !important;
+}
+
+/* Generic mobile code-block hosts provide light/dark mode but no series palette.
+   AppBlock hosts set all six variables themselves. */
+:root:not([data-app-block-surface]) {
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(#f3883b, #f59a56);
+  --viz-series-3: light-dark(#5dc977, #74d58b);
+  --viz-series-4: light-dark(#eb77b1, #f08fc0);
+  --viz-series-5: light-dark(#9b79ec, #aa91ef);
+  --viz-series-6: light-dark(#3ab9b1, #5acbc2);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --main-surface-primary:#ffffff;
+  --background:#ffffff;
+  --foreground:#1a1c1f;
+  --popover:#ffffff;
+  --primary:#426c8c;
+  --primary-foreground:#ffffff;
+  --secondary:rgb(255 255 255 / 96%);
+  --muted:rgb(36 55 70 / 9%);
+  --muted-foreground:#65727b;
+  --accent:#e9f2f7;
+  --destructive:#c83349;
+  --border:rgb(36 55 70 / 18%);
+  --input:rgb(36 55 70 / 12%);
+  --ring:#426c8c;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --main-surface-primary:#161c21;
+  --background:#161c21;
+  --foreground:#f4f7f9;
+  --popover:#222b32;
+  --primary:#79b7df;
+  --primary-foreground:#10161b;
+  --secondary:rgb(44 55 64 / 96%);
+  --muted:rgb(255 255 255 / 10%);
+  --muted-foreground:#b7c1c8;
+  --accent:#173247;
+  --destructive:#ff7183;
+  --border:rgb(255 255 255 / 17%);
+  --input:rgb(255 255 255 / 13%);
+  --ring:#79b7df;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html > body {
+  margin: 0;
+  padding: 5px;
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans);
+  font-size: var(--font-size-normal);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+}
+
+:root:not([data-app-block-surface]) > body {
+  padding: 12px;
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: pointer;
+  font-weight: var(--viz-font-weight-medium);
+  text-decoration: none;
+  text-underline-offset: 2px;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.3;
+}
+
+b,
+strong,
+th {
+  font-weight: var(--font-weight-medium);
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+#widget > :not(.card) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--popover-foreground);
+  background: var(--popover);
+  box-shadow: none;
+  font-size: var(--font-size-tooltip);
+  line-height: var(--line-height-tooltip);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.viz-badge {
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  color: var(--accent-foreground);
+  background: var(--accent);
+  font-weight: var(--font-weight-medium);
+}
+
+small,
+.text-small,
+.viz-badge {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-legend,
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls > .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls > .form-label > :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+.btn {
+  appearance: button;
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+a.btn {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn-primary {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: padding-box;
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: padding-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+  background: var(--secondary);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 72px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-height: 28px;
+  margin: 0;
+  padding: 0 32px 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted-foreground) 50%),
+    linear-gradient(135deg, var(--muted-foreground) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 50%,
+    calc(100% - 10px) 50%;
+  background-repeat: no-repeat;
+  background-size: 4px 4px;
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-select:focus-visible {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-check {
+  display: flex;
+  min-height: 20px;
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"] {
+  border-color: var(--input);
+  border-radius: var(--radius-sm);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch) .form-check-input[type="checkbox"]:checked {
+  border-color: var(--primary);
+  background-color: var(--primary);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type="checkbox"]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: "";
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+}
+
+.form-check-input[type="radio"] {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.form-check-input[type="radio"]:checked {
+  border: 2px solid var(--primary);
+  background:
+    radial-gradient(circle, var(--primary-foreground) 0 2.5px, transparent 3px),
+    var(--primary);
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+  box-shadow: var(--shadow-sm);
+  content: "";
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--primary);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 28px;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  outline: none;
+  border: 0;
+  accent-color: var(--primary);
+  background: linear-gradient(
+      color-mix(in srgb, var(--foreground) 7%, transparent),
+      color-mix(in srgb, var(--foreground) 7%, transparent)
+    )
+    center / 100% 2px no-repeat;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-webkit-slider-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range::-moz-range-track {
+  height: 28px;
+  background: transparent;
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  background: light-dark(var(--primary-foreground), var(--foreground));
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  border-color: var(--ring);
+  box-shadow: inset 0 0 0 1px var(--ring);
+}
+
+.form-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+    [aria-pressed="true"],
+    [aria-selected="true"],
+    .is-selected
+  ) {
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.btn.viz-tile:is([aria-pressed="true"], [aria-selected="true"], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget > svg {
+  width: 100%;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+</style>
+
+<!--[if gte mso 9]><xml>
+<mso:CustomDocumentProperties>
+<mso:b519d5ff8fc64ffea9cb9a4c0b377271 msdt:dt="string">Internal|3361fef0-33ac-457d-8a1d-df19735ffcb1</mso:b519d5ff8fc64ffea9cb9a4c0b377271>
+<mso:g971e9ce8060489b80a056801d36d93d msdt:dt="string">Technical integrity management|ce6b1ab7-1aca-4450-a1c0-cb6e89a524cc</mso:g971e9ce8060489b80a056801d36d93d>
+<mso:mbf6ec96a4d94feeaf76fee4d5d0c80e msdt:dt="string">Brazil|d641e264-f157-42ed-8f97-e17c8f6cf33a</mso:mbf6ec96a4d94feeaf76fee4d5d0c80e>
+<mso:m0347c9175b146a684f1230523809245 msdt:dt="string">Fiscal metering systems ＆ field allocation|9d88b364-b47a-4a1e-8100-07f26438537d</mso:m0347c9175b146a684f1230523809245>
+<mso:o6fe11a35735487dac377a215490fa4b msdt:dt="string">Office 365|23cc2eaf-b88f-49bf-9aee-2309aadb8846</mso:o6fe11a35735487dac377a215490fa4b>
+<mso:gd56e2644879487f8da67586944cf0f5 msdt:dt="string">Draft|af4d3abd-d88d-48b7-8fea-db9baac9496f</mso:gd56e2644879487f8da67586944cf0f5>
+<mso:hfb23c77fa4f4618a5f446ac03ac12ab msdt:dt="string">Operation and maintenance (OM)|2f792156-1444-4990-b757-a571494857be</mso:hfb23c77fa4f4618a5f446ac03ac12ab>
+<mso:m9e92212f5fa42fa9b52bc2f3224e0af msdt:dt="string">Equinor Brasil Energia Ltda.|5b4a339c-2b69-419f-be0c-27e975216a58</mso:m9e92212f5fa42fa9b52bc2f3224e0af>
+<mso:d632f762b19c46329b06e4a329cb5038 msdt:dt="string">EXPLORATION ＆ PRODUCTION INTERNATIONAL (EPI)|76777ab9-3b5c-45dc-b1bf-cae5e8c2a234</mso:d632f762b19c46329b06e4a329cb5038>
+<mso:c71f94430ee24530b6af52dc58e8598c msdt:dt="string">Operation and Maintenance documentation|4767e6fc-97fe-4895-ba5a-80e461cbd45d</mso:c71f94430ee24530b6af52dc58e8598c>
+<mso:TaxCatchAll msdt:dt="string">11;#Fiscal metering systems ＆ field allocation|9d88b364-b47a-4a1e-8100-07f26438537d;#10;#Operation and Maintenance documentation|4767e6fc-97fe-4895-ba5a-80e461cbd45d;#9;#Technical integrity management|ce6b1ab7-1aca-4450-a1c0-cb6e89a524cc;#8;#Operation and maintenance (OM)|2f792156-1444-4990-b757-a571494857be;#7;#Equinor Brasil Energia Ltda.|5b4a339c-2b69-419f-be0c-27e975216a58;#6;#Brazil|d641e264-f157-42ed-8f97-e17c8f6cf33a;#5;#EXPLORATION ＆ PRODUCTION INTERNATIONAL (EPI)|76777ab9-3b5c-45dc-b1bf-cae5e8c2a234;#4;#Internal|3361fef0-33ac-457d-8a1d-df19735ffcb1;#3;#Office 365|23cc2eaf-b88f-49bf-9aee-2309aadb8846;#2;#Draft|af4d3abd-d88d-48b7-8fea-db9baac9496f</mso:TaxCatchAll>
+<mso:EIMCountry msdt:dt="string">6;#Brazil|d641e264-f157-42ed-8f97-e17c8f6cf33a</mso:EIMCountry>
+<mso:EIMDiscipline msdt:dt="string">11;#Fiscal metering systems ＆ field allocation|9d88b364-b47a-4a1e-8100-07f26438537d</mso:EIMDiscipline>
+<mso:EIMInformationAsset msdt:dt="string">10;#Operation and Maintenance documentation|4767e6fc-97fe-4895-ba5a-80e461cbd45d</mso:EIMInformationAsset>
+<mso:EIMProcessArea msdt:dt="string">8;#Operation and maintenance (OM)|2f792156-1444-4990-b757-a571494857be</mso:EIMProcessArea>
+<mso:EIMSource msdt:dt="string">3;#Office 365|23cc2eaf-b88f-49bf-9aee-2309aadb8846</mso:EIMSource>
+<mso:EIMStatus msdt:dt="string">2;#Draft|af4d3abd-d88d-48b7-8fea-db9baac9496f</mso:EIMStatus>
+<mso:EIMLegalEntity msdt:dt="string">7;#Equinor Brasil Energia Ltda.|5b4a339c-2b69-419f-be0c-27e975216a58</mso:EIMLegalEntity>
+<mso:EIMSecurityClassification msdt:dt="string">4;#Internal|3361fef0-33ac-457d-8a1d-df19735ffcb1</mso:EIMSecurityClassification>
+<mso:EIMProcess msdt:dt="string">9;#Technical integrity management|ce6b1ab7-1aca-4450-a1c0-cb6e89a524cc</mso:EIMProcess>
+<mso:EIMBusinessArea msdt:dt="string">5;#EXPLORATION ＆ PRODUCTION INTERNATIONAL (EPI)|76777ab9-3b5c-45dc-b1bf-cae5e8c2a234</mso:EIMBusinessArea>
+<mso:MediaServiceImageTags msdt:dt="string"></mso:MediaServiceImageTags>
+<mso:lcf76f155ced4ddcb4097134ff3c332f msdt:dt="string"></mso:lcf76f155ced4ddcb4097134ff3c332f>
+</mso:CustomDocumentProperties>
+</xml><![endif]-->
+</head>
+<body>
+<div id="bacalhau-calendar">
+  <div class="bc-masthead">
+    <div><span class="bc-brand">SGM</span><span class="bc-brand-context">BACALHAU • MEDIÇÃO MULTIFÁSICA</span></div>
+    <div class="bc-mode-switch" role="group" aria-label="Modo do calendário"><button class="bc-mode-btn is-active" id="bc-mode-manage" type="button">Gestão</button><button class="bc-mode-btn" id="bc-mode-view" type="button">Consulta</button></div><div class="viz-row"><span class="viz-badge"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg> Controle regulatório</span><span class="viz-badge"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-sync" aria-hidden="true" class="lucide lucide-calendar-sync"><path d="M11 10v4h4"></path><path d="m11 14 1.535-1.605a5 5 0 0 1 8 1.5"></path><path d="M16 2v4"></path><path d="m21 18-1.535 1.605a5 5 0 0 1-8-1.5"></path><path d="M21 22v-4h-4"></path><path d="M21 8.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h4.3"></path><path d="M3 10h4"></path><path d="M8 2v4"></path></svg> Outlook / ICS</span><button class="bc-theme-toggle" id="bc-theme-toggle" type="button" aria-label="Alternar tema" aria-pressed="false"><i data-lucide="moon" aria-hidden="true"></i><span id="bc-theme-label">Tema escuro</span></button></div>
+  </div>
+  <div class="viz-row"><span class="viz-badge">Fonte incorporada: Backup oficial do Calendário SGM</span><span class="text-small text-muted">26 eventos incorporados no arquivo • não requer importação JSON • alterações locais persistentes</span></div>
+  <div class="viz-grid" id="bc-stats" aria-label="Resumo dos eventos"><div class="card viz-stat"><span class="text-muted">Eventos futuros</span><span class="viz-stat-value">9</span></div><div class="card viz-stat"><span class="text-muted">Críticos</span><span class="viz-stat-value">1</span></div><div class="card viz-stat"><span class="text-muted">Prazos regulatórios</span><span class="viz-stat-value">2</span></div><div class="card viz-stat"><span class="text-muted">Riscos explícitos</span><span class="viz-stat-value">0</span></div></div>
+
+  <div class="viz-controls" aria-label="Filtros do calendário">
+    <label class="form-label">Sistema
+      <select class="form-select" id="bc-system"><option value="Todos">Todos</option><option value="PE-02">PE-02</option><option value="PE-04">PE-04</option><option value="Poço PE-02">Poço PE-02</option><option value="Poço PE-04">Poço PE-04</option><option value="PW-104">PW-104</option><option value="Poço PW-104">Poço PW-104</option><option value="Riser-P2">Riser-P2</option><option value="Riser P-2">Riser P-2</option><option value="Riser-P4">Riser-P4</option><option value="Poço PE-EO105">Poço PE-EO105</option><option value="Riser P-4">Riser P-4</option><option value="Verificar Desempenho PE-04">Verificar Desempenho PE-04</option><option value="Amostragem do PE4">Amostragem do PE4</option><option value="Verificar Desempenho PE-EO105">Verificar Desempenho PE-EO105</option><option value="COLETA PE_2">COLETA PE_2</option><option value="Amostragem PVT PW104">Amostragem PVT PW104</option><option value="Confirmar -ajustar a Tabela C10 do Riser P4.">Confirmar -ajustar a Tabela C10 do Riser P4.</option><option value="1° Avaliação de Desempenho do MPFM Poço PE-EO105">1° Avaliação de Desempenho do MPFM Poço PE-EO105</option></select>
+    </label>
+    <label class="form-label">Tipo de evento
+      <select class="form-select" id="bc-type"><option value="Todos">Todos</option><option value="Prazo regulatório">Prazo regulatório</option><option value="Outro">Outro</option><option value="Comissionamento">Comissionamento</option><option value="Marco regulatório">Marco regulatório</option><option value="Verificação">Verificação</option><option value="Marco operacional">Marco operacional</option></select>
+    </label>
+    <label class="form-label">Status
+      <select class="form-select" id="bc-status"><option value="Todos">Todos</option><option value="Marco registrado">Marco registrado</option><option value="Encerrada">Encerrada</option><option value="Planejada">Planejada</option><option value="Aprovada">Aprovada</option></select>
+    </label>
+    <label class="form-label">Horizonte
+      <select class="form-select" id="bc-horizon"><option value="all">Até dezembro</option><option value="30">Próximos 30 dias</option><option value="60">Próximos 60 dias</option><option value="90">Próximos 90 dias</option></select>
+    </label>
+    <label class="form-check form-switch">
+      <input class="form-check-input" id="bc-critical" type="checkbox">
+      <span class="form-check-label">Somente críticos</span>
+    </label>
+    <button class="btn btn-ghost" id="bc-reset" type="button">Limpar filtros</button>
+    <button class="btn btn-primary" id="bc-add" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-plus" aria-hidden="true" class="lucide lucide-calendar-plus"><path d="M16 19h6"></path><path d="M16 2v4"></path><path d="M19 16v6"></path><path d="M21 12.598V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8.5"></path><path d="M3 10h18"></path><path d="M8 2v4"></path></svg> Novo evento</button>
+    <button class="btn btn-primary" id="bc-publish-html" type="button"><i data-lucide="file-down" aria-hidden="true"></i> Publicar versão com meus dados</button>
+    <button class="btn" id="bc-export" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="download" aria-hidden="true" class="lucide lucide-download"><path d="M12 15V3"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="m7 10 5 5 5-5"></path></svg> Exportar Outlook (.ics)</button>
+    <button class="btn" id="bc-import" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="upload" aria-hidden="true" class="lucide lucide-upload"><path d="M12 3v12"></path><path d="m17 8-5-5-5 5"></path><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg> Importar .ics</button>
+    <input class="sr-only" id="bc-import-file" type="file" accept=".ics,text/calendar">
+    <button class="btn btn-primary" id="bc-import-excel" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-spreadsheet" aria-hidden="true" class="lucide lucide-file-spreadsheet"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M8 13h2"></path><path d="M14 13h2"></path><path d="M8 17h2"></path><path d="M14 17h2"></path></svg> Importar Excel</button>
+    <input class="sr-only" id="bc-import-excel-file" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+    <button class="btn" id="bc-export-excel" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sheet" aria-hidden="true" class="lucide lucide-sheet"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="3" x2="21" y1="15" y2="15"></line><line x1="9" x2="9" y1="9" y2="21"></line><line x1="15" x2="15" y1="9" y2="21"></line></svg> Exportar Excel</button>
+    <button class="btn" id="bc-export-json" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="braces" aria-hidden="true" class="lucide lucide-braces"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"></path><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"></path></svg> Backup JSON</button>
+    <button class="btn btn-primary" id="bc-sharepoint" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="cloud-cog" aria-hidden="true" class="lucide lucide-cloud-cog"><path d="m10.852 19.772-.383.924"></path><path d="m13.148 14.228.383-.923"></path><path d="M13.148 19.772a3 3 0 1 0-2.296-5.544l-.383-.923"></path><path d="m13.53 20.696-.382-.924a3 3 0 1 1-2.296-5.544"></path><path d="m14.772 15.852.923-.383"></path><path d="m14.772 18.148.923.383"></path><path d="M4.2 15.1a7 7 0 1 1 9.93-9.858A7 7 0 0 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.2"></path><path d="m9.228 15.852-.923-.383"></path><path d="m9.228 18.148-.923.383"></path></svg> Integrar SharePoint</button>
+    <button class="btn" id="bc-audit" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="history" aria-hidden="true" class="lucide lucide-history"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg> Auditoria</button>
+    <button class="btn btn-ghost" id="bc-restore" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database-backup" aria-hidden="true" class="lucide lucide-database-backup"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 12a9 3 0 0 0 5 2.69"></path><path d="M21 9.3V5"></path><path d="M3 5v14a9 3 0 0 0 6.47 2.88"></path><path d="M12 12v4h4"></path><path d="M13 20a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L12 16"></path></svg> Restaurar planilha</button>
+  </div>
+
+  <div class="viz-row bc-toolbar">
+    <button class="btn" id="bc-prev" type="button" aria-label="Mês anterior"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-left" aria-hidden="true" class="lucide lucide-chevron-left"><path d="m15 18-6-6 6-6"></path></svg> Anterior</button>
+    <div class="bc-month-switcher">
+      <strong id="bc-month-label" aria-live="polite">Outubro 2026</strong>
+      <label class="sr-only" for="bc-month-select">Selecionar mês</label>
+      <select class="form-select" id="bc-year-select" aria-label="Selecionar ano"><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option></select>
+      <select class="form-select" id="bc-month-select" aria-label="Selecionar mês"><option value="01 - Janeiro">01 - Janeiro</option><option value="02 - Fevereiro">02 - Fevereiro</option><option value="03 - Março">03 - Março</option><option value="04 - Abril">04 - Abril</option><option value="05 - Maio">05 - Maio</option><option value="06 - Junho">06 - Junho</option><option value="07 - Julho">07 - Julho</option><option value="08 - Agosto">08 - Agosto</option><option value="09 - Setembro">09 - Setembro</option><option value="10 - Outubro">10 - Outubro</option><option value="11 - Novembro">11 - Novembro</option><option value="12 - Dezembro">12 - Dezembro</option></select>
+    </div>
+    <button class="btn" id="bc-next" type="button">Próximo <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="chevron-right" aria-hidden="true" class="lucide lucide-chevron-right"><path d="m9 18 6-6-6-6"></path></svg></button>
+    <button class="btn btn-primary" id="bc-all" type="button" aria-pressed="false"><i data-lucide="calendar-range"></i> Ver ano inteiro</button>
+  </div>
+
+  <div class="text-small text-muted" id="bc-notice" aria-live="polite">Evento salvo em 13/10/2026.</div>
+
+  <div id="bc-view" aria-live="polite"><section class="bc-month"><div class="bc-month-head"><h3><span class="bc-month-name">Outubro</span><span class="bc-month-year">2026</span></h3><span class="text-small text-muted">3 eventos</span></div><div class="bc-grid"><div class="bc-weekday">Domingo</div><div class="bc-weekday">Segunda</div><div class="bc-weekday">Terça</div><div class="bc-weekday">Quarta</div><div class="bc-weekday">Quinta</div><div class="bc-weekday">Sexta</div><div class="bc-weekday">Sábado</div><div class="bc-day is-out is-weekend" data-day="2026-09-27" aria-label="27/09/2026. Clique para incluir atividade."><span class="bc-day-number">27</span></div><div class="bc-day is-out" data-day="2026-09-28" aria-label="28/09/2026. Clique para incluir atividade."><span class="bc-day-number">28</span></div><div class="bc-day is-out" data-day="2026-09-29" aria-label="29/09/2026. Clique para incluir atividade."><span class="bc-day-number">29</span></div><div class="bc-day is-out" data-day="2026-09-30" aria-label="30/09/2026. Clique para incluir atividade."><span class="bc-day-number">30</span></div><div class="bc-day" data-day="2026-10-01" aria-label="01/10/2026. Clique para incluir atividade."><span class="bc-day-number">1</span></div><div class="bc-day" data-day="2026-10-02" aria-label="02/10/2026. Clique para incluir atividade."><span class="bc-day-number">2</span></div><div class="bc-day is-weekend" data-day="2026-10-03" aria-label="03/10/2026. Clique para incluir atividade."><span class="bc-day-number">3</span></div><div class="bc-day is-weekend" data-day="2026-10-04" aria-label="04/10/2026. Clique para incluir atividade."><span class="bc-day-number">4</span></div><div class="bc-day" data-day="2026-10-05" aria-label="05/10/2026. Clique para incluir atividade."><span class="bc-day-number">5</span></div><div class="bc-day" data-day="2026-10-06" aria-label="06/10/2026. Clique para incluir atividade."><span class="bc-day-number">6</span></div><div class="bc-day" data-day="2026-10-07" aria-label="07/10/2026. Clique para incluir atividade."><span class="bc-day-number">7</span></div><div class="bc-day" data-day="2026-10-08" aria-label="08/10/2026. Clique para incluir atividade."><span class="bc-day-number">8</span></div><div class="bc-day" data-day="2026-10-09" aria-label="09/10/2026. Clique para incluir atividade."><span class="bc-day-number">9</span></div><div class="bc-day is-weekend" data-day="2026-10-10" aria-label="10/10/2026. Clique para incluir atividade."><span class="bc-day-number">10</span></div><div class="bc-day is-weekend" data-day="2026-10-11" aria-label="11/10/2026. Clique para incluir atividade."><span class="bc-day-number">11</span></div><div class="bc-day" data-day="2026-10-12" aria-label="12/10/2026. Clique para incluir atividade."><span class="bc-day-number">12</span></div><div class="bc-day" data-day="2026-10-13" aria-label="13/10/2026. Clique para incluir atividade."><span class="bc-day-number">13</span><button class="bc-event is-selected" type="button" draggable="true" data-legal="false" data-moved="false" data-custom-color="true" data-event-code="OTHER" data-event-id="custom-1790011380602" data-priority="Média" data-status="Planejada" style="--card-color:#426c8c" aria-label="Abrir Amostragem PVT PW104: Atualização da Tabela C10, 13/10/2026"><span class="bc-event-top"><span class="bc-event-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"></path></svg></span><span class="bc-event-main"><span class="bc-event-system">Amostragem PVT PW104</span><span class="bc-event-meta"><span class="bc-event-chip">MPFM</span><span class="bc-event-chip">Planejada</span></span></span><span class="bc-event-grip" aria-hidden="true">⋮⋮</span></span><span class="bc-rule-label">EVENTO GERAL</span><span class="bc-event-name text-small">Atualização da Tabela C10</span></button></div><div class="bc-day" data-day="2026-10-14" aria-label="14/10/2026. Clique para incluir atividade."><span class="bc-day-number">14</span><button class="bc-event" type="button" draggable="true" data-legal="false" data-moved="true" data-custom-color="true" data-event-code="OTHER" data-event-id="custom-1788960396943" data-priority="Média" data-status="Planejada" style="--card-color:#426c8c" aria-label="Abrir Confirmar -ajustar a Tabela C10 do Riser P4.: Ajustar tabela C10, 14/10/2026, originalmente em 14/09/2026"><span class="bc-event-top"><span class="bc-event-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"></path></svg></span><span class="bc-event-main"><span class="bc-event-system">Confirmar -ajustar a Tabela C10 do Riser P4.</span><span class="bc-event-meta"><span class="bc-event-chip">MPFM</span><span class="bc-event-chip">Planejada</span></span></span><span class="bc-event-grip" aria-hidden="true">⋮⋮</span></span><span class="bc-rule-label">EVENTO GERAL</span><span class="bc-event-name text-small">Ajustar tabela C10</span><span class="bc-event-moved"><i data-lucide="history" aria-hidden="true"></i> ALTERADO · Atual: 14/10/2026 · Original: 14/09/2026</span></button></div><div class="bc-day" data-day="2026-10-15" aria-label="15/10/2026. Clique para incluir atividade."><span class="bc-day-number">15</span></div><div class="bc-day" data-day="2026-10-16" aria-label="16/10/2026. Clique para incluir atividade."><span class="bc-day-number">16</span></div><div class="bc-day is-weekend" data-day="2026-10-17" aria-label="17/10/2026. Clique para incluir atividade."><span class="bc-day-number">17</span></div><div class="bc-day is-weekend" data-day="2026-10-18" aria-label="18/10/2026. Clique para incluir atividade."><span class="bc-day-number">18</span></div><div class="bc-day" data-day="2026-10-19" aria-label="19/10/2026. Clique para incluir atividade."><span class="bc-day-number">19</span></div><div class="bc-day" data-day="2026-10-20" aria-label="20/10/2026. Clique para incluir atividade."><span class="bc-day-number">20</span></div><div class="bc-day" data-day="2026-10-21" aria-label="21/10/2026. Clique para incluir atividade."><span class="bc-day-number">21</span></div><div class="bc-day" data-day="2026-10-22" aria-label="22/10/2026. Clique para incluir atividade."><span class="bc-day-number">22</span></div><div class="bc-day" data-day="2026-10-23" aria-label="23/10/2026. Clique para incluir atividade."><span class="bc-day-number">23</span></div><div class="bc-day is-weekend" data-day="2026-10-24" aria-label="24/10/2026. Clique para incluir atividade."><span class="bc-day-number">24</span></div><div class="bc-day is-weekend" data-day="2026-10-25" aria-label="25/10/2026. Clique para incluir atividade."><span class="bc-day-number">25</span></div><div class="bc-day" data-day="2026-10-26" aria-label="26/10/2026. Clique para incluir atividade."><span class="bc-day-number">26</span><button class="bc-event" type="button" draggable="true" data-legal="true" data-moved="false" data-custom-color="true" data-event-code="PERFORMANCE_180" data-event-id="RiserP2-D180" data-priority="Alta" data-status="Planejada" style="--card-color:#243746" aria-label="Abrir Riser-P2: D+180 — Relatório de desempenho Riser-P2, 26/10/2026"><span class="bc-event-top"><span class="bc-event-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"></path></svg></span><span class="bc-event-main"><span class="bc-event-system">Riser-P2</span><span class="bc-event-meta"><span class="bc-event-chip">13FT0217</span><span class="bc-event-chip">D+180</span></span></span><span class="bc-event-grip" aria-hidden="true">⋮⋮</span></span><span class="bc-rule-label">DESEMPENHO • ciclo D+180</span><span class="bc-legal-label text-small">MARCO LEGAL — data alterada fica rastreada</span><span class="bc-event-name text-small">D+180 — Relatório de desempenho Riser-P2</span></button></div><div class="bc-day" data-day="2026-10-27" aria-label="27/10/2026. Clique para incluir atividade."><span class="bc-day-number">27</span></div><div class="bc-day" data-day="2026-10-28" aria-label="28/10/2026. Clique para incluir atividade."><span class="bc-day-number">28</span></div><div class="bc-day" data-day="2026-10-29" aria-label="29/10/2026. Clique para incluir atividade."><span class="bc-day-number">29</span></div><div class="bc-day" data-day="2026-10-30" aria-label="30/10/2026. Clique para incluir atividade."><span class="bc-day-number">30</span></div><div class="bc-day is-weekend" data-day="2026-10-31" aria-label="31/10/2026. Clique para incluir atividade."><span class="bc-day-number">31</span></div><div class="bc-day is-out is-weekend" data-day="2026-11-01" aria-label="01/11/2026. Clique para incluir atividade."><span class="bc-day-number">1</span></div><div class="bc-day is-out" data-day="2026-11-02" aria-label="02/11/2026. Clique para incluir atividade."><span class="bc-day-number">2</span></div><div class="bc-day is-out" data-day="2026-11-03" aria-label="03/11/2026. Clique para incluir atividade."><span class="bc-day-number">3</span></div><div class="bc-day is-out" data-day="2026-11-04" aria-label="04/11/2026. Clique para incluir atividade."><span class="bc-day-number">4</span></div><div class="bc-day is-out" data-day="2026-11-05" aria-label="05/11/2026. Clique para incluir atividade."><span class="bc-day-number">5</span></div><div class="bc-day is-out" data-day="2026-11-06" aria-label="06/11/2026. Clique para incluir atividade."><span class="bc-day-number">6</span></div><div class="bc-day is-out is-weekend" data-day="2026-11-07" aria-label="07/11/2026. Clique para incluir atividade."><span class="bc-day-number">7</span></div></div></section></div>
+
+  <div class="card bc-detail" id="bc-detail">
+    <div class="viz-row">
+      <strong id="bc-detail-title">13/10/2026 — Amostragem PVT PW104: Atualização da Tabela C10</strong>
+      <span class="viz-badge" id="bc-detail-status">Planejada</span>
+    </div>
+    <div class="text-small" id="bc-detail-body"><strong>MPFM:</strong> Amostragem PVT PW104 &nbsp;•&nbsp; <strong>Regra:</strong> EVENTO GERAL &nbsp;•&nbsp; <strong>Etapa:</strong> NA<br><strong>Prioridade:</strong> Média &nbsp;•&nbsp; <strong>Tipo:</strong> Outro &nbsp;•&nbsp; <strong>Responsável:</strong> A definir<br><strong>Aprovador:</strong> A definir &nbsp;•&nbsp; <strong>Dependências:</strong> Nenhuma registrada<br><strong>Fonte:</strong> Inclusão manual &nbsp;•&nbsp; <strong>Origem:</strong> CRUD local<br><strong>Logística:</strong> A definir<br><strong>Ação:</strong> A definir</div>
+    <div class="viz-row bc-detail-actions">
+      <button class="btn" id="bc-edit" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="pencil" aria-hidden="true" class="lucide lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg> Editar</button>
+      <label class="sr-only" for="bc-card-model">Modelo do card</label><select class="form-select bc-card-model" id="bc-card-model"><option value="auto">Automático</option><option value="novo">Evento novo</option><option value="alterado">Evento alterado</option><option value="cancelado">Evento cancelado</option></select>
+      <button class="btn btn-primary" id="bc-card-png" type="button"><i data-lucide="image-down" aria-hidden="true"></i> Gerar card PNG</button>
+      <button class="btn" id="bc-export-one" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-arrow-up" aria-hidden="true" class="lucide lucide-calendar-arrow-up"><path d="m14 18 4-4 4 4"></path><path d="M16 2v4"></path><path d="M18 22v-8"></path><path d="M21 11.343V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9"></path><path d="M3 10h18"></path><path d="M8 2v4"></path></svg> Enviar ao Outlook</button>
+      <button class="btn btn-ghost text-destructive" id="bc-delete" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Excluir</button>
+    </div>
+  </div>
+
+  <dialog class="card bc-dialog" id="bc-dialog">
+    <form id="bc-form">
+      <input id="bc-form-id" type="hidden" value="">
+      <h3 id="bc-form-title">Novo evento</h3>
+      <div class="viz-grid bc-form-grid">
+        <label class="form-label">Data<input class="form-control" id="bc-form-date" type="date" required=""></label>
+        <label class="form-label">Sistema<input class="form-control" id="bc-form-system" type="text" required=""></label>
+        <label class="form-label">TAG do MPFM<input class="form-control" id="bc-form-tag" type="text" placeholder="Ex.: 18FT1506"></label>
+        <label class="form-label">Número de série<input class="form-control" id="bc-form-serial" type="text" placeholder="Identificador preferencial"></label>
+        <label class="form-label">Evento<input class="form-control" id="bc-form-name" type="text" required=""></label>
+        <label class="form-label">Cor personalizada<input class="form-control bc-color-input" id="bc-form-color" type="color" value="#426c8c"><span class="text-small text-muted">A cor escolhida também destaca a data da autorização ANP.</span></label>
+        <fieldset class="bc-color-fieldset"><legend>Paleta rápida</legend><div class="bc-color-bank" id="bc-color-bank" aria-label="Escolha rápida de cor"><button type="button" data-color="#ff1243" style="--swatch:#ff1243" title="Magenta regulatório" aria-pressed="false"><span>Regulatório</span></button><button type="button" data-color="#426c8c" style="--swatch:#426c8c" title="Azul medição" aria-pressed="true"><span>Medição</span></button><button type="button" data-color="#243746" style="--swatch:#243746" title="Azul-marinho corporativo" aria-pressed="false"><span>Corporativo</span></button><button type="button" data-color="#387c67" style="--swatch:#387c67" title="Verde concluído" aria-pressed="false"><span>Concluído</span></button><button type="button" data-color="#b68400" style="--swatch:#b68400" title="Dourado atenção" aria-pressed="false"><span>Atenção</span></button><button type="button" data-color="#7a4ca3" style="--swatch:#7a4ca3" title="Roxo campanha" aria-pressed="false"><span>Campanha</span></button></div></fieldset>
+        <fieldset class="bc-icon-fieldset"><legend>Ícone do evento</legend><input id="bc-form-icon" type="hidden" value="calendar-days"><div class="bc-icon-bank" id="bc-icon-bank" role="radiogroup" aria-label="Escolha um ícone"><button type="button" data-icon="mail" title="Carta" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="mail" aria-hidden="true" class="lucide lucide-mail"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path><rect x="2" y="4" width="20" height="16" rx="2"></rect></svg><span>Carta</span></button><button type="button" data-icon="drill" title="Poço de petróleo" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="drill" aria-hidden="true" class="lucide lucide-drill"><path d="M10 18a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H5a3 3 0 0 1-3-3 1 1 0 0 1 1-1z"></path><path d="M13 10H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1l-.81 3.242a1 1 0 0 1-.97.758H8"></path><path d="M14 4h3a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-3"></path><path d="M18 6h4"></path><path d="m5 10-2 8"></path><path d="m7 18 2-8"></path></svg><span>Poço</span></button><button type="button" data-icon="gauge" title="Equipamento de medição" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="gauge" aria-hidden="true" class="lucide lucide-gauge"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg><span>Medição</span></button><button type="button" data-icon="calendar-days" title="Calendário" aria-checked="true" tabindex="0"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar-days" aria-hidden="true" class="lucide lucide-calendar-days"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path><path d="M8 14h.01"></path><path d="M12 14h.01"></path><path d="M16 14h.01"></path><path d="M8 18h.01"></path><path d="M12 18h.01"></path><path d="M16 18h.01"></path></svg><span>Calendário</span></button><button type="button" data-icon="siren" title="Urgente" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="siren" aria-hidden="true" class="lucide lucide-siren"><path d="M7 18v-6a5 5 0 1 1 10 0v6"></path><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"></path><path d="M21 12h1"></path><path d="M18.5 4.5 18 5"></path><path d="M2 12h1"></path><path d="M12 2v1"></path><path d="m4.929 4.929.707.707"></path><path d="M12 12v6"></path></svg><span>Urgente</span></button><button type="button" data-icon="file-text" title="Relatório" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="file-text" aria-hidden="true" class="lucide lucide-file-text"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg><span>Relatório</span></button><button type="button" data-icon="flame" title="Fogueira" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="flame" aria-hidden="true" class="lucide lucide-flame"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"></path></svg><span>Fogueira</span></button><button type="button" data-icon="landmark" title="Regulatório" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="landmark" aria-hidden="true" class="lucide lucide-landmark"><path d="M10 18v-7"></path><path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"></path><path d="M14 18v-7"></path><path d="M18 18v-7"></path><path d="M3 22h18"></path><path d="M6 18v-7"></path></svg><span>Regulatório</span></button><button type="button" data-icon="wrench" title="Manutenção" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="wrench" aria-hidden="true" class="lucide lucide-wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"></path></svg><span>Manutenção</span></button><button type="button" data-icon="ship" title="Logística" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="ship" aria-hidden="true" class="lucide lucide-ship"><path d="M12 10.189V14"></path><path d="M12 2v3"></path><path d="M19 13V7a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6"></path><path d="M19.38 20A11.6 11.6 0 0 0 21 14l-8.188-3.639a2 2 0 0 0-1.624 0L3 14a11.6 11.6 0 0 0 2.81 7.76"></path><path d="M2 21c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"></path></svg><span>Logística</span></button><button type="button" data-icon="database" title="Dados" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="database" aria-hidden="true" class="lucide lucide-database"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg><span>Dados</span></button><button type="button" data-icon="circle-check" title="Concluído" aria-checked="false" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="circle-check" aria-hidden="true" class="lucide lucide-circle-check"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg><span>Concluído</span></button></div></fieldset>
+        <label class="form-label">Tipo<select class="form-select" id="bc-form-type"><option>Prazo regulatório</option><option>Prazo interno</option><option>Relatório</option><option>Comissionamento</option><option>Verificação</option><option>Calibração</option><option>Autorização ANP</option><option>Marco regulatório</option><option>Marco operacional</option><option>Correspondência</option><option>Logística</option><option>Corte de dados</option><option>Risco</option><option>Outro</option></select></label>
+        <label class="form-label">Regra do evento<select class="form-select" id="bc-form-event-code"><option value="OTHER">Outro / sem limite específico</option><option value="ANP_AUTH">Autorização ANP do novo MPFM / Marco Zero — evento único</option><option value="COMM_REPORT">Relatório de comissionamento — máximo 2</option><option value="CALIBRATION">Calibração — ciclo Topside/Subsea</option><option value="PERFORMANCE_180">Relatório de desempenho D+180</option><option value="VERIFICATION">Verificação de desempenho</option><option value="PVT">PVT / coleta / atualização</option></select></label>
+        <label class="form-label">Etapa do ciclo<select class="form-select" id="bc-form-stage"><option value="NA">Não aplicável</option><option value="UNIQUE">Evento único</option><option value="D30">D+30</option><option value="D60">D+60</option><option value="D180">D+180</option><option value="EXTRA">Adicional justificada</option></select></label>
+        <label class="form-label">Plano/local da calibração<select class="form-select" id="bc-form-calibration-scope"><option value="NA">Não aplicável</option><option value="TOPSIDE">Topside</option><option value="SUBSEA">Subsea</option></select></label>
+        <label class="form-label">Vencimento do ciclo vigente<input class="form-control" id="bc-form-cycle-due" type="date"><span class="text-small text-muted">Base para verificar a janela dos três meses finais.</span></label>
+        <label class="form-label">Periodicidade do plano (meses)<input class="form-control" id="bc-form-calibration-interval" type="number" min="1" max="120" value="12"><span class="text-small text-muted">A próxima data será calculada a partir da calibração efetiva.</span></label>
+        <label class="form-label">Prioridade<select class="form-select" id="bc-form-priority"><option>Crítica</option><option>Alta</option><option>Média</option><option>Baixa</option></select></label>
+        <label class="form-label">Status/workflow<select class="form-select" id="bc-form-status"><option>Planejada</option><option>Em preparação</option><option>Em execução</option><option>Em revisão</option><option>Aprovada</option><option>Protocolada</option><option>Encerrada</option><option>Atendida</option><option>Pendente</option><option>Bloqueada</option><option>Atrasada</option><option>Risco</option><option>N.A.</option></select></label>
+        <label class="form-label">Responsável<input class="form-control" id="bc-form-owner" type="text"></label>
+        <label class="form-label">Aprovador<input class="form-control" id="bc-form-approver" type="text"></label>
+        <label class="form-label">Fonte<input class="form-control" id="bc-form-source" type="text"></label>
+        <label class="form-label">Dependências<input class="form-control" id="bc-form-dependencies" type="text" placeholder="PVT, separador, fornecedor..."></label>
+        <label class="form-label">Evidência/link<input class="form-control" id="bc-form-evidence" type="url" placeholder="https://..."></label>
+        <label class="form-label">Recorrência<select class="form-select" id="bc-form-recurrence"><option value="none">Não repetir</option><option value="monthly">Mensal</option><option value="semiannual">Semestral</option><option value="annual">Anual</option><option value="30">A cada 30 dias</option><option value="180">A cada 180 dias</option></select></label><label class="form-label">Gerar recorrências até<input class="form-control" id="bc-form-recurrence-until" type="date" value="2027-12-31" min="2026-01-01" max="2028-12-31"></label>
+      </div>
+      <label class="form-label">Logística<input class="form-control" id="bc-form-logistics" type="text"></label>
+      <label class="form-label">Justificativa para repetição/exceção<textarea class="form-control" id="bc-form-justification" rows="2" placeholder="Obrigatória para calibração adicional ou exceção autorizada."></textarea></label>
+      <label class="form-label">Ação/observação<textarea class="form-control" id="bc-form-action" rows="3"></textarea></label>
+      <div class="viz-row bc-form-actions">
+        <button class="btn btn-ghost text-destructive" id="bc-form-delete-series" type="button" hidden=""><i data-lucide="trash-2" aria-hidden="true"></i> Excluir série</button>
+        <button class="btn btn-ghost text-destructive" id="bc-form-delete" type="button" hidden=""><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="trash-2" aria-hidden="true" class="lucide lucide-trash-2"><path d="M10 11v6"></path><path d="M14 11v6"></path><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg> Excluir card</button>
+        <button class="btn btn-primary" type="submit"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" aria-hidden="true" class="lucide lucide-save"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg> Salvar</button>
+        <button class="btn" id="bc-cancel" type="button">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="card bc-dialog" id="bc-sharepoint-dialog">
+    <h3>Assistente de integração com SharePoint</h3>
+    <div class="bc-sp-status" id="bc-sp-status"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" aria-hidden="true" class="lucide lucide-info"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg><span>Configure abaixo a lista que você já criou. Os dados ficam armazenados somente neste navegador.</span></div>
+    <div class="viz-grid bc-form-grid">
+      <label class="form-label">URL do site SharePoint<input class="form-control" id="bc-sp-site" type="url" placeholder="https://empresa.sharepoint.com/sites/Bacalhau"></label>
+      <label class="form-label">Nome da lista<input class="form-control" id="bc-sp-list" type="text" value="SGM_Bacalhau_Calendario"></label>
+    </div>
+    <div class="bc-sp-steps">
+      <h4>O que fazer depois de criar a lista</h4>
+      <ol>
+        <li><strong>Conferir colunas:</strong> IDEvento, DataPlanejada, DataRegulatoria, Sistema, Titulo, Tipo, Prioridade, StatusWorkflow, Responsavel, Aprovador, FonteRegulatoria, Dependencias, Logistica, EvidenciaURL, AcaoObservacao, OutlookEventID e UltimaAtualizacao.</li>
+        <li><strong>Adicionar rastreabilidade:</strong> DataOriginal, DataAnterior, CardAlterado, CorCard, IconeCard e MovidoEm.</li>
+        <li><strong>Carregar os dados:</strong> baixe o CSV deste calendário e use-o como base de importação/conferência da lista.</li>
+        <li><strong>Criar o fluxo:</strong> no Power Automate, use “Quando um item for criado ou modificado” para criar/atualizar o compromisso no Outlook e gravar o OutlookEventID de volta na lista.</li>
+      </ol>
+    </div>
+    <div class="viz-row bc-sp-actions">
+      <button class="btn btn-primary" id="bc-sp-save" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="save" aria-hidden="true" class="lucide lucide-save"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"></path><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"></path><path d="M7 3v4a1 1 0 0 0 1 1h7"></path></svg> Salvar configuração</button>
+      <button class="btn" id="bc-sp-open" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="external-link" aria-hidden="true" class="lucide lucide-external-link"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg> Abrir lista</button>
+      <button class="btn" id="bc-sp-csv" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="sheet" aria-hidden="true" class="lucide lucide-sheet"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"></rect><line x1="3" x2="21" y1="9" y2="9"></line><line x1="3" x2="21" y1="15" y2="15"></line><line x1="9" x2="9" y1="9" y2="21"></line><line x1="15" x2="15" y1="9" y2="21"></line></svg> Baixar CSV mapeado</button>
+      <button class="btn" id="bc-sp-copy" type="button"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="copy" aria-hidden="true" class="lucide lucide-copy"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg> Copiar mapeamento</button>
+      <button class="btn btn-ghost" id="bc-sp-close" type="button">Fechar</button>
+    </div>
+    <p class="text-small text-muted"><strong>Governança:</strong> use a lista como fonte oficial. Outlook deve receber lembretes e compromissos, sem substituir a data regulatória original.</p>
+  </dialog>
+
+  <dialog class="card bc-dialog" id="bc-audit-dialog">
+    <h3>Trilha de auditoria local</h3>
+    <div id="bc-audit-list"></div>
+    <div class="viz-row bc-form-actions"><button class="btn" id="bc-audit-close" type="button">Fechar</button><button class="btn btn-ghost" id="bc-audit-clear" type="button">Limpar histórico local</button></div>
+  </dialog>
+
+  <div class="bc-upcoming">
+    <h3>Próximos marcos visíveis</h3>
+    <div id="bc-list"><div class="bc-list-row"><strong>22/09/2026</strong><span>Verificar Desempenho PE-04</span><button class="btn btn-ghost" type="button" data-event-id="custom-1789999309440">Verificação Mensal - contra Separador</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>23/09/2026</strong><span>Amostragem do PE4</span><button class="btn btn-ghost" type="button" data-event-id="custom-1790010492980">Amostragem</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>24/09/2026</strong><span>Verificar Desempenho PE-EO105</span><button class="btn btn-ghost" type="button" data-event-id="custom-1788960153994">Verificação Mensal - Contra Separador</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>25/09/2026</strong><span>COLETA PE_2</span><button class="btn btn-ghost" type="button" data-event-id="custom-1788959828225">COLETA DE AMOSTRA</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>13/10/2026</strong><span>Amostragem PVT PW104</span><button class="btn btn-ghost" type="button" data-event-id="custom-1790011380602">Atualização da Tabela C10</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>14/10/2026</strong><span>Confirmar -ajustar a Tabela C10 do Riser P4.</span><button class="btn btn-ghost" type="button" data-event-id="custom-1788960396943">Ajustar tabela C10</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>26/10/2026</strong><span>Riser-P2</span><button class="btn btn-ghost" type="button" data-event-id="RiserP2-D180">D+180 — Relatório de desempenho Riser-P2</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>18/12/2026</strong><span>Riser-P4</span><button class="btn btn-ghost" type="button" data-event-id="RiserP4-D180">D+180 — Relatório de desempenho Riser-P4</button><span class="bc-list-status viz-badge">Planejada</span></div><div class="bc-list-row"><strong>08/01/2027</strong><span>1° Avaliação de Desempenho do MPFM Poço PE-EO105</span><button class="btn btn-ghost" type="button" data-event-id="custom-1789084748772">Avaliação semestral</button><span class="bc-list-status viz-badge">Planejada</span></div></div>
+  </div>
+
+  <div class="viz-legend" aria-label="Legenda">
+    <span><i class="bc-dot bc-critical-dot"></i> Crítico</span>
+    <span><i class="bc-dot bc-reg-dot"></i> Regulatório</span>
+    <span><i class="bc-dot bc-internal-dot"></i> Interno</span>
+    <span><i class="bc-dot bc-done-dot"></i> Atendido</span>
+    <span><i class="bc-dot bc-risk-dot"></i> Risco</span>
+  </div>
+</div>
+
+<style>
+  #bacalhau-calendar { --bc-magenta:#ff1243; --bc-navy:#243746; --bc-blue:#426c8c; --bc-green:#387c67; --bc-gold:#b68400; --bc-gray:#65727b; color:var(--foreground); }
+  #bacalhau-calendar .bc-masthead { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:1rem 1.15rem; margin-bottom:.75rem; color:#ffffff; background:var(--bc-navy); border-bottom:5px solid var(--bc-magenta); }
+  #bacalhau-calendar .bc-brand { font-weight:500; letter-spacing:.08em; margin-right:.75rem; }
+  #bacalhau-calendar .bc-brand-context { color:var(--primary-foreground); opacity:.86; }
+  #bacalhau-calendar .bc-masthead .viz-badge { background:color-mix(in srgb,#ffffff 14%,transparent); color:#ffffff; }
+  #bacalhau-calendar .bc-theme-toggle { display:inline-flex; align-items:center; gap:.4rem; min-height:2.25rem; padding:.42rem .68rem; border:1px solid rgb(255 255 255 / 42%); border-radius:999px; color:#ffffff; background:rgb(255 255 255 / 12%); cursor:pointer; font:inherit; font-weight:600; }
+  #bacalhau-calendar .bc-theme-toggle:hover { background:rgb(255 255 255 / 22%); }
+  #bacalhau-calendar .bc-theme-toggle:focus-visible { outline:3px solid #ffffff; outline-offset:2px; }
+  #bacalhau-calendar .bc-toolbar { justify-content: space-between; margin-block: 1rem; }
+  #bacalhau-calendar .bc-month-switcher { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.65rem; min-width:min(100%,26rem); }
+  #bacalhau-calendar #bc-month-label { display:inline-flex; align-items:baseline; min-width:12rem; color:var(--bc-navy); font-size:1.05rem; }
+  #bacalhau-calendar #bc-month-select { width:min(100%,12rem); }
+  #bacalhau-calendar .bc-month { --bc-calendar-min:1036px; margin-block:1rem; overflow-x:auto; scrollbar-gutter:stable; scrollbar-color:var(--bc-magenta) color-mix(in srgb,var(--bc-navy) 12%,var(--background)); border:1px solid color-mix(in srgb,var(--bc-navy) 24%,var(--border)); border-radius:1rem; background:linear-gradient(180deg,color-mix(in srgb,var(--bc-navy) 4%,var(--background)),var(--background)); box-shadow:0 .9rem 2.1rem color-mix(in srgb,var(--bc-navy) 12%,transparent); }
+  #bacalhau-calendar .bc-month-head { display:flex; align-items:center; justify-content:space-between; gap:.75rem; width:100%; min-width:var(--bc-calendar-min); box-sizing:border-box; margin:0; padding:.75rem 1rem; color:#ffffff; background:var(--bc-navy); border-left:8px solid var(--bc-magenta); }
+  #bacalhau-calendar .bc-month-head h3 { margin:0; color:#ffffff; display:flex; align-items:baseline; gap:.55rem; line-height:1; }
+  #bacalhau-calendar .bc-month-name { font-size:clamp(1.55rem,2.2vw,2.2rem); font-weight:750; letter-spacing:-.025em; }
+  #bacalhau-calendar .bc-month-year { font-size:.82rem; font-weight:500; letter-spacing:.12em; opacity:.78; }
+  #bacalhau-calendar .bc-month-head .text-muted { color:color-mix(in srgb,#ffffff 78%,transparent); }
+  #bacalhau-calendar .bc-grid { display:grid; grid-template-columns:repeat(7,minmax(8.6rem,1fr)); min-width:var(--bc-calendar-min); gap:.5rem; padding:.65rem; background:color-mix(in srgb,var(--bc-navy) 9%,var(--background)); border-top:1px solid color-mix(in srgb,var(--bc-navy) 28%,var(--border)); }
+  #bacalhau-calendar .bc-weekday { background:linear-gradient(180deg,color-mix(in srgb,var(--bc-navy) 92%,var(--bc-blue)),var(--bc-navy)); color:#ffffff; text-align:center; padding:.62rem .35rem; font-weight:700; border:1px solid color-mix(in srgb,#ffffff 16%,transparent); border-radius:.78rem; box-shadow:0 .22rem .55rem color-mix(in srgb,var(--bc-navy) 14%,transparent), inset 0 1px 0 rgb(255 255 255 / 18%); }
+  #bacalhau-calendar .bc-day { min-height:9.25rem; height:auto; background:color-mix(in srgb,var(--background) 97%,var(--bc-blue)); padding:.64rem; position:relative; border:1px solid color-mix(in srgb,var(--bc-navy) 22%,var(--border)); border-radius:.9rem; box-shadow:0 .42rem 1rem color-mix(in srgb,var(--bc-navy) 11%,transparent), inset 0 1px 0 rgb(255 255 255 / 28%); transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease,border-color .16s ease; overflow:hidden; }
+  #bacalhau-calendar .bc-day:hover { background:color-mix(in srgb,var(--bc-blue) 7%,var(--background)); border-color:color-mix(in srgb,var(--bc-blue) 58%,var(--border)); box-shadow:0 .55rem 1.2rem color-mix(in srgb,var(--bc-navy) 13%,transparent),inset 0 0 0 2px color-mix(in srgb,var(--bc-blue) 32%,transparent); transform:translateY(-1px); z-index:1; }
+  #bacalhau-calendar .bc-day.is-out { background:var(--muted); color:var(--muted-foreground); }
+  #bacalhau-calendar .bc-day.is-weekend { background:color-mix(in srgb,var(--bc-magenta) 5%,var(--background)); border-style:dashed; }
+  #bacalhau-calendar .bc-day.is-weekend .bc-day-number::after { content:"fim de semana"; display:inline-flex; margin-left:.35rem; padding:.06rem .32rem; border-radius:999px; color:var(--muted-foreground); background:color-mix(in srgb,var(--bc-magenta) 8%,transparent); font-size:.64rem; font-weight:650; }
+  #bacalhau-calendar .bc-day.is-today { box-shadow:inset 0 0 0 3px var(--bc-magenta); }
+  #bacalhau-calendar .bc-day.has-anp-authorization { border-color:var(--anp-color,var(--bc-magenta)); box-shadow:0 .65rem 1.4rem color-mix(in srgb,var(--anp-color,var(--bc-magenta)) 20%,transparent),inset 0 0 0 2px var(--anp-color,var(--bc-magenta)),inset 0 0 0 5px color-mix(in srgb,var(--anp-color,var(--bc-magenta)) 18%,var(--background)); background:linear-gradient(180deg,color-mix(in srgb,var(--anp-color,var(--bc-magenta)) 11%,var(--background)),color-mix(in srgb,var(--anp-color,var(--bc-magenta)) 4%,var(--background))); }
+  #bacalhau-calendar .bc-day.has-anp-authorization .bc-day-number::after { content:"AUTORIZAÇÃO ANP / MARCO ZERO"; display:inline-flex; margin-left:.4rem; padding:.1rem .4rem; border-radius:999px; color:var(--anp-color,var(--bc-magenta)); background:color-mix(in srgb,var(--anp-color,var(--bc-magenta)) 10%,var(--background)); font-size:.64rem; font-weight:850; letter-spacing:.035em; }
+  #bacalhau-calendar .bc-day.is-drag-over { box-shadow:inset 0 0 0 3px var(--ring); background:var(--accent); color:var(--accent-foreground); }
+  #bacalhau-calendar .bc-day-number { display:flex; align-items:center; flex-wrap:wrap; gap:.1rem; min-height:1.65rem; font-size:1.18rem; font-weight:850; margin-bottom:.42rem; color:#182632; line-height:1; }
+  #bacalhau-calendar .bc-event { display:block; width:100%; max-width:100%; min-width:0; box-sizing:border-box; text-align:left; margin:.44rem 0; padding:.58rem; border:1px solid color-mix(in srgb,var(--bc-blue) 52%,var(--border)); border-left:5px solid var(--bc-blue); border-radius:.78rem; background:color-mix(in srgb,var(--bc-blue) 10%,var(--background)); color:var(--foreground); cursor:pointer; box-shadow:0 .28rem .75rem color-mix(in srgb,var(--bc-navy) 13%,transparent); transition:transform .14s ease,box-shadow .14s ease,background-color .14s ease; overflow:hidden; overflow-wrap:anywhere; word-break:normal; contain:layout paint; }
+  #bacalhau-calendar .bc-event[data-custom-color="true"] { border-color:color-mix(in srgb,var(--card-color) 68%,var(--border)); border-left-color:var(--card-color); background:color-mix(in srgb,var(--card-color) 15%,var(--background)); }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] { text-align:center; border:2px solid var(--card-color,var(--bc-magenta)); border-left:2px solid var(--card-color,var(--bc-magenta)); border-radius:1rem; background:linear-gradient(145deg,color-mix(in srgb,var(--card-color,var(--bc-magenta)) 20%,var(--background)),color-mix(in srgb,var(--card-color,var(--bc-magenta)) 7%,var(--background))); box-shadow:0 0 0 2px color-mix(in srgb,var(--card-color,var(--bc-magenta)) 18%,transparent),0 .55rem 1rem color-mix(in srgb,var(--bc-navy) 15%,transparent); }
+  #bacalhau-calendar .bc-event-top { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:.42rem; min-width:0; }
+  #bacalhau-calendar .bc-event-icon { flex:0 0 auto; display:grid; place-items:center; width:1.7rem; height:1.7rem; border-radius:.52rem; color:#fff; background:var(--card-color,var(--bc-blue)); box-shadow:inset 0 0 0 1px rgb(255 255 255 / 28%); }
+  #bacalhau-calendar .bc-event-icon svg { width:1rem; height:1rem; }
+  #bacalhau-calendar .bc-event-main { min-width:0; flex:1; overflow:hidden; }
+  #bacalhau-calendar .bc-event-system { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:.74rem; font-weight:850; letter-spacing:.025em; max-width:100%; }
+  #bacalhau-calendar .bc-event-meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(3.25rem,max-content)); max-width:100%; gap:.28rem; margin-top:.16rem; color:var(--muted-foreground); font-size:.64rem; line-height:1.2; min-width:0; overflow:hidden; }
+  #bacalhau-calendar .bc-event-chip { display:inline-flex; align-items:center; max-width:100%; min-width:0; padding:.1rem .32rem; border:1px solid color-mix(in srgb,var(--card-color,var(--bc-blue)) 38%,var(--border)); border-radius:999px; background:color-mix(in srgb,var(--card-color,var(--bc-blue)) 8%,var(--background)); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #bacalhau-calendar .bc-rule-label { display:block; margin-top:.38rem; color:var(--card-color,var(--bc-blue)); font-size:.64rem; font-weight:850; letter-spacing:.02em; line-height:1.25; overflow-wrap:anywhere; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-rule-label { color:var(--card-color,var(--bc-magenta)); }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-event-top { flex-direction:column; justify-content:center; gap:.34rem; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-event-icon { width:2.05rem; height:2.05rem; border-radius:.72rem; margin-inline:auto; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-event-icon svg { width:1.14rem; height:1.14rem; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-event-system { white-space:normal; text-align:center; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-event-meta { justify-content:center; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-event-grip { position:absolute; top:.45rem; right:.52rem; }
+  #bacalhau-calendar .bc-color-input { min-height:2.8rem; padding:.25rem; cursor:pointer; }
+  #bacalhau-calendar .bc-color-fieldset { grid-column:1/-1; min-width:0; margin:0; padding:.55rem .65rem; border:1px solid var(--border,GrayText); border-radius:.65rem; }
+  #bacalhau-calendar .bc-color-fieldset legend { padding:0 .3rem; font-size:.78rem; font-weight:700; }
+  #bacalhau-calendar .bc-color-bank { display:grid; grid-template-columns:repeat(auto-fit,minmax(7.25rem,1fr)); gap:.42rem; }
+  #bacalhau-calendar .bc-color-bank button { display:flex; align-items:center; gap:.35rem; min-width:0; min-height:2.2rem; padding:.36rem .5rem; border:1px solid var(--border,GrayText); border-radius:.5rem; color:CanvasText; background:Canvas; cursor:pointer; font:inherit; font-size:.74rem; line-height:1.15; overflow:hidden; text-overflow:ellipsis; }
+  #bacalhau-calendar .bc-color-bank button::before { content:""; width:.86rem; height:.86rem; flex:0 0 auto; border-radius:50%; background:var(--swatch); box-shadow:0 0 0 1px color-mix(in srgb,CanvasText 35%,transparent); }
+  #bacalhau-calendar .bc-color-bank button:hover,#bacalhau-calendar .bc-color-bank button[aria-pressed="true"] { border-color:var(--swatch); box-shadow:inset 0 0 0 1px var(--swatch); }
+  #bacalhau-calendar .bc-event:hover { transform:translateY(-1px); box-shadow:0 4px 10px color-mix(in srgb,var(--bc-navy) 22%,transparent); }
+  #bacalhau-calendar .bc-event:focus-visible { outline:3px solid var(--ring); outline-offset:2px; }
+  #bacalhau-calendar .bc-event[draggable="true"] { cursor:grab; }
+  #bacalhau-calendar .bc-event-grip { flex:0 0 auto; color:var(--muted-foreground); font-size:.78rem; letter-spacing:-.14em; transform:rotate(90deg); }
+  #bacalhau-calendar .bc-event[draggable="true"]:active { cursor:grabbing; }
+  #bacalhau-calendar .bc-event[data-priority="Crítica"] { border-left-color:var(--bc-magenta); background:color-mix(in srgb,var(--bc-magenta) 12%,var(--background)); }
+  #bacalhau-calendar .bc-event[data-status="Atendida"] { border-left-color:var(--bc-green); background:color-mix(in srgb,var(--bc-green) 12%,var(--background)); }
+  #bacalhau-calendar .bc-event[data-status="Risco"] { border-left-color:var(--bc-gold); background:color-mix(in srgb,var(--bc-gold) 14%,var(--background)); }
+  #bacalhau-calendar .bc-event[data-legal="true"] { border-left-color:var(--bc-magenta); background:color-mix(in srgb,var(--bc-magenta) 10%,var(--background)); }
+  #bacalhau-calendar .bc-event[data-custom-color="true"] { border-color:color-mix(in srgb,var(--card-color) 68%,var(--border)); border-left-color:var(--card-color); background:color-mix(in srgb,var(--card-color) 15%,var(--background)); }
+  #bacalhau-calendar .bc-legal-label { display:block; color:var(--bc-magenta); font-weight:650; line-height:1.25; overflow-wrap:anywhere; }
+  #bacalhau-calendar .bc-event[data-event-code="ANP_AUTH"] .bc-legal-label { color:var(--card-color,var(--bc-magenta)); }
+  #bacalhau-calendar .bc-event-name { display:block; margin-top:.32rem; max-width:100%; font-weight:700; line-height:1.28; overflow-wrap:anywhere; word-break:normal; hyphens:auto; }
+  #bacalhau-calendar .bc-event-moved { display:block; margin-top:.25rem; padding-top:.22rem; border-top:1px dashed currentColor; color:var(--bc-magenta); font-size:.69rem; font-weight:650; line-height:1.25; }
+  #bacalhau-calendar .bc-event[data-moved="true"] { border-style:dashed; border-left-style:solid; }
+  #bacalhau-calendar .bc-event.is-selected { outline:3px solid var(--bc-magenta); outline-offset:2px; }
+  #bacalhau-calendar .bc-icon-fieldset { grid-column:1/-1; margin:0; padding:.65rem; border:1px solid var(--border,GrayText); border-radius:.5rem; }
+  #bacalhau-calendar .bc-icon-fieldset legend { padding:0 .35rem; font-weight:600; }
+  #bacalhau-calendar .bc-icon-bank { display:grid; grid-template-columns:repeat(auto-fit,minmax(6.25rem,1fr)); gap:.45rem; }
+  #bacalhau-calendar .bc-icon-bank button { min-height:4.25rem; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.3rem; padding:.45rem; color:CanvasText; background:Canvas; border:1px solid var(--border,GrayText); border-radius:.45rem; cursor:pointer; }
+  #bacalhau-calendar .bc-icon-bank button:hover { border-color:var(--bc-blue); background:color-mix(in srgb,var(--bc-blue) 10%,Canvas); }
+  #bacalhau-calendar .bc-icon-bank button[aria-checked="true"] { color:#fff; background:var(--bc-navy); border-color:var(--bc-magenta); box-shadow:0 0 0 2px var(--bc-magenta); }
+  #bacalhau-calendar .bc-sp-status { display:flex; align-items:flex-start; gap:.6rem; padding:.75rem; margin-bottom:.75rem; border-left:5px solid var(--bc-blue); background:color-mix(in srgb,var(--bc-blue) 10%,Canvas); }
+  #bacalhau-calendar .bc-sp-steps { padding:.8rem 1rem; border:1px solid var(--border,GrayText); border-radius:.55rem; background:color-mix(in srgb,var(--bc-navy) 4%,Canvas); }
+  #bacalhau-calendar .bc-sp-steps h4 { margin:.1rem 0 .65rem; color:var(--bc-navy); }
+  #bacalhau-calendar .bc-sp-steps li { margin:.5rem 0; line-height:1.45; }
+  #bacalhau-calendar .bc-sp-actions { position:sticky; bottom:-1.25rem; z-index:2; margin:1rem -1.25rem 0; padding:.85rem 1.25rem; background:Canvas; border-top:1px solid var(--border,GrayText); }
+  #bacalhau-calendar .bc-detail { margin-block:1rem; }
+  #bacalhau-calendar .bc-detail .viz-row { justify-content:space-between; }
+  #bacalhau-calendar .bc-detail-actions { margin-top:.75rem; justify-content:flex-end; }
+  #bacalhau-calendar .bc-dialog { color:CanvasText; background-color:Canvas; border:1px solid var(--border,GrayText); width:min(46rem,calc(100vw - 2rem)); max-width:calc(100vw - 2rem); max-height:calc(100dvh - 2rem); overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; scrollbar-color:var(--bc-magenta) color-mix(in srgb,var(--bc-navy) 12%,Canvas); box-shadow:0 1.25rem 3rem color-mix(in srgb,CanvasText 28%,transparent); padding:1.25rem; }
+  #bacalhau-calendar .bc-dialog::backdrop { background:color-mix(in srgb,CanvasText 48%,transparent); backdrop-filter:blur(3px); }
+  #bacalhau-calendar .bc-dialog h3 { position:sticky; top:-1.25rem; z-index:2; margin:-1.25rem -1.25rem .85rem; padding:1rem 1.25rem .75rem; color:#ffffff; background:var(--bc-navy); border-bottom:4px solid var(--bc-magenta); }
+  #bacalhau-calendar .bc-dialog label { color:CanvasText; }
+  #bacalhau-calendar .bc-form-grid { margin-block:.75rem; }
+  #bacalhau-calendar .bc-form-actions { position:sticky; bottom:-1.25rem; z-index:2; margin:1rem -1.25rem -1.25rem; padding:.85rem 1.25rem; justify-content:flex-end; background:Canvas; border-top:1px solid var(--border,GrayText); }
+  #bacalhau-calendar #bc-audit-list { max-height:55dvh; overflow-y:auto; scrollbar-gutter:stable; scrollbar-color:var(--bc-magenta) color-mix(in srgb,var(--bc-navy) 12%,Canvas); }
+  #bacalhau-calendar .bc-upcoming { margin-top:1.25rem; }
+  #bacalhau-calendar .bc-list-row { display:grid; grid-template-columns:8rem 7rem minmax(12rem,1fr) 8rem; gap:.75rem; align-items:center; padding:.65rem 0; border-bottom:1px solid var(--border); }
+  #bacalhau-calendar .bc-list-row button { text-align:left; }
+  #bacalhau-calendar .bc-dot { width:.75rem; height:.75rem; border-radius:50%; display:inline-block; background:var(--viz-series-2); }
+  #bacalhau-calendar .bc-critical-dot { background:var(--destructive); }
+  #bacalhau-calendar .bc-reg-dot { background:var(--viz-series-2); }
+  #bacalhau-calendar .bc-internal-dot { background:var(--viz-series-3); }
+  #bacalhau-calendar .bc-done-dot { background:var(--viz-series-4); }
+  #bacalhau-calendar .bc-risk-dot { background:var(--viz-series-5); }
+  @media (max-width:736px) {
+    #bacalhau-calendar .bc-masthead { align-items:flex-start; flex-direction:column; }
+    #bacalhau-calendar .bc-month { --bc-calendar-min:56rem; }
+    #bacalhau-calendar .bc-grid { grid-template-columns:repeat(7,minmax(7.35rem,1fr)); gap:.38rem; padding:.45rem; }
+    #bacalhau-calendar .bc-day { min-height:7.5rem; padding:.38rem; border-radius:.68rem; }
+    #bacalhau-calendar .bc-day-number { font-size:1rem; }
+    #bacalhau-calendar .bc-day.has-anp-authorization .bc-day-number::after { display:block; width:100%; margin:.22rem 0 0; font-size:.52rem; }
+    #bacalhau-calendar .bc-event { padding:.44rem; border-radius:.65rem; }
+    #bacalhau-calendar .bc-event-icon { width:1.45rem; height:1.45rem; }
+    #bacalhau-calendar .bc-event-name { display:block; font-size:.66rem; }
+    #bacalhau-calendar .bc-rule-label { font-size:.58rem; }
+    #bacalhau-calendar .bc-color-bank { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    #bacalhau-calendar .bc-list-row { grid-template-columns:6.5rem 5.5rem 1fr; }
+    #bacalhau-calendar .bc-list-status { display:none; }
+    #bacalhau-calendar .bc-dialog { width:calc(100vw - 1rem); max-width:calc(100vw - 1rem); max-height:calc(100dvh - 1rem); padding:1rem; }
+    #bacalhau-calendar .bc-dialog h3 { top:-1rem; margin:-1rem -1rem .75rem; padding:.9rem 1rem .7rem; }
+    #bacalhau-calendar .bc-form-actions { bottom:-1rem; margin:1rem -1rem -1rem; padding:.75rem 1rem; }
+  }
+</style>
+
+<script src="Calendario%20Regulatorio%20Bacalhau%202026_files/xlsx.full.min.js.download" defer=""></script>
+<script>
+(function () {
+  const root = document.getElementById("bacalhau-calendar");
+  const initialEvents = [
+  {
+    "id": "PE02-ANP-AUTH",
+    "date": "2026-02-03",
+    "system": "PE-02",
+    "tag": "18FT0506",
+    "name": "Autorização ANP / Marco Zero — PE-02",
+    "type": "Prazo regulatório",
+    "priority": "Crítica",
+    "status": "Marco registrado",
+    "owner": "Gestão SGM",
+    "source": "Ofício 103/2026/NFP/ANP-RJ",
+    "origin": "Excel_Sync",
+    "action": "Evento único por MPFM. Inicia a contagem regulatória controlada no cronograma.",
+    "eventCode": "ANP_AUTH",
+    "stage": "UNIQUE",
+    "icon": "landmark",
+    "color": "#ff1243"
+  },
+  {
+    "id": "PE04-ANP-AUTH",
+    "date": "2026-02-03",
+    "system": "PE-04",
+    "tag": "18FT1506",
+    "name": "Autorização ANP / Marco Zero — PE-04",
+    "type": "Prazo regulatório",
+    "priority": "Crítica",
+    "status": "Marco registrado",
+    "owner": "Gestão SGM",
+    "source": "Ofício 103/2026/NFP/ANP-RJ",
+    "origin": "Excel_Sync",
+    "action": "Evento único por MPFM. Inicia a contagem regulatória controlada no cronograma.",
+    "eventCode": "ANP_AUTH",
+    "stage": "UNIQUE",
+    "icon": "landmark",
+    "color": "#ff1243"
+  },
+  {
+    "id": "custom-1784684037642",
+    "date": "2026-02-24",
+    "system": "Poço PE-02",
+    "name": "Partida do Poço PE-02",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#387c67",
+    "tag": "18FT0506",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "UNIQUE",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784684593471",
+    "date": "2026-03-05",
+    "system": "Poço PE-02",
+    "name": "Prazo do Relatório Parcial de Comissionamento",
+    "type": "Comissionamento",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#7a4ca3",
+    "tag": "18FT0506",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D60",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "2026-04-04",
+    "previousCalibrationDue": "2026-04-04",
+    "calibrationIntervalMonths": 6,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784684481009",
+    "date": "2026-03-05",
+    "system": "Poço PE-04",
+    "name": "Prazo do Relatório Parcial Comissionamento",
+    "type": "Comissionamento",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#7a4ca3",
+    "tag": "18FT1506",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D30",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "2026-02-03",
+    "previousCalibrationDue": "2026-02-03",
+    "calibrationIntervalMonths": 6,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "PW104-ANP-AUTH",
+    "date": "2026-03-13",
+    "system": "PW-104",
+    "tag": "18FT1106",
+    "name": "Autorização ANP / Marco Zero — PW-104",
+    "type": "Prazo regulatório",
+    "priority": "Crítica",
+    "status": "Marco registrado",
+    "owner": "Gestão SGM",
+    "source": "Ofício 299/2026/NFP/ANP-RJ",
+    "origin": "Excel_Sync",
+    "action": "Evento único por MPFM. Inicia a contagem regulatória controlada no cronograma.",
+    "eventCode": "ANP_AUTH",
+    "stage": "UNIQUE",
+    "icon": "landmark",
+    "color": "#ff1243"
+  },
+  {
+    "id": "custom-1784684184609",
+    "date": "2026-03-23",
+    "system": "Poço PW-104",
+    "name": "Partida do Poço PW-104",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#387c67",
+    "tag": "18FT1106",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "UNIQUE",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784684989644",
+    "date": "2026-04-03",
+    "system": "Poço PE-02",
+    "name": "Relatório Final Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "perda de prazo",
+    "icon": "calendar-days",
+    "color": "#b68400",
+    "tag": "18FT0506",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784684923633",
+    "date": "2026-04-03",
+    "system": "Poço PE-04",
+    "name": "Relatório Final Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "perda de prazo",
+    "icon": "calendar-days",
+    "color": "#b68400",
+    "tag": "18FT1506",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784685502599",
+    "date": "2026-04-10",
+    "system": "Poço PW-104",
+    "name": "Prazo Relatório Parcial Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#7a4ca3",
+    "tag": "18FT1106",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D60",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "RiserP2-ANP-AUTH",
+    "date": "2026-04-29",
+    "system": "Riser-P2",
+    "tag": "13FT0217",
+    "name": "Autorização ANP / Marco Zero — Riser-P2",
+    "type": "Prazo regulatório",
+    "priority": "Crítica",
+    "status": "Marco registrado",
+    "owner": "Gestão SGM",
+    "source": "Ofício 676/2026/NFP/ANP-RJ",
+    "origin": "Excel_Sync",
+    "action": "Evento único por MPFM. Inicia a contagem regulatória controlada no cronograma.",
+    "eventCode": "ANP_AUTH",
+    "stage": "UNIQUE",
+    "icon": "landmark",
+    "color": "#ff1243"
+  },
+  {
+    "id": "custom-1784685623996",
+    "date": "2026-05-12",
+    "system": "Poço PW-104",
+    "name": "Prazo Relatório Final de Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#b68400",
+    "tag": "18FT1106",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D30",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784685809503",
+    "date": "2026-05-29",
+    "system": "Riser P-2",
+    "name": "Prazo Relatório Parcial Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#7a4ca3",
+    "tag": "13FT0217",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D60",
+    "calibrationScope": "TOPSIDE",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "RiserP4-ANP-AUTH",
+    "date": "2026-06-23",
+    "system": "Riser-P4",
+    "tag": "18FT1106",
+    "name": "Autorização ANP / Marco Zero — Riser-P4",
+    "type": "Prazo regulatório",
+    "priority": "Crítica",
+    "status": "Marco registrado",
+    "owner": "Gestão SGM",
+    "source": "Ofício 676/2026/NFP/ANP-RJ",
+    "origin": "Excel_Sync",
+    "action": "Evento único por MPFM. Inicia a contagem regulatória controlada no cronograma.",
+    "eventCode": "ANP_AUTH",
+    "stage": "UNIQUE",
+    "icon": "landmark",
+    "color": "#ff1243"
+  },
+  {
+    "id": "custom-1784685878053",
+    "date": "2026-06-26",
+    "system": "Riser P-2",
+    "name": "Prazo Relatório Final de Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#b68400",
+    "tag": "13FT0217",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D30",
+    "calibrationScope": "TOPSIDE",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784686320147",
+    "date": "2026-07-13",
+    "system": "Poço PE-EO105",
+    "name": "Autorização ANP do novo MPFM",
+    "type": "Marco regulatório",
+    "priority": "Média",
+    "status": "Aprovada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#8b4157",
+    "tag": "18FT1706",
+    "serial": "",
+    "eventCode": "ANP_AUTH",
+    "stage": "NA",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784686045901",
+    "date": "2026-07-23",
+    "system": "Riser P-4",
+    "name": "Prazo Relatório Parcial de Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#7a4ca3",
+    "tag": "13FT0317",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D60",
+    "calibrationScope": "TOPSIDE",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "PE02-D180",
+    "date": "2026-07-31",
+    "system": "PE-02",
+    "name": "D+180 — Relatório de desempenho PE-02",
+    "type": "Prazo regulatório",
+    "priority": "Alta",
+    "status": "Planejada",
+    "owner": "Gestão SGM",
+    "approver": "",
+    "source": "RANP 44 / controle interno",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "Data legal 2026-08-02 cai em fim de semana; ação planejada antecipada para 2026-07-31.",
+    "icon": "calendar-days",
+    "color": "#243746",
+    "tag": "18FT0506",
+    "serial": "",
+    "eventCode": "PERFORMANCE_180",
+    "stage": "D180",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-08-02",
+    "originalModified": true
+  },
+  {
+    "id": "PE04-D180",
+    "date": "2026-07-31",
+    "system": "PE-04",
+    "name": "D+180 — Relatório de desempenho PE-04",
+    "type": "Prazo regulatório",
+    "priority": "Alta",
+    "status": "Planejada",
+    "owner": "Gestão SGM",
+    "approver": "",
+    "source": "RANP 44 / controle interno",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "Data legal 2026-08-02 cai em fim de semana; ação planejada antecipada para 2026-07-31.",
+    "icon": "calendar-days",
+    "color": "#243746",
+    "tag": "18FT1506",
+    "serial": "",
+    "eventCode": "PERFORMANCE_180",
+    "stage": "D180",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-08-02",
+    "originalModified": true
+  },
+  {
+    "id": "custom-1784686406667",
+    "date": "2026-08-12",
+    "system": "Poço PE-EO105",
+    "name": "Prazo Relatório Parcial de Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#7a4ca3",
+    "tag": "18FT1706",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D60",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784686111998",
+    "date": "2026-08-21",
+    "system": "Riser P-4",
+    "name": "Prazo Relatório Final de Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Encerrada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "13FT0317",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D30",
+    "calibrationScope": "TOPSIDE",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784687819893",
+    "date": "2026-08-28",
+    "system": "Poço PE-04",
+    "name": "Verificar Desempenho PE-04 x Separador",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#0d32e7",
+    "tag": "18FT1506",
+    "serial": "",
+    "eventCode": "VERIFICATION",
+    "stage": "NA",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1784686471310",
+    "date": "2026-09-11",
+    "system": "Poço PE-EO105",
+    "name": "Prazo Relatório Final de Comissionamento",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#b68400",
+    "tag": "18FT1706",
+    "serial": "",
+    "eventCode": "COMM_REPORT",
+    "stage": "D30",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-09-11",
+    "previousDate": "2026-09-18",
+    "movedAt": "2026-08-31T17:22:34.663Z",
+    "originalModified": true
+  },
+  {
+    "id": "PW104-D180",
+    "date": "2026-09-18",
+    "system": "PW-104",
+    "name": "D+180 — Relatório de desempenho PW-104",
+    "type": "Prazo regulatório",
+    "priority": "Alta",
+    "status": "Planejada",
+    "owner": "Gestão SGM",
+    "approver": "",
+    "source": "RANP 44 / controle interno",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "Data planejada coincide com a data legal D+180.",
+    "icon": "calendar-days",
+    "color": "#8b414c",
+    "tag": "18FT1106",
+    "serial": "",
+    "eventCode": "PERFORMANCE_180",
+    "stage": "D180",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-09-09",
+    "previousDate": "2026-09-09",
+    "movedAt": "2026-09-10T23:53:19.713Z",
+    "originalModified": true
+  },
+  {
+    "id": "custom-1789999309440",
+    "date": "2026-09-22",
+    "system": "Verificar Desempenho PE-04",
+    "name": "Verificação Mensal - contra Separador",
+    "type": "Verificação",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#ff1243",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "UNIQUE",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-09-30",
+    "previousDate": "2026-09-30",
+    "movedAt": "2026-09-21T17:09:02.465Z",
+    "originalModified": true
+  },
+  {
+    "id": "custom-1790010492980",
+    "date": "2026-09-23",
+    "system": "Amostragem do PE4",
+    "name": "Amostragem",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1788960153994",
+    "date": "2026-09-24",
+    "system": "Verificar Desempenho PE-EO105",
+    "name": "Verificação Mensal - Contra Separador",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "AGUARDAR OFíCIO ANP - mas não podemos deixar finalizar o mês",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-09-28",
+    "previousDate": "2026-09-25",
+    "movedAt": "2026-09-14T17:08:41.037Z",
+    "originalModified": true
+  },
+  {
+    "id": "custom-1788959828225",
+    "date": "2026-09-25",
+    "system": "COLETA PE_2",
+    "name": "COLETA DE AMOSTRA",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-09-21",
+    "previousDate": "2026-10-02",
+    "movedAt": "2026-09-21T17:16:44.539Z",
+    "originalModified": true
+  },
+  {
+    "id": "custom-1790011380602",
+    "date": "2026-10-13",
+    "system": "Amostragem PVT PW104",
+    "name": "Atualização da Tabela C10",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  },
+  {
+    "id": "custom-1788960396943",
+    "date": "2026-10-14",
+    "system": "Confirmar -ajustar a Tabela C10 do Riser P4.",
+    "name": "Ajustar tabela C10",
+    "type": "Outro",
+    "priority": "Média",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "NA",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-09-14",
+    "previousDate": "2026-09-14",
+    "movedAt": "2026-09-14T17:07:25.710Z",
+    "originalModified": true
+  },
+  {
+    "id": "RiserP2-D180",
+    "date": "2026-10-26",
+    "system": "Riser-P2",
+    "name": "D+180 — Relatório de desempenho Riser-P2",
+    "type": "Prazo regulatório",
+    "priority": "Alta",
+    "status": "Planejada",
+    "owner": "Gestão SGM",
+    "approver": "",
+    "source": "RANP 44 / controle interno",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "Data planejada coincide com a data legal D+180.",
+    "icon": "calendar-days",
+    "color": "#243746",
+    "tag": "13FT0217",
+    "serial": "",
+    "eventCode": "PERFORMANCE_180",
+    "stage": "D180",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-10-26",
+    "originalModified": false
+  },
+  {
+    "id": "RiserP4-D180",
+    "date": "2026-12-18",
+    "system": "Riser-P4",
+    "name": "D+180 — Relatório de desempenho Riser-P4",
+    "type": "Prazo regulatório",
+    "priority": "Alta",
+    "status": "Planejada",
+    "owner": "Gestão SGM",
+    "approver": "",
+    "source": "RANP 44 / controle interno",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "Data legal 2026-12-20 cai em fim de semana; ação planejada antecipada para 2026-12-18.",
+    "icon": "calendar-days",
+    "color": "#243746",
+    "tag": "18FT1106",
+    "serial": "",
+    "eventCode": "PERFORMANCE_180",
+    "stage": "D180",
+    "calibrationScope": "NA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": "",
+    "originalDate": "2026-12-20",
+    "originalModified": true
+  },
+  {
+    "id": "custom-1789084748772",
+    "date": "2027-01-08",
+    "system": "1° Avaliação de Desempenho do MPFM Poço PE-EO105",
+    "name": "Avaliação semestral",
+    "type": "Marco operacional",
+    "priority": "Crítica",
+    "status": "Planejada",
+    "owner": "",
+    "approver": "",
+    "source": "Inclusão manual",
+    "origin": "CRUD local",
+    "dependencies": "",
+    "evidence": "",
+    "logistics": "",
+    "action": "",
+    "icon": "calendar-days",
+    "color": "#426c8c",
+    "tag": "",
+    "serial": "",
+    "eventCode": "OTHER",
+    "stage": "D180",
+    "calibrationScope": "SUBSEA",
+    "cycleDueDate": "",
+    "previousCalibrationDue": "",
+    "calibrationIntervalMonths": 12,
+    "calibrationStart": "",
+    "nextCalibrationDue": "",
+    "justification": "",
+    "ruleException": false,
+    "exceptionReason": ""
+  }
+];
+  const storageKey = "bacalhau-calendar-published-20260921181704371";
+  const previousStorageKeys = [];
+  const auditKey = "bacalhau-calendar-audit-v1";
+  let events;
+  try { const stored=JSON.parse(localStorage.getItem(storageKey))||previousStorageKeys.map(key=>{try{return JSON.parse(localStorage.getItem(key));}catch(_){return null;}}).find(Boolean)||[];const merged=new Map(initialEvents.map(event=>[event.id,event]));stored.forEach(event=>merged.set(event.id,event));events=[...merged.values()]; } catch (_) { events = initialEvents.slice(); }
+  let auditLog; try { auditLog=JSON.parse(localStorage.getItem(auditKey))||[]; } catch(_){ auditLog=[]; }
+  let selectedId = null;
+  const monthNames = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const weekdays = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+  const supportedYears=[2026,2027,2028];const nowInit=new Date();const state={year:supportedYears.includes(nowInit.getFullYear())?nowInit.getFullYear():2026,month:supportedYears.includes(nowInit.getFullYear())?nowInit.getMonth():0,all:false,system: "Todos", type: "Todos", status: "Todos", horizon: "all", critical: false };
+  const el = id => root.querySelector("#" + id);
+  const parseDate = iso => { const p = iso.split("-").map(Number); return new Date(p[0],p[1]-1,p[2]); };
+  const isoDate = date => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+  const previousBusinessDay = iso => { const date=parseDate(iso); while(date.getDay()===0||date.getDay()===6)date.setDate(date.getDate()-1); return isoDate(date); };
+  const isWeekend = iso => { const day=parseDate(iso).getDay(); return day===0||day===6; };
+  const isRegulatoryDeadline = event => /regulat/i.test(event.type||"") || /D\+30|D\+60|D\+180|deadline|limite regulatório/i.test(event.name||"");
+  const isClosedEvent = event => ["Atendida","ATENDIDO","Aprovada","Protocolada","Encerrada","N.A."].includes(event.status);
+  const isPlannedActivity = event => !isRegulatoryDeadline(event) && !isClosedEvent(event);
+  function normalizePlannedDate(event) { if(isPlannedActivity(event)&&isWeekend(event.date)){const original=event.date;event.date=previousBusinessDay(event.date);return `A atividade foi antecipada de ${formatDate(original)} para ${formatDate(event.date)}, último dia útil anterior.`;} return ""; }
+  const formatDate = iso => parseDate(iso).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"});
+  let initialAdjustments=0; events.forEach(event=>{if(normalizePlannedDate(event))initialAdjustments++;}); if(initialAdjustments){localStorage.setItem(storageKey,JSON.stringify(events));el("bc-notice").textContent=`${initialAdjustments} atividade(s) planejada(s) em fim de semana foram antecipadas para a sexta-feira anterior. Prazos regulatórios permaneceram na data legal.`;}
+  const unique = key => ["Todos",...new Set(events.map(e => e[key]))];
+  function fillSelect(node, values) { node.innerHTML = values.map(v => `<option value="${v}">${v}</option>`).join(""); }
+  fillSelect(el("bc-system"), unique("system")); fillSelect(el("bc-type"), unique("type")); fillSelect(el("bc-status"), unique("status")); fillSelect(el("bc-month-select"), monthNames.map((name,index)=>`${String(index+1).padStart(2,"0")} - ${name}`));
+  function filtered(){const now=new Date();const start=new Date(now.getFullYear(),now.getMonth(),now.getDate());const limit=state.horizon==="all"?null:new Date(start.getFullYear(),start.getMonth(),start.getDate()+Number(state.horizon));return events.filter(e=> (state.system === "Todos" || e.system === state.system) && (state.type === "Todos" || e.type === state.type) && (state.status === "Todos" || e.status === state.status) && (!state.critical || e.priority === "Crítica") && (!limit || (parseDate(e.date)>=start&&parseDate(e.date)<=limit))); }
+  function renderStats(list) {
+    const today=new Date();today.setHours(0,0,0,0);const future=list.filter(e=>parseDate(e.date)>=today);
+    const critical = future.filter(e => e.priority === "Crítica").length;
+    const regulatory = future.filter(e => e.type === "Prazo regulatório").length;
+    const risk = future.filter(e => e.status === "Risco").length;
+    el("bc-stats").innerHTML = [[future.length,"Eventos futuros"],[critical,"Críticos"],[regulatory,"Prazos regulatórios"],[risk,"Riscos explícitos"]].map(v => `<div class="card viz-stat"><span class="text-muted">${v[1]}</span><span class="viz-stat-value">${v[0]}</span></div>`).join("");
+  }
+  function eventIconSvg(name){const p={"gauge":'<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 15 4-5"/>',"calendar-days":'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01"/>',"siren":'<path d="M7 17v-5a5 5 0 0 1 10 0v5M5 21h14v-2H5zM12 2v2M3 12h2M19 12h2"/>',"file-text":'<path d="M6 2h9l4 4v16H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/>',"landmark":'<path d="m3 9 9-5 9 5M5 10h14M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18"/>',"wrench":'<path d="M14 6a4 4 0 0 0-5 5L3 17l4 4 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>',"database":'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v7c0 2 4 3 8 3s8-1 8-3V5M4 12v7c0 2 4 3 8 3s8-1 8-3v-7"/>',"circle-check":'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>'};return `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p[name]||p["calendar-days"]}</svg>`;}
+  function iconFor(e) { const map={"Prazo regulatório":"landmark","Prazo interno":"timer","Relatório":"file-text","Comissionamento":"wrench","Verificação":"gauge","Logística":"ship","Corte de dados":"database","Risco":"triangle-alert"}; return map[e.type] || "calendar-days"; }
+  function normalizeIdentity(value){return String(value||"").trim().toUpperCase().replace(/[^A-Z0-9]/g,"");}
+  function extractTag(e){if(e.tag)return e.tag;const text=[e.name,e.source,e.action].filter(Boolean).join(" ");const match=text.match(/\b(?:TAG\s*)?([0-9]{2}FT[0-9]{4})\b/i);return match?match[1].toUpperCase():"";}
+  function eventIdentity(e){return normalizeIdentity(e.serial)||normalizeIdentity(extractTag(e))||normalizeIdentity(e.system);}
+  function inferEventCode(e){if(e.eventCode)return e.eventCode==="D0"?"ANP_AUTH":e.eventCode;const text=`${e.type||""} ${e.name||""}`.toLowerCase();if(/autoriza|autorização anp|novo mpfm|marco zero|\bd0\b|in[ií]cio do ciclo/.test(text))return "ANP_AUTH";if(/relat[oó]rio.*(?:d\+?30|30 dias)|relat[oó]rio.*(?:d\+?60|60 dias)|relat[oó]rio conclusivo.*comission/.test(text))return "COMM_REPORT";if(/calibra/.test(text))return "CALIBRATION";if(/180 dias|d\+?180/.test(text))return "PERFORMANCE_180";if(/verifica/.test(text))return "VERIFICATION";if(/pvt|amostra|coleta/.test(text))return "PVT";return "OTHER";}
+  function inferStage(e){if(e.stage)return e.stage;const text=e.name||"";if(/d\+?30|30 dias/i.test(text))return "D30";if(/d\+?60|60 dias/i.test(text))return "D60";if(/d\+?180|180 dias/i.test(text))return "D180";if(["ANP_AUTH","D0"].includes(inferEventCode(e)))return "UNIQUE";return "NA";}
+  const eventRules={ANP_AUTH:{label:"AUTORIZAÇÃO ANP / MARCO ZERO • evento único",max:1,hard:true},COMM_REPORT:{label:"COMISSIONAMENTO • máximo 2 (D+30 e D+60)",max:2,hard:true,stages:["D30","D60"]},CALIBRATION:{label:"CALIBRAÇÃO • ciclo por plano Topside/Subsea",max:null,hard:false},PERFORMANCE_180:{label:"DESEMPENHO • ciclo D+180",max:null,hard:false},VERIFICATION:{label:"VERIFICAÇÃO DE DESEMPENHO",max:null,hard:false},PVT:{label:"PVT / COLETA",max:null,hard:false},OTHER:{label:"EVENTO GERAL",max:null,hard:false}};
+  function monthsBefore(iso,months){const d=parseDate(iso);d.setMonth(d.getMonth()-Number(months));return isoDate(d);}
+  function monthsAfter(iso,months){const d=parseDate(iso);d.setMonth(d.getMonth()+Number(months));return isoDate(d);}
+  function validateEventCandidate(candidate){const identity=eventIdentity(candidate);const code=inferEventCode(candidate);const stage=inferStage(candidate);const rule=eventRules[code]||eventRules.OTHER;const peers=events.filter(e=>e.id!==candidate.id&&eventIdentity(e)===identity);const exact=peers.find(e=>inferEventCode(e)===code&&inferStage(e)===stage&&e.date===candidate.date&&(code!=="CALIBRATION"||(e.calibrationScope||"NA")===(candidate.calibrationScope||"NA")));if(exact)return {ok:false,message:`Evento duplicado: já existe ${exact.name} em ${formatDate(exact.date)} para ${candidate.serial||extractTag(candidate)||candidate.system}.`};const sameCode=peers.filter(e=>inferEventCode(e)===code);if(code==="COMM_REPORT"&&!["D30","D60"].includes(stage))return {ok:false,message:"Relatório de comissionamento deve ser classificado como D+30 ou D+60."};if(code==="COMM_REPORT"&&sameCode.some(e=>inferStage(e)===stage))return {ok:false,message:`A etapa ${stage==="D30"?'D+30':'D+60'} já está cadastrada para este MPFM.`};if(code==="CALIBRATION"){if(!["TOPSIDE","SUBSEA"].includes(candidate.calibrationScope))return {ok:false,message:"Informe se o plano de calibração é Topside ou Subsea."};const prior=sameCode.filter(e=>(e.calibrationScope||"NA")===candidate.calibrationScope&&e.date<candidate.date).sort((a,b)=>b.date.localeCompare(a.date))[0];const due=candidate.cycleDueDate||prior?.nextCalibrationDue||"";if(due&&candidate.date<monthsBefore(due,3)){if(!String(candidate.justification||"").trim())return {ok:false,message:`Calibração ${candidate.calibrationScope} antecipada: a janela sem justificativa começa em ${formatDate(monthsBefore(due,3))}. Informe a justificativa.`};return {ok:true,exception:true,message:`Calibração antecipada aceita com justificativa. Vencimento do ciclo anterior: ${formatDate(due)}.`};}return {ok:true};}if(rule.max!==null&&sameCode.length>=rule.max){if(rule.hard)return {ok:false,message:`Limite atingido: ${rule.label}. Já existem ${sameCode.length} ocorrência(s) para este MPFM.`};}return {ok:true};}
+  function ruleLabel(e){return (eventRules[inferEventCode(e)]||eventRules.OTHER).label;}
+  function eventButton(e) { const draggable=true; const legal=isRegulatoryDeadline(e);const code=inferEventCode(e);const stage=inferStage(e);const moved=Boolean(e.originalModified||(e.originalDate&&e.originalDate!==e.date));const original=e.originalDate||e.date;const movedLabel=moved?`<span class="bc-event-moved"><i data-lucide="history" aria-hidden="true"></i> ALTERADO · Atual: ${formatDate(e.date)} · Original: ${formatDate(original)}</span>`:"";const customColor=Boolean(e.color);const colorStyle=customColor?` style="--card-color:${e.color}"`:"";const identity=e.serial||extractTag(e)||"MPFM";const stageLabel=stage==="UNIQUE"?"Único":stage==="NA"?e.status:stage.replace("D","D+"); return `<button class="bc-event${e.id===selectedId?' is-selected':''}" type="button" draggable="${draggable}" data-legal="${legal}" data-moved="${moved}" data-custom-color="${customColor}" data-event-code="${code}" data-event-id="${e.id}" data-priority="${e.priority}" data-status="${e.status}"${colorStyle} aria-label="Abrir ${e.system}: ${e.name}, ${formatDate(e.date)}${moved?`, originalmente em ${formatDate(original)}`:''}"><span class="bc-event-top"><span class="bc-event-icon">${eventIconSvg(e.icon||iconFor(e))}</span><span class="bc-event-main"><span class="bc-event-system">${e.system}</span><span class="bc-event-meta"><span class="bc-event-chip">${identity}</span><span class="bc-event-chip">${stageLabel}</span></span></span><span class="bc-event-grip" aria-hidden="true">⋮⋮</span></span><span class="bc-rule-label">${ruleLabel(e)}</span>${legal?'<span class="bc-legal-label text-small">MARCO LEGAL — data alterada fica rastreada</span>':""}<span class="bc-event-name text-small">${e.name}</span>${movedLabel}</button>`; }
+  function renderMonth(year,month,list){
+    const first=new Date(year,month,1);const last=new Date(year,month+1,0);const start=new Date(year,month,1-first.getDay());
+    let html = `<section class="bc-month"><div class="bc-month-head"><h3><span class="bc-month-name">${monthNames[month]}</span><span class="bc-month-year">${year}</span></h3><span class="text-small text-muted">${list.filter(e => parseDate(e.date).getFullYear()===year&&parseDate(e.date).getMonth()===month).length} eventos</span></div><div class="bc-grid">`;
+    html += weekdays.map(w => `<div class="bc-weekday">${w}</div>`).join("");
+    for (let i=0;i<42;i++) { const day = new Date(start); day.setDate(start.getDate()+i); const iso=isoDate(day); const dayEvents=list.filter(e => e.date===iso); const out=day.getMonth()!==month; const weekend=day.getDay()===0||day.getDay()===6; const anpEvent=dayEvents.find(e=>inferEventCode(e)==="ANP_AUTH"); const dayStyle=anpEvent?.color?` style="--anp-color:${anpEvent.color}"`:""; html += `<div class="bc-day${out?" is-out":""}${weekend?" is-weekend":""}${anpEvent?" has-anp-authorization":""}" data-day="${iso}"${dayStyle} aria-label="${formatDate(iso)}. Clique para incluir atividade."><span class="bc-day-number">${day.getDate()}</span>${dayEvents.map(eventButton).join("")}</div>`; if(day>last && day.getDay()===6 && i>=34) break; }
+    return html + "</div></section>";
+  }
+  function renderList(list) {
+    const today=new Date();today.setHours(0,0,0,0);const sorted=list.slice().filter(e=>parseDate(e.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
+    el("bc-list").innerHTML=sorted.map(e=>`<div class="bc-list-row"><strong>${formatDate(e.date)}</strong><span>${e.system}</span><button class="btn btn-ghost" type="button" data-event-id="${e.id}">${e.name}</button><span class="bc-list-status viz-badge">${e.status}</span></div>`).join("") || '<p class="text-muted">Nenhum evento com os filtros selecionados.</p>';
+  }
+  function persist() { localStorage.setItem(storageKey,JSON.stringify(events)); }
+  function logAudit(action,event,before="") { auditLog.unshift({timestamp:new Date().toISOString(),action,id:event?.id||"",system:event?.system||"",name:event?.name||"",before});auditLog=auditLog.slice(0,250);localStorage.setItem(auditKey,JSON.stringify(auditLog)); }
+  function renderAudit() { el("bc-audit-list").innerHTML=auditLog.length?auditLog.map(a=>`<div class="bc-list-row"><span>${new Date(a.timestamp).toLocaleString("pt-BR")}</span><span>${a.action}</span><span>${a.system} — ${a.name}</span><span class="text-small text-muted">${a.id}</span></div>`).join(""):'<p class="text-muted">Nenhuma alteração local registrada.</p>'; }
+  function icsEscape(value) { return String(value||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n"); }
+  function icsUnescape(value) { return String(value||"").replace(/\\n/gi,"\n").replace(/\\([,;\\])/g,"$1"); }
+  function icsDay(iso) { return iso.replace(/-/g,""); }
+  function nextDay(iso) { const d=parseDate(iso);d.setDate(d.getDate()+1);return isoDate(d); }
+  function buildIcs(list) { const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//SGM Bacalhau//Calendario Regulatorio//PT-BR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:SGM Bacalhau - Sistema Multifasico"];
+    list.forEach(e=>{const description=[`Status: ${e.status}`,`Prioridade: ${e.priority}`,`Responsável: ${e.owner||"A definir"}`,`Fonte: ${e.source||""}`,`Logística: ${e.logistics||""}`,`Ação: ${e.action||""}`].join("\n");lines.push("BEGIN:VEVENT",`UID:${icsEscape(e.id)}@sgm-bacalhau`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${icsDay(e.date)}`,`DTEND;VALUE=DATE:${icsDay(nextDay(e.date))}`,`SUMMARY:${icsEscape(e.system+" — "+e.name)}`,`DESCRIPTION:${icsEscape(description)}`,`CATEGORIES:${icsEscape(e.type)},${icsEscape(e.priority)},${icsEscape(e.system)}`,`X-BACALHAU-STATUS:${icsEscape(e.status)}`,`X-BACALHAU-ORIGIN:${icsEscape(e.origin||"Calendário HTML")}`,"END:VEVENT");});lines.push("END:VCALENDAR");return lines.join("\r\n"); }
+  function downloadIcs(list,name) { const blob=new Blob([buildIcs(list)],{type:"text/calendar;charset=utf-8"});const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000); }
+  function parseIcs(text) { const unfolded=text.replace(/\r?\n[ \t]/g,"");const blocks=unfolded.split("BEGIN:VEVENT").slice(1).map(x=>x.split("END:VEVENT")[0]);return blocks.map((block,index)=>{const get=key=>{const match=block.match(new RegExp("^"+key+"[^:]*:(.*)$","mi"));return match?icsUnescape(match[1].trim()):"";};const raw=get("DTSTART");const date=raw.length>=8?`${raw.slice(0,4)}-${raw.slice(4,6)}-${raw.slice(6,8)}`:"";const summary=get("SUMMARY");const parts=summary.split(" — ");const categories=get("CATEGORIES").split(",").map(icsUnescape);return {id:get("UID")||`ics-${Date.now()}-${index}`,date,system:parts.length>1?parts.shift():"Outlook",name:parts.length?parts.join(" — "):summary,type:categories[0]||"Outro",priority:categories[1]||"Média",status:get("X-BACALHAU-STATUS")||"Planejada",owner:"",source:"Outlook / ICS",origin:"Importação ICS",logistics:"",action:get("DESCRIPTION")};}).filter(e=>e.date&&e.name); }
+  function ensureXlsx(){if(!window.XLSX){alert("Leitor Excel não carregado. Verifique se este computador tem acesso ao CDN da biblioteca XLSX ou use Backup JSON/CSV.");return false;}return true;}
+  function normalizeExcelDate(value){if(value instanceof Date&&!Number.isNaN(value))return isoDate(value);const raw=String(value||"").trim();if(!raw)return"";if(/^\d{4}-\d{2}-\d{2}$/.test(raw))return raw;const br=raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);if(br)return`${br[3]}-${br[2].padStart(2,"0")}-${br[1].padStart(2,"0")}`;if(/^\d+(\.\d+)?$/.test(raw)){const serial=Number(raw);if(serial>30000&&serial<60000){const date=new Date(Date.UTC(1899,11,30+serial));return date.toISOString().slice(0,10);}}const parsed=new Date(raw);return Number.isNaN(parsed)?raw:isoDate(new Date(parsed.getFullYear(),parsed.getMonth(),parsed.getDate()));}
+  function cleanExcelId(value){return String(value||"").trim()||`excel-${Date.now()}-${Math.random().toString(36).slice(2,8)}`;}
+  function eventFromExcelRow(row,sheetName,index){const get=(...names)=>{for(const name of names){if(row[name]!==undefined&&row[name]!==null&&String(row[name]).trim()!=="")return row[name];}return"";};if(sheetName==="02_SYNC_HTML"){const date=normalizeExcelDate(get("date","Data planejada"));const system=String(get("system","Sistema/Poço","Sistema")).trim();const name=String(get("name","Evento")).trim();if(!date||!system||!name)return null;return {id:cleanExcelId(get("id","ID")),date,system,name,type:String(get("type","Tipo")||"Outro"),priority:String(get("priority","Prioridade")||"Média"),status:String(get("status","Status","Status/workflow")||"Planejada"),owner:String(get("owner","Responsável")||""),source:String(get("source","Fonte")||"Importação Excel"),origin:String(get("origin")||"Importação Excel"),action:String(get("action","Observação / logística / justificativa","notes")||""),eventCode:String(get("eventCode","Código regra","Regra do evento")||"OTHER"),stage:String(get("stage","Etapa")||"NA"),tag:String(get("tag","TAG MPFM")||""),serial:String(get("serial","Nº série")||""),icon:String(get("icon","Ícone")||"calendar-days"),color:String(get("color","Cor")||"#426c8c"),originalDate:normalizeExcelDate(get("originalDate","Data legal"))||"",originalModified:String(get("originalModified")||"").toUpperCase()==="TRUE"};}
+    const date=normalizeExcelDate(get("Data planejada","date","Data"));const system=String(get("Sistema/Poço","system","Sistema")).trim();const name=String(get("Evento","name")).trim();if(!date||!system||!name)return null;return {id:cleanExcelId(get("ID","id")||`${system}-${date}-${index}`),date,system,tag:String(get("TAG MPFM","tag")||""),serial:String(get("Nº série","serial")||""),name,type:String(get("Tipo","type")||"Outro"),eventCode:String(get("Código regra","Regra do evento","eventCode")||"OTHER"),stage:String(get("Etapa","stage")||"NA"),priority:String(get("Prioridade","priority")||"Média"),status:String(get("Status","Status/workflow","status")||"Planejada"),owner:String(get("Responsável","owner")||""),source:String(get("Fonte","source")||"Importação Excel"),origin:`Importação Excel - ${sheetName}`,icon:String(get("Ícone","icon")||"calendar-days"),color:String(get("Cor","color")||"#426c8c"),action:String(get("Observação","Observação / logística / justificativa","Logística","Justificativa para repetição/exceção")||""),originalDate:normalizeExcelDate(get("Data legal","originalDate"))||"",originalModified:false};}
+  function rowsFromSheet(workbook,sheetName){const sheet=workbook.Sheets[sheetName];if(!sheet)return[];return XLSX.utils.sheet_to_json(sheet,{defval:"",raw:false,dateNF:"yyyy-mm-dd"});}
+  function importExcelWorkbook(workbook){const candidates=["02_SYNC_HTML","01_ENTRADA_UNICA","04_ENTRADA_CRONOGRAMA"];let imported=[];let sourceSheet="";for(const name of candidates){const rows=rowsFromSheet(workbook,name);const mapped=rows.map((row,index)=>eventFromExcelRow(row,name,index)).filter(Boolean);if(mapped.length){imported=mapped;sourceSheet=name;break;}}if(!imported.length)throw new Error("Não encontrei eventos nas abas 02_SYNC_HTML, 01_ENTRADA_UNICA ou 04_ENTRADA_CRONOGRAMA.");let adjusted=0;imported.forEach(item=>{if(normalizePlannedDate(item))adjusted++;const idx=events.findIndex(e=>e.id===item.id);if(idx>=0)events[idx]={...events[idx],...item};else events.push(item);logAudit(idx>=0?"IMPORTAÇÃO EXCEL - ATUALIZAÇÃO":"IMPORTAÇÃO EXCEL - NOVO",item,sourceSheet);});events.sort((a,b)=>a.date.localeCompare(b.date)||a.system.localeCompare(b.system));persist();refreshFilterOptions();render();el("bc-notice").textContent=`${imported.length} evento(s) importado(s) do Excel pela aba ${sourceSheet}.${adjusted?` ${adjusted} antecipado(s) por cair em fim de semana.`:""}`;}
+  function exportExcelWorkbook(){if(!ensureXlsx())return;const wb=XLSX.utils.book_new();const entrada=events.map(e=>({"ID":e.id,"Sistema/Poço":e.system,"TAG MPFM":e.tag||extractTag(e)||"","Nº série":e.serial||"","Evento":e.name,"Código regra":inferEventCode(e),"Etapa":inferStage(e),"Data legal":e.originalDate||e.date,"Data planejada":e.date,"D0/Marco Zero vinculado":e.d0||e.originalDate||"","Tipo":e.type,"Prioridade":e.priority,"Status":e.status,"Responsável":e.owner||"","Fonte":e.source||"","Ícone":e.icon||iconFor(e),"Cor":e.color||"#426c8c","Observação":e.action||e.notes||"","Enviar ao HTML":"SIM"}));const sync=events.map(e=>({id:e.id,date:e.date,system:e.system,name:e.name,type:e.type,priority:e.priority,status:e.status,owner:e.owner||"",source:e.source||"",origin:e.origin||"HTML",action:e.action||"",eventCode:inferEventCode(e),stage:inferStage(e),tag:e.tag||extractTag(e)||"",serial:e.serial||"",icon:e.icon||iconFor(e),color:e.color||"#426c8c",originalDate:e.originalDate||e.date,originalModified:String(Boolean(e.originalModified)),notes:e.notes||e.action||""}));const cron=events.map(e=>({"Data planejada":e.date,"Sistema/Poço":e.system,"TAG MPFM":e.tag||extractTag(e)||"","Nº série":e.serial||"","Evento":e.name,"Tipo":e.type,"Regra do evento":inferEventCode(e),"Etapa":inferStage(e),"Prioridade":e.priority,"Status/workflow":e.status,"Responsável":e.owner||"","Observação / logística / justificativa":e.action||e.notes||""}));XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(entrada),"01_ENTRADA_UNICA");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(sync),"02_SYNC_HTML");XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(cron),"04_ENTRADA_CRONOGRAMA");XLSX.writeFile(wb,"Cronograma_SGM_Bacalhau_export_HTML.xlsx");el("bc-notice").textContent=`${events.length} evento(s) exportado(s) para Excel.`;}
+  function refreshFilterOptions() { const values={system:state.system,type:state.type,status:state.status}; fillSelect(el("bc-system"),unique("system"));fillSelect(el("bc-type"),unique("type"));fillSelect(el("bc-status"),unique("status")); for(const key of Object.keys(values)){const node=el("bc-"+key);if([...node.options].some(o=>o.value===values[key]))node.value=values[key];else state[key]="Todos";} }
+  function showDetail(id) { const e=events.find(x=>x.id===id); if(!e)return; selectedId=id; el("bc-detail-title").textContent=`${formatDate(e.date)} — ${e.system}: ${e.name}`; el("bc-detail-status").textContent=e.status; const evidence=e.evidence?`<br><strong>Evidência:</strong> <a href="${e.evidence}" target="_blank" rel="noopener">abrir documento</a>`:""; const identity=e.serial||extractTag(e)||e.system; const exception=e.ruleException?`<br><strong>Exceção justificada:</strong> ${e.justification||e.exceptionReason||"Registrada"}`:""; const calibration=inferEventCode(e)==="CALIBRATION"?`<br><strong>Plano de calibração:</strong> ${e.calibrationScope||"A definir"} &nbsp;•&nbsp; <strong>Início da contagem:</strong> ${formatDate(e.calibrationStart||e.date)} &nbsp;•&nbsp; <strong>Próximo vencimento:</strong> ${e.nextCalibrationDue?formatDate(e.nextCalibrationDue):"A definir"}`:""; el("bc-detail-body").innerHTML=`<strong>MPFM:</strong> ${identity} &nbsp;•&nbsp; <strong>Regra:</strong> ${ruleLabel(e)} &nbsp;•&nbsp; <strong>Etapa:</strong> ${inferStage(e)}<br><strong>Prioridade:</strong> ${e.priority} &nbsp;•&nbsp; <strong>Tipo:</strong> ${e.type} &nbsp;•&nbsp; <strong>Responsável:</strong> ${e.owner || "A definir"}<br><strong>Aprovador:</strong> ${e.approver||"A definir"} &nbsp;•&nbsp; <strong>Dependências:</strong> ${e.dependencies||"Nenhuma registrada"}<br><strong>Fonte:</strong> ${e.source} &nbsp;•&nbsp; <strong>Origem:</strong> ${e.origin}<br><strong>Logística:</strong> ${e.logistics || "A definir"}<br><strong>Ação:</strong> ${e.action || "A definir"}${calibration}${exception}${evidence}`; el("bc-detail").hidden=false; if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}}); }
+  function openForm(event) { const e=event || {}; el("bc-form-title").textContent=e.id?"Editar evento":"Novo evento"; el("bc-form-id").value=e.id||""; el("bc-form-date").value=e.date||""; el("bc-form-system").value=e.system||""; el("bc-form-tag").value=e.tag||extractTag(e)||""; el("bc-form-serial").value=e.serial||""; el("bc-form-name").value=e.name||""; el("bc-form-type").value=e.type||"Prazo regulatório"; el("bc-form-event-code").value=inferEventCode(e); el("bc-form-stage").value=inferStage(e); el("bc-form-calibration-scope").value=e.calibrationScope||"NA"; el("bc-form-cycle-due").value=e.cycleDueDate||e.previousCalibrationDue||""; el("bc-form-calibration-interval").value=e.calibrationIntervalMonths||12; el("bc-form-justification").value=e.justification||""; el("bc-form-priority").value=e.priority||"Média"; el("bc-form-status").value=e.status||"Planejada"; el("bc-form-owner").value=e.owner||""; el("bc-form-approver").value=e.approver||""; el("bc-form-source").value=e.source||""; el("bc-form-dependencies").value=e.dependencies||""; el("bc-form-evidence").value=e.evidence||""; el("bc-form-recurrence").value=e.recurrence||"none";el("bc-form-recurrence-until").value=e.recurrenceUntil||"2027-12-31";el("bc-form-delete-series").hidden=!e.seriesId; el("bc-form-logistics").value=e.logistics||""; el("bc-form-action").value=e.action||""; el("bc-dialog").showModal(); }
+  function render(){const list=filtered();renderStats(list);const months=state.all?[0,1,2,3,4,5,6,7,8,9,10,11]:[state.month];el("bc-view").innerHTML=months.map(m=>renderMonth(state.year,m,list)).join("");el("bc-month-label").textContent=state.all?`Janeiro a dezembro de ${state.year}`:`${monthNames[state.month]} ${state.year}`;el("bc-year-select").value=String(state.year);el("bc-month-select").value=`${String(state.month+1).padStart(2,"0")} - ${monthNames[state.month]}`;el("bc-month-select").disabled=state.all;el("bc-all").setAttribute("aria-pressed",String(state.all));el("bc-all").innerHTML=state.all?'<i data-lucide="calendar-days"></i> Ver mês selecionado':'<i data-lucide="calendar-range"></i> Ver ano inteiro';renderList(list);el("bc-prev").disabled=state.all&&state.year===2026;el("bc-next").disabled=state.all&&state.year===2028;if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}});}
+  root.addEventListener("click",e=>{ const trigger=e.target.closest("[data-event-id]"); if(trigger){const item=events.find(x=>x.id===trigger.dataset.eventId);if(item){selectedId=item.id;if(document.documentElement.dataset.calendarMode==="view")showDetail(item.id);else{openForm(item);selectIcon(item.icon||iconFor(item));}}return;} const day=e.target.closest("[data-day]");if(day&&document.documentElement.dataset.calendarMode!=="view"){openForm({date:day.dataset.day,status:"Planejada",priority:"Média",type:"Outro",origin:"CRUD local"});} });
+  root.addEventListener("dragstart",e=>{const trigger=e.target.closest('[data-event-id][draggable="true"]');if(!trigger)return;e.dataTransfer.setData("text/plain",trigger.dataset.eventId);e.dataTransfer.effectAllowed="move";});
+  root.addEventListener("dragover",e=>{const day=e.target.closest("[data-day]");if(!day)return;e.preventDefault();day.classList.add("is-drag-over");e.dataTransfer.dropEffect="move";});
+  root.addEventListener("dragleave",e=>{const day=e.target.closest("[data-day]");if(day)day.classList.remove("is-drag-over");});
+  root.addEventListener("drop",e=>{const day=e.target.closest("[data-day]");if(!day)return;e.preventDefault();day.classList.remove("is-drag-over");const id=e.dataTransfer.getData("text/plain");const item=events.find(x=>x.id===id);if(!item)return;const before=item.date;const requested=day.dataset.day;const adjusted=isPlannedActivity(item)&&isWeekend(requested)?previousBusinessDay(requested):requested;if(adjusted===before)return;if(!item.originalDate)item.originalDate=before;item.previousDate=before;item.date=adjusted;if(inferEventCode(item)==="CALIBRATION"){item.calibrationStart=item.date;item.nextCalibrationDue=monthsAfter(item.date,item.calibrationIntervalMonths||12);}item.movedAt=new Date().toISOString();item.originalModified=true;const message=adjusted!==requested?`Fim de semana bloqueado: card movido para ${formatDate(adjusted)}. Data original preservada: ${formatDate(item.originalDate)}.`:`Card movido para ${formatDate(adjusted)}. Data original preservada: ${formatDate(item.originalDate)}.`;logAudit("REAGENDAMENTO RASTREADO",item,`Data anterior: ${before}; data original: ${item.originalDate}`);el("bc-notice").textContent=message;persist();events.sort((a,b)=>a.date.localeCompare(b.date)||a.system.localeCompare(b.system));render();showDetail(id);});
+  el("bc-system").addEventListener("change",e=>{state.system=e.target.value;render();}); el("bc-type").addEventListener("change",e=>{state.type=e.target.value;render();}); el("bc-status").addEventListener("change",e=>{state.status=e.target.value;render();}); el("bc-critical").addEventListener("change",e=>{state.critical=e.target.checked;render();});
+  el("bc-horizon").addEventListener("change",e=>{state.horizon=e.target.value;render();});
+  el("bc-reset").addEventListener("click",()=>{state.system="Todos";state.type="Todos";state.status="Todos";state.horizon="all";state.critical=false;el("bc-system").value="Todos";el("bc-type").value="Todos";el("bc-status").value="Todos";el("bc-horizon").value="all";el("bc-critical").checked=false;render();});
+  el("bc-add").addEventListener("click",()=>openForm(null));
+  el("bc-export").addEventListener("click",()=>{const list=filtered();downloadIcs(list,"SGM_Bacalhau_Calendario_2026.ics");el("bc-notice").textContent=`${list.length} evento(s) exportado(s) em formato compatível com Outlook.`;});
+  const equinorLogoData="data:image/png;base64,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";
+  function cardText(v,f="—"){return String(v||f).replace(/\s+/g," ").trim()||f;}
+  async function generateEventCardPng(item,kind="auto"){if(!item){alert("Selecione um evento.");return;}if(kind==="auto")kind=/cancel/i.test(item.status||"")?"cancelado":(item.originalModified||(item.originalDate&&item.originalDate!==item.date)?"alterado":"novo");const cfg={novo:["NOVO EVENTO","#167D57"],alterado:["EVENTO ALTERADO","#A66A00"],cancelado:["EVENTO CANCELADO","#BA0C2F"]}[kind];const c=document.createElement("canvas");c.width=1200;c.height=675;const x=c.getContext("2d");x.fillStyle="#F6F8FA";x.fillRect(0,0,1200,675);x.fillStyle="#243746";x.fillRect(0,0,1200,120);x.fillStyle="#FF1243";x.fillRect(0,116,1200,4);x.fillStyle="#fff";x.font="700 28px Segoe UI";x.fillText("SGM | BACALHAU",56,48);x.font="500 18px Segoe UI";x.fillText("MEDIÇÃO MULTIFÁSICA • PROGRAMAÇÃO E AGENDA",56,80);x.fillStyle="#fff";x.beginPath();x.roundRect(930,22,220,76,14);x.fill();const img=new Image();img.src=equinorLogoData;try{await img.decode();x.drawImage(img,950,40,180,42);}catch(_){}x.fillStyle=cfg[1];x.font="800 22px Segoe UI";x.fillText(cfg[0],56,170);const d=parseDate(item.date);x.fillStyle="#243746";x.font="800 64px Segoe UI";x.fillText(String(d.getDate()).padStart(2,"0"),56,270);x.font="800 24px Segoe UI";x.fillText(monthNames[d.getMonth()].slice(0,3).toUpperCase()+" "+d.getFullYear(),58,310);x.fillStyle="#172033";x.font="800 22px Segoe UI";x.fillText(cardText(item.system).toUpperCase(),286,230);x.font="700 38px Segoe UI";const words=cardText(item.name).split(" ");let line="",yy=285;for(const w of words){const test=line?line+" "+w:w;if(x.measureText(test).width>820&&line){x.fillText(line,286,yy);yy+=48;line=w;}else line=test;}if(line)x.fillText(line,286,yy);x.fillStyle=cfg[1];x.beginPath();x.roundRect(286,410,220,42,21);x.fill();x.fillStyle="#fff";x.font="700 18px Segoe UI";x.fillText(kind==="cancelado"?"Cancelado":cardText(item.status,"Planejada"),306,438);x.fillStyle="#5E6B7A";x.font="600 18px Segoe UI";x.fillText(`TAG: ${cardText(item.tag||extractTag(item),"A definir")}`,540,438);x.fillStyle="#fff";x.beginPath();x.roundRect(56,490,1088,112,18);x.fill();x.fillStyle="#243746";x.font="700 16px Segoe UI";x.fillText("RESPONSÁVEL",82,524);x.fillStyle="#172033";x.font="600 19px Segoe UI";x.fillText(cardText(item.owner,"A definir"),82,552);x.fillStyle="#243746";x.fillRect(0,637,1200,38);x.fillStyle="#fff";x.font="500 15px Segoe UI";x.fillText("Calendário Regulatório SGM • Consulte a versão oficial no SharePoint",56,662);const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`Card_${kind}_${cardText(item.system).replace(/[^A-Za-z0-9_-]/g,"_")}_${item.date}.png`;a.click();}
+  el("bc-card-png").addEventListener("click",()=>generateEventCardPng(events.find(x=>x.id===selectedId),el("bc-card-model").value));
+  el("bc-export-one").addEventListener("click",()=>{const e=events.find(x=>x.id===selectedId);if(e){downloadIcs([e],`SGM_Bacalhau_${e.system}_${e.date}.ics`);el("bc-notice").textContent="Evento exportado para Outlook (.ics).";}});
+  el("bc-import").addEventListener("click",()=>el("bc-import-file").click());
+  el("bc-import-file").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;const imported=parseIcs(await file.text());let adjusted=0;imported.forEach(item=>{if(normalizePlannedDate(item))adjusted++;const index=events.findIndex(e=>e.id===item.id);if(index>=0)events[index]={...events[index],...item};else events.push(item);});events.sort((a,b)=>a.date.localeCompare(b.date)||a.system.localeCompare(b.system));persist();refreshFilterOptions();render();el("bc-notice").textContent=`${imported.length} evento(s) importado(s) do Outlook/ICS.${adjusted?` ${adjusted} antecipado(s) por cair em fim de semana.`:""}`;event.target.value="";});
+  el("bc-import-excel").addEventListener("click",()=>{if(ensureXlsx())el("bc-import-excel-file").click();});
+  el("bc-import-excel-file").addEventListener("change",async event=>{const file=event.target.files[0];if(!file)return;try{if(!ensureXlsx())return;const buffer=await file.arrayBuffer();const workbook=XLSX.read(buffer,{type:"array",cellDates:true});importExcelWorkbook(workbook);}catch(error){console.error(error);alert(`Não foi possível importar o Excel: ${error.message}`);el("bc-notice").textContent=`Falha na importação do Excel: ${error.message}`;}finally{event.target.value="";}});
+  el("bc-export-excel").addEventListener("click",()=>exportExcelWorkbook());
+  el("bc-edit").addEventListener("click",()=>{const e=events.find(x=>x.id===selectedId);if(e)openForm(e);});
+  el("bc-delete").addEventListener("click",()=>{const e=events.find(x=>x.id===selectedId);if(!e)return;if(confirm(`Excluir o evento "${e.name}"?`)){logAudit("EXCLUSÃO",e);events=events.filter(x=>x.id!==selectedId);selectedId=null;persist();refreshFilterOptions();el("bc-detail").hidden=true;render();}});
+  el("bc-restore").addEventListener("click",()=>{if(confirm("Restaurar todos os eventos originais da planilha e descartar alterações locais?")){events=initialEvents.slice();localStorage.removeItem(storageKey);selectedId=null;refreshFilterOptions();el("bc-detail").hidden=true;render();}});
+  el("bc-cancel").addEventListener("click",()=>el("bc-dialog").close());
+  el("bc-form-delete").addEventListener("click",()=>{const id=el("bc-form-id").value||selectedId;const item=events.find(x=>x.id===id);if(!item){alert("Evento não localizado.");return;}if(confirm(`Excluir definitivamente o card "${item.name}"? A exclusão ficará registrada na trilha de auditoria.`)){logAudit("EXCLUSÃO PELO FORMULÁRIO",item,JSON.stringify(item));events=events.filter(x=>x.id!==item.id);selectedId=null;persist();refreshFilterOptions();el("bc-dialog").close();el("bc-detail").hidden=true;render();el("bc-notice").textContent="Card excluído. A operação foi registrada na trilha de auditoria.";}});
+  el("bc-form-delete-series").addEventListener("click",()=>{const id=el("bc-form-id").value||selectedId;const item=events.find(x=>x.id===id);if(!item?.seriesId){alert("Este evento não pertence a uma série.");return;}const members=events.filter(x=>x.seriesId===item.seriesId);if(confirm(`Excluir toda a série (${members.length} ocorrências)?`)){members.forEach(x=>logAudit("EXCLUSÃO DE SÉRIE",x,JSON.stringify(x)));events=events.filter(x=>x.seriesId!==item.seriesId);selectedId=null;persist();refreshFilterOptions();el("bc-dialog").close();el("bc-detail").hidden=true;render();}});
+  el("bc-export-json").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),events,auditLog},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="SGM_Bacalhau_Backup_Calendario.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+  el("bc-publish-html").addEventListener("click",()=>{try{const now=new Date();const fileName=`Calendario_Regulatorio_Bacalhau_2026-2028_Publicado_${now.toISOString().slice(0,10)}.html`;let html="<!DOCTYPE html>\n"+document.documentElement.outerHTML;html=html.replace(/const initialEvents = \[.*?\n\];/s,`const initialEvents = ${JSON.stringify(events,null,2)};`);html=html.replace(/const storageKey = "[^"]+";/,`const storageKey = "bacalhau-calendar-published-${now.toISOString().replace(/[^0-9]/g,"")}";`);html=html.replace('<html lang="pt-BR" data-calendar-mode="view"','<html lang="pt-BR" data-calendar-mode="view"');const blob=new Blob([html],{type:"text/html;charset=utf-8"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);logAudit("PUBLICAÇÃO HTML",{id:"arquivo-publicado",system:"Calendário",name:fileName});el("bc-notice").textContent=`Versão publicada com ${events.length} eventos.`;}catch(error){alert("Falha na publicação: "+error.message);}});
+  el("bc-audit").addEventListener("click",()=>{renderAudit();el("bc-audit-dialog").showModal();});el("bc-audit-close").addEventListener("click",()=>el("bc-audit-dialog").close());el("bc-audit-clear").addEventListener("click",()=>{if(confirm("Limpar a trilha de auditoria armazenada neste navegador?")){auditLog=[];localStorage.removeItem(auditKey);renderAudit();}});
+  let editSnapshot=null;
+  let pendingRuleData=null;
+  function candidateFromForm(){return {id:el("bc-form-id").value||`custom-${Date.now()}`,date:el("bc-form-date").value,system:el("bc-form-system").value.trim(),tag:el("bc-form-tag").value.trim().toUpperCase(),serial:el("bc-form-serial").value.trim().toUpperCase(),name:el("bc-form-name").value.trim(),type:el("bc-form-type").value,eventCode:el("bc-form-event-code").value,stage:el("bc-form-stage").value,calibrationScope:el("bc-form-calibration-scope").value,cycleDueDate:el("bc-form-cycle-due").value,calibrationIntervalMonths:Number(el("bc-form-calibration-interval").value)||12,justification:el("bc-form-justification").value.trim()};}
+  el("bc-form").addEventListener("submit",event=>{const candidate=candidateFromForm();const recurrence=el("bc-form-recurrence").value;let validation=validateEventCandidate(candidate);if(candidate.eventCode!=="OTHER"&&!candidate.tag&&!candidate.serial)validation={ok:false,message:"Informe o TAG ou o número de série do MPFM para aplicar a trava de duplicidade."};if(recurrence!=="none"&&(eventRules[candidate.eventCode]||eventRules.OTHER).max!==null)validation={ok:false,message:"Recorrência automática não é permitida para evento único ou limitado. Cadastre cada etapa controlada individualmente."};if(!validation.ok){event.preventDefault();event.stopImmediatePropagation();pendingRuleData=null;el("bc-notice").textContent=validation.message;alert(validation.message);return;}pendingRuleData={tag:candidate.tag,serial:candidate.serial,eventCode:candidate.eventCode,stage:candidate.stage,calibrationScope:candidate.calibrationScope,cycleDueDate:candidate.cycleDueDate,previousCalibrationDue:candidate.cycleDueDate,calibrationIntervalMonths:candidate.calibrationIntervalMonths,calibrationStart:candidate.eventCode==="CALIBRATION"?candidate.date:"",nextCalibrationDue:candidate.eventCode==="CALIBRATION"?monthsAfter(candidate.date,candidate.calibrationIntervalMonths):"",justification:candidate.justification,ruleException:Boolean(validation.exception),exceptionReason:validation.message||""};},{capture:true});
+  el("bc-form").addEventListener("submit",()=>{const id=el("bc-form-id").value;const existing=id?events.find(x=>x.id===id):null;editSnapshot=existing?{...existing}:null;},{capture:true});
+  el("bc-form").addEventListener("submit",event=>{event.preventDefault();const id=el("bc-form-id").value||`custom-${Date.now()}`;const item={id,date:el("bc-form-date").value,system:el("bc-form-system").value.trim(),name:el("bc-form-name").value.trim(),type:el("bc-form-type").value,priority:el("bc-form-priority").value,status:el("bc-form-status").value,owner:el("bc-form-owner").value.trim(),approver:el("bc-form-approver").value.trim(),source:el("bc-form-source").value.trim()||"Inclusão manual",origin:"CRUD local",dependencies:el("bc-form-dependencies").value.trim(),evidence:el("bc-form-evidence").value.trim(),logistics:el("bc-form-logistics").value.trim(),action:el("bc-form-action").value.trim(),icon:el("bc-form-icon").value||"calendar-days",color:el("bc-form-color").value||"#426c8c"};const message=normalizePlannedDate(item);const index=events.findIndex(x=>x.id===id);const before=index>=0?JSON.stringify(events[index]):"";if(index>=0)events[index]=item;else events.push(item);logAudit(index>=0?"EDIÇÃO":"CRIAÇÃO",item,before);const recurrence=el("bc-form-recurrence").value;const recurrenceUntil=el("bc-form-recurrence-until").value||"2027-12-31";let created=0;if(recurrence!=="none"&&index<0){const seriesId=`series-${id}`;item.seriesId=seriesId;item.recurrence=recurrence;item.recurrenceUntil=recurrenceUntil;let cursor=parseDate(item.date),end=parseDate(recurrenceUntil);while(true){if(recurrence==="monthly")cursor.setMonth(cursor.getMonth()+1);else if(recurrence==="semiannual")cursor.setMonth(cursor.getMonth()+6);else if(recurrence==="annual")cursor.setFullYear(cursor.getFullYear()+1);else cursor.setDate(cursor.getDate()+Number(recurrence));if(cursor>end||cursor>new Date(2028,11,31))break;const clone={...item,id:`${id}-r${created+1}`,date:isoDate(cursor),origin:"Recorrência CRUD",seriesIndex:created+1};normalizePlannedDate(clone);events.push(clone);logAudit("RECORRÊNCIA",clone);created++;}}events.sort((a,b)=>a.date.localeCompare(b.date)||a.system.localeCompare(b.system));persist();refreshFilterOptions();el("bc-dialog").close();selectedId=id;el("bc-notice").textContent=message||`Evento salvo em ${formatDate(item.date)}.${created?` ${created} ocorrência(s) futura(s) criada(s).`:""}`;render();showDetail(id);});
+  el("bc-prev").addEventListener("click",()=>{if(state.all)state.year=Math.max(2026,state.year-1);else if(state.month===0&&state.year>2026){state.year--;state.month=11;}else state.month=Math.max(0,state.month-1);render();}); el("bc-next").addEventListener("click",()=>{if(state.all)state.year=Math.min(2028,state.year+1);else if(state.month===11&&state.year<2028){state.year++;state.month=0;}else state.month=Math.min(11,state.month+1);render();}); el("bc-year-select").addEventListener("change",e=>{state.year=Number(e.target.value);render();}); el("bc-month-select").addEventListener("change",e=>{state.month=Math.max(0,Number(e.target.value.slice(0,2))-1);state.all=false;render();}); el("bc-all").addEventListener("click",()=>{state.all=!state.all;render();});
+  function selectIcon(icon) { const value=icon||"calendar-days";el("bc-form-icon").value=value;el("bc-icon-bank").querySelectorAll("button[data-icon]").forEach(button=>{const active=button.dataset.icon===value;button.setAttribute("aria-checked",String(active));button.tabIndex=active?0:-1;}); }
+  el("bc-icon-bank").addEventListener("click",event=>{const button=event.target.closest("button[data-icon]");if(button)selectIcon(button.dataset.icon);});
+  function selectColor(color){const value=color||"#426c8c";el("bc-form-color").value=value;el("bc-color-bank").querySelectorAll("button[data-color]").forEach(button=>button.setAttribute("aria-pressed",String(button.dataset.color.toLowerCase()===value.toLowerCase())));}
+  el("bc-color-bank").addEventListener("click",event=>{const button=event.target.closest("button[data-color]");if(button)selectColor(button.dataset.color);});
+  el("bc-form-color").addEventListener("input",event=>selectColor(event.target.value));
+  root.addEventListener("click",event=>{const trigger=event.target.closest("[data-event-id]");if(trigger){const item=events.find(x=>x.id===trigger.dataset.eventId);root.querySelectorAll(".bc-event.is-selected").forEach(node=>node.classList.remove("is-selected"));root.querySelectorAll(`[data-event-id="${CSS.escape(trigger.dataset.eventId)}"]`).forEach(node=>node.classList.add("is-selected"));selectColor(item?.color||"#426c8c");el("bc-form-delete").hidden=false;}const edit=event.target.closest("#bc-edit");const add=event.target.closest("#bc-add");const day=event.target.closest("[data-day]");if(edit){const item=events.find(x=>x.id===selectedId);selectIcon(item?.icon||iconFor(item||{}));selectColor(item?.color||"#426c8c");el("bc-form-delete").hidden=false;}else if(add||day){selectedId=null;selectIcon("calendar-days");selectColor("#426c8c");el("bc-form-delete").hidden=true;}}, {capture:false});
+  el("bc-form").addEventListener("submit",()=>{const item=events.find(x=>x.id===selectedId);if(item){item.icon=el("bc-form-icon").value;item.color=el("bc-form-color").value;Object.assign(item,pendingRuleData||{});if(inferEventCode(item)==="CALIBRATION"){item.calibrationStart=item.date;item.nextCalibrationDue=monthsAfter(item.date,item.calibrationIntervalMonths||12);}if(item.ruleException)logAudit("EXCEÇÃO DE REGRA JUSTIFICADA",item,item.justification);if(editSnapshot){item.originalDate=editSnapshot.originalDate||editSnapshot.date;item.previousDate=editSnapshot.date;if(item.date!==editSnapshot.date){item.movedAt=new Date().toISOString();item.originalModified=true;logAudit("ALTERAÇÃO DE DATA RASTREADA",item,`Data anterior: ${editSnapshot.date}; data original: ${item.originalDate}`);}else{item.originalDate=editSnapshot.originalDate;item.previousDate=editSnapshot.previousDate;item.movedAt=editSnapshot.movedAt;item.originalModified=editSnapshot.originalModified;}}persist();render();showDetail(item.id);editSnapshot=null;pendingRuleData=null;}}, {capture:false});
+  const spConfigKey="bacalhau-sharepoint-config-v1";
+  function loadSpConfig(){try{return JSON.parse(localStorage.getItem(spConfigKey))||{};}catch(_){return {};}}
+  function saveSpConfig(){const config={site:el("bc-sp-site").value.trim().replace(/\/$/,""),list:el("bc-sp-list").value.trim()};localStorage.setItem(spConfigKey,JSON.stringify(config));el("bc-sp-status").innerHTML='<i data-lucide="circle-check" aria-hidden="true"></i><span>Configuração salva neste navegador. A lista será a fonte oficial após a carga e ativação do fluxo.</span>';if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}});return config;}
+  function csvCell(value){return `"${String(value??"").replace(/"/g,'""')}"`;}
+  function sharePointRows(){return events.slice().sort((a,b)=>a.date.localeCompare(b.date)).map(e=>({IDEvento:e.id,DataPlanejada:e.date,DataRegulatoria:isRegulatoryDeadline(e)?(e.originalDate||e.date):"",DataOriginal:e.originalDate||e.date,DataAnterior:e.previousDate||"",CardAlterado:e.originalModified?"Sim":"Não",Sistema:e.system,TAGMPFM:e.tag||extractTag(e),NumeroSerie:e.serial||"",CodigoEvento:inferEventCode(e),EtapaCiclo:inferStage(e),PlanoCalibracao:e.calibrationScope||"",InicioContagemCalibracao:e.calibrationStart||"",VencimentoCicloAnterior:e.previousCalibrationDue||"",ProximoVencimentoCalibracao:e.nextCalibrationDue||"",PeriodicidadeMeses:e.calibrationIntervalMonths||"",RegraEvento:ruleLabel(e),ExcecaoRegra:e.ruleException?"Sim":"Não",JustificativaExcecao:e.justification||"",Titulo:e.name,Tipo:e.type,Prioridade:e.priority,StatusWorkflow:e.status,Responsavel:e.owner||"",Aprovador:e.approver||"",FonteRegulatoria:e.source||"",Dependencias:e.dependencies||"",Logistica:e.logistics||"",EvidenciaURL:e.evidence||"",AcaoObservacao:e.action||"",CorCard:e.color||"",IconeCard:e.icon||iconFor(e),MovidoEm:e.movedAt||"",OutlookEventID:e.outlookEventId||"",UltimaAtualizacao:new Date().toISOString()}));}
+  function downloadSharePointCsv(){const rows=sharePointRows();const headers=Object.keys(rows[0]||{IDEvento:"",DataPlanejada:""});const csv="\uFEFF"+[headers.map(csvCell).join(";")].concat(rows.map(row=>headers.map(key=>csvCell(row[key])).join(";"))).join("\r\n");const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="SGM_Bacalhau_Carga_SharePoint.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);el("bc-sp-status").innerHTML=`<i data-lucide="sheet" aria-hidden="true"></i><span>${rows.length} card(s) exportado(s) no mapeamento da lista SharePoint.</span>`;if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}});}
+  function spMappingText(){return ["CALENDÁRIO HTML → LISTA SHAREPOINT","id → IDEvento","date → DataPlanejada","data regulatória/original → DataRegulatoria e DataOriginal","previousDate → DataAnterior","originalModified → CardAlterado","system → Sistema","tag → TAGMPFM","serial → NumeroSerie","eventCode → CodigoEvento","stage → EtapaCiclo","calibrationScope → PlanoCalibracao","calibrationStart → InicioContagemCalibracao","previousCalibrationDue → VencimentoCicloAnterior","nextCalibrationDue → ProximoVencimentoCalibracao","calibrationIntervalMonths → PeriodicidadeMeses","regra calculada → RegraEvento","ruleException → ExcecaoRegra","justification → JustificativaExcecao","name → Titulo","type → Tipo","priority → Prioridade","status → StatusWorkflow","owner → Responsavel","approver → Aprovador","source → FonteRegulatoria","dependencies → Dependencias","logistics → Logistica","evidence → EvidenciaURL","action → AcaoObservacao","color → CorCard","icon → IconeCard","movedAt → MovidoEm","outlookEventId → OutlookEventID"].join("\n");}
+  el("bc-sharepoint").addEventListener("click",()=>{const config=loadSpConfig();el("bc-sp-site").value=config.site||"";el("bc-sp-list").value=config.list||"SGM_Bacalhau_Calendario";el("bc-sharepoint-dialog").showModal();if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}});});
+  el("bc-sp-save").addEventListener("click",saveSpConfig);
+  el("bc-sp-open").addEventListener("click",()=>{const config=saveSpConfig();if(!config.site){el("bc-sp-site").focus();el("bc-sp-status").textContent="Informe primeiro a URL do site SharePoint.";return;}window.open(`${config.site}/Lists/${encodeURIComponent(config.list)}/AllItems.aspx`,"_blank","noopener");});
+  el("bc-sp-csv").addEventListener("click",downloadSharePointCsv);
+  el("bc-sp-copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(spMappingText());el("bc-sp-status").textContent="Mapeamento copiado. Cole-o nas anotações do fluxo ou envie à equipe de automação.";}catch(_){const area=document.createElement("textarea");area.value=spMappingText();document.body.appendChild(area);area.select();document.execCommand("copy");area.remove();el("bc-sp-status").textContent="Mapeamento copiado.";}});
+  el("bc-sp-close").addEventListener("click",()=>el("bc-sharepoint-dialog").close());
+  function applyCalendarMode(mode){const v=mode==="view"?"view":"manage";document.documentElement.dataset.calendarMode=v;el("bc-mode-manage").classList.toggle("is-active",v==="manage");el("bc-mode-view").classList.toggle("is-active",v==="view");if(v==="view"&&el("bc-dialog").open)el("bc-dialog").close();el("bc-notice").textContent=v==="view"?"Modo Consulta: edição oculta.":"Modo Gestão: edição disponível.";}el("bc-mode-manage").addEventListener("click",()=>applyCalendarMode("manage"));el("bc-mode-view").addEventListener("click",()=>applyCalendarMode("view"));applyCalendarMode(document.documentElement.dataset.calendarMode||"manage");
+  const themeKey="bacalhau-calendar-theme-v1";
+  function applyTheme(theme){const value=theme==="dark"?"dark":"light";document.documentElement.dataset.theme=value;try{localStorage.setItem(themeKey,value);}catch(_){}const dark=value==="dark";el("bc-theme-toggle").setAttribute("aria-pressed",String(dark));el("bc-theme-toggle").innerHTML=`<i data-lucide="${dark?'sun':'moon'}" aria-hidden="true"></i><span id="bc-theme-label">${dark?'Tema claro':'Tema escuro'}</span>`;if(window.lucide)window.lucide.createIcons({attrs:{width:16,height:16}});}
+  el("bc-theme-toggle").addEventListener("click",()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
+  applyTheme(document.documentElement.dataset.theme||"light");
+  render();
+  if (window.lucide) window.lucide.createIcons({attrs:{width:16,height:16}});
+})();
+</script>
+
+<script id="codex-visualization-floating-ui-core" src="Calendario%20Regulatorio%20Bacalhau%202026_files/floating-ui.core.umd.min.js.download"></script>
+<script id="codex-visualization-floating-ui-dom" src="Calendario%20Regulatorio%20Bacalhau%202026_files/floating-ui.dom.umd.min.js.download"></script>
+<script id="codex-visualization-lucide" async="" src="Calendario%20Regulatorio%20Bacalhau%202026_files/lucide.js.download"></script>
+<script id="codex-visualization-tooltip">/* oxlint-disable typescript/no-unsafe-argument, typescript/no-unsafe-call, typescript/no-unsafe-return */
+// Runs inside the visualization sandbox, not the host webview.
+(() => {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set(["top", "right", "bottom", "left"]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+
+  const getTrigger = (target) =>
+    target?.nodeType === Node.ELEMENT_NODE
+      ? target.closest("[data-tooltip]")
+      : null;
+  const containsTarget = (trigger, target) =>
+    target?.nodeType != null && trigger.contains(target);
+  const getContent = (trigger) =>
+    trigger.getAttribute("data-tooltip")?.trim() ?? "";
+  const getPlacement = (trigger) => {
+    const placement = trigger.getAttribute("data-tooltip-placement");
+    return tooltipPlacements.has(placement) ? placement : "top";
+  };
+  const getTooltip = () => {
+    if (tooltip == null) {
+      tooltip = document.createElement("div");
+      tooltip.id = tooltipId;
+      tooltip.className = "tooltip";
+      tooltip.setAttribute("role", "tooltip");
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) => {
+    const ids = new Set(
+      (trigger.getAttribute("aria-describedby") ?? "")
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute("aria-describedby");
+    } else {
+      trigger.setAttribute("aria-describedby", [...ids].join(" "));
+    }
+  };
+  const clearOpenTimeout = () => {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) => {
+    clearOpenTimeout();
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) => {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              "--tooltip-available-width",
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              "--tooltip-available-height",
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: "fixed",
+    })
+      .then(({ x, y }) => {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = "visible";
+      })
+      .catch(() => {
+        if (activeTrigger === trigger && request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) => {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = "hidden";
+    floating.style.transform = "translate(0, 0)";
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () => {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) => {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() < skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() => {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) => {
+    if (event.pointerType === "touch") {
+      return;
+    }
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handleLeave = (event) => {
+    const trigger = getTrigger(event.target);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) => {
+    const trigger = getTrigger(event.target);
+    if (trigger?.matches(":focus-visible")) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) => {
+    const trigger = getTrigger(event.target);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const destroy = () => {
+    closeTooltip(false);
+    document.removeEventListener("pointerover", handlePointerOpen);
+    document.removeEventListener("pointerout", handleLeave);
+    document.removeEventListener("focusin", handleFocusIn);
+    document.removeEventListener("focusout", handleLeave);
+    document.removeEventListener("keydown", handleKeyDown);
+    document.removeEventListener("contextmenu", handleContextMenu);
+    tooltip = null;
+  };
+
+  document.addEventListener("pointerover", handlePointerOpen);
+  document.addEventListener("pointerout", handleLeave);
+  document.addEventListener("focusin", handleFocusIn);
+  document.addEventListener("focusout", handleLeave);
+  document.addEventListener("keydown", handleKeyDown);
+  document.addEventListener("contextmenu", handleContextMenu);
+  window.addEventListener("pagehide", destroy, { once: true });
+})();
+</script>
+<script id="codex-visualization-lucide-initialization">(() => {
+  const initialize = () => {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById("codex-visualization-lucide")
+    ?.addEventListener("load", initialize, { once: true });
+})();
+</script>
+</body></html>

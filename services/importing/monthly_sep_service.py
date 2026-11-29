@@ -58,8 +58,10 @@ def process_monthly_sep_inputs(
                         info.get("time_source", "content") or "content",
                     )
                     if _action == "same_content":
-                        logger(f"  ℹ️  SEP {unit}/{fluid_type}: conteudo identico ja importado - ignorado")
-                        continue
+                        logger(
+                            f"  ℹ️  SEP {unit}/{fluid_type}: conteudo identico ja registrado; "
+                            "reconstruindo dados derivados"
+                        )
                     store_sep_fluid_detail_fn(
                         run_id,
                         excel_file,

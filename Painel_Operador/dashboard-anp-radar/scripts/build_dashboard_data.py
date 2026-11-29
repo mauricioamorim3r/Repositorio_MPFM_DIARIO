@@ -4,6 +4,8 @@ import json
 import hashlib
 import math
 import re
+import os
+import fnmatch
 import sqlite3
 import zipfile
 from collections import Counter, defaultdict
@@ -196,11 +198,46 @@ def is_ignored(path: Path) -> bool:
     return ".git" in path.parts or APP_DIR in path.parents
 
 
+def _load_min_date() -> date | None:
+    raw = os.environ.get("DASHBOARD_MIN_DATE") or CONFIG.get("minDate") or "2026-09-01"
+    if str(raw).strip().lower() in {"", "0", "none", "all"}:
+        return None
+    return date.fromisoformat(str(raw).strip())
+
+
+MIN_DATE = _load_min_date()
+_DAY_DIR_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})\s*$")
+_MONTH_DIR_RE = re.compile(r"^(\d{2})\s*\.\s*\S")
+
+
+def _skip_dir(name: str, parent_name: str) -> bool:
+    """Poda pastas de dia/mês anteriores a MIN_DATE sem precisar abri-las (evita baixar arquivos do OneDrive)."""
+    if MIN_DATE is None:
+        return False
+    day = _DAY_DIR_RE.search(name)
+    if day:
+        return date(int(day.group(1)), int(day.group(2)), int(day.group(3))) < MIN_DATE
+    month = _MONTH_DIR_RE.match(name)
+    if month and parent_name == str(MIN_DATE.year):
+        return int(month.group(1)) < MIN_DATE.month
+    return False
+
+
+def walk_files(base: Path, pattern: str):
+    """Substitui base.rglob(pattern): só considera nomes que casam com o padrão e poda pastas fora do período."""
+    for current, dirs, names in os.walk(base):
+        parent_name = os.path.basename(current)
+        dirs[:] = [d for d in dirs if not _skip_dir(d, parent_name)]
+        for name in names:
+            if fnmatch.fnmatch(name, pattern):
+                yield Path(current) / name
+
+
 def iter_source_files(source_ids: tuple[str, ...], pattern: str) -> list[Path]:
     files: list[Path] = []
     seen = set()
     for base in configured_paths(*source_ids):
-        candidates = [base] if base.is_file() else base.rglob(pattern)
+        candidates = [base] if base.is_file() else walk_files(base, pattern)
         for item in candidates:
             if item.is_file() and item.match(pattern) and not is_ignored(item):
                 key = str(item.resolve()).lower()
@@ -218,7 +255,7 @@ def find_first_file(file_name: str, *source_ids: str) -> Path | None:
             direct = base / file_name
             if direct.exists():
                 return direct
-            for item in base.rglob(file_name):
+            for item in walk_files(base, file_name):
                 if item.is_file() and not is_ignored(item):
                     return item
     return None
@@ -2236,7 +2273,7 @@ def index_evidence_files(max_files: int = 12000) -> list[dict[str, Any]]:
     files: list[Path] = []
     seen = set()
     for base in configured_paths(*EVIDENCE_SOURCE_IDS):
-        candidates = [base] if base.is_file() else base.rglob("*")
+        candidates = [base] if base.is_file() else walk_files(base, "*")
         for item in candidates:
             if not item.is_file() or is_ignored(item) or item.suffix.lower() not in allowed_suffixes:
                 continue

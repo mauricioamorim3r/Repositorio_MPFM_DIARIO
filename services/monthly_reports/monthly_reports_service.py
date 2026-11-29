@@ -5,6 +5,7 @@ from datetime import date, datetime, timedelta
 import json
 
 from routes.date_utils import normalize_date_input, normalize_validation_issue_day_ref
+from services.monthly_reports.monthly_reports_envelope_service import build_envelope_section
 
 
 DEFAULT_MONTHLY_REPORT_GROUPS = [
@@ -46,12 +47,14 @@ _DAILY_METRICS = {
     "water_sm3": "PVT vol Água (m³)",
 }
 _SEP_METRICS = {
-    "oil_t": "SEP Óleo (t) CV",
-    "gas_t": "SEP Gás (t) CV",
-    "water_t": "SEP Água (t) CV",
-    "hc_t": "SEP HC (t)",
-    "total_t": "SEP Total (t)",
+    "oil_t": ("oil_t", "SEP Óleo (t) CV"),
+    "gas_t": ("gas_t", "SEP Gás (t) CV"),
+    "water_t": ("water_t", "SEP Água (t) CV"),
+    "hc_t": ("hc_t", "SEP HC (t)"),
+    "total_t": ("total_t", "SEP Total (t)"),
 }
+# Nome da métrica (banco ou consolidado) -> chave do relatório.
+_SEP_METRIC_LOOKUP = {name: key for key, names in _SEP_METRICS.items() for name in names}
 
 
 def _month_range(month: str) -> tuple[str, str]:
@@ -190,11 +193,9 @@ def _build_separator_map(cur, date_from: str, date_to: str):
     data = defaultdict(dict)
     for row in rows:
         day_ref = str(row.get("day_ref") or "")
-        metric_name = str(row.get("metric_name") or "")
-        for item_key, expected_metric in _SEP_METRICS.items():
-            if metric_name == expected_metric:
-                data[day_ref][item_key] = row.get("metric_value")
-                break
+        item_key = _SEP_METRIC_LOOKUP.get(str(row.get("metric_name") or ""))
+        if item_key:
+            data[day_ref][item_key] = row.get("metric_value")
     return data
 
 
@@ -355,6 +356,16 @@ def _row_alerts_for_group(day_issues: list[dict], group: dict, normalize_tag_nam
     return related
 
 
+def resolve_report_period(month: str, mode: str = "default", custom: dict | None = None) -> tuple[str, str]:
+    """Período do relatório: o mês inteiro ou, no modo customizado, a janela informada."""
+    date_from, date_to = _month_range(month)
+    custom = custom or {}
+    if mode == "custom":
+        date_from = normalize_date_input(custom.get("date_from") or date_from) or date_from
+        date_to = normalize_date_input(custom.get("date_to") or date_to) or date_to
+    return date_from, date_to
+
+
 def build_monthly_report_payload(
     db_conn_fn,
     *,
@@ -365,11 +376,8 @@ def build_monthly_report_payload(
     normalize_tag_name=None,
     month_pt: dict | None = None,
 ):
-    date_from, date_to = _month_range(month)
     custom = custom or {}
-    if mode == "custom":
-        date_from = normalize_date_input(custom.get("date_from") or date_from) or date_from
-        date_to = normalize_date_input(custom.get("date_to") or date_to) or date_to
+    date_from, date_to = resolve_report_period(month, mode, custom)
     days = _iter_days(date_from, date_to)
     groups = _resolve_groups(mode, group_key, custom)
 
@@ -380,6 +388,7 @@ def build_monthly_report_payload(
     sep_alignment = _build_separator_alignment_map(cur, date_from, date_to, normalize_tag_name)
     xml_generated, xml_imported, xml_lookup = _load_xml_rows(cur, date_from, date_to, normalize_tag_name)
     validation_rows, validation_by_day, validation_categories = _load_validation_issues(cur, date_from, date_to)
+    envelope = build_envelope_section(conn, date_from, date_to, groups)
     conn.close()
 
     all_xml_rows = sorted(
@@ -503,6 +512,8 @@ def build_monthly_report_payload(
         "xml_gas_1000sm3_sum": sum(float(item.get("gas_1000sm3") or 0) for item in all_xml_rows if item.get("source") == "generated") or 0.0,
         "xml_water_sm3_sum": sum(float(item.get("water_sm3") or 0) for item in all_xml_rows if item.get("source") == "generated") or 0.0,
         "exception_count": sum(len(items) for items in validation_categories.values()),
+        "pi_days": envelope.get("pi_days", 0),
+        "envelope_days_out_of_range": (envelope.get("summary") or {}).get("days_out_of_range", 0),
     }
 
     return {
@@ -521,4 +532,5 @@ def build_monthly_report_payload(
         "xml_rows": all_xml_rows,
         "exceptions": validation_categories,
         "validation_rows": validation_rows,
+        "envelope": envelope,
     }

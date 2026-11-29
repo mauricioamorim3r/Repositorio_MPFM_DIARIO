@@ -1,0 +1,22 @@
+<!-- @dsCard group="Colors" viewport="700x130" name="Estados operacionais" subtitle="Normal, atenção, crítico, informação, offline" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+body{padding:16px;background:var(--nk-surface-page);font:var(--nk-type-body-sm)}
+.row{display:flex;gap:var(--nk-space-4);flex-wrap:wrap;align-items:flex-start}
+.sw{display:flex;flex-direction:column;gap:4px;min-width:64px}
+.chip{height:44px;border-radius:var(--nk-radius-xs)}
+.k{font-family:var(--nk-font-mono);font-size:10px;color:var(--nk-text-muted)}
+.n{font-family:var(--nk-font-mono);font-size:11px;color:var(--nk-text-secondary)}
+
+</style></head><body><div class="row"><div class="sw" style="min-width:120px">
+    <div class="chip" style="display:flex;align-items:center;padding:0 12px;background:var(--nk-status-normal-bg);color:var(--nk-status-normal-fg);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Normal</div>
+    <span class="k">--nk-status-normal-*</span></div><div class="sw" style="min-width:120px">
+    <div class="chip" style="display:flex;align-items:center;padding:0 12px;background:var(--nk-status-watch-bg);color:var(--nk-status-watch-fg);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Atenção</div>
+    <span class="k">--nk-status-watch-*</span></div><div class="sw" style="min-width:120px">
+    <div class="chip" style="display:flex;align-items:center;padding:0 12px;background:var(--nk-status-critical-bg);color:var(--nk-status-critical-fg);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Crítico</div>
+    <span class="k">--nk-status-critical-*</span></div><div class="sw" style="min-width:120px">
+    <div class="chip" style="display:flex;align-items:center;padding:0 12px;background:var(--nk-status-info-bg);color:var(--nk-status-info-fg);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Informação</div>
+    <span class="k">--nk-status-info-*</span></div><div class="sw" style="min-width:120px">
+    <div class="chip" style="display:flex;align-items:center;padding:0 12px;background:var(--nk-status-offline-bg);color:var(--nk-status-offline-fg);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em">Offline</div>
+    <span class="k">--nk-status-offline-*</span></div></div></body></html>

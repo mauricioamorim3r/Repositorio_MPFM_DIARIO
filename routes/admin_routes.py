@@ -1,10 +1,13 @@
 from __future__ import annotations
 
 import json
+import re
+from datetime import date
 
 from fastapi import HTTPException, Request
-from app_config import get_inactive_tag_associados
+from app_config import get_inactive_tag_associados, get_tag_validity_rules
 from db_schema import rebuild_active_view
+from services.measurement_dimensions import refresh_measurement_dimensions
 
 
 def register_admin_routes(app, ctx: dict) -> None:
@@ -16,6 +19,39 @@ def register_admin_routes(app, ctx: dict) -> None:
     all_metric_names = ctx["all_metric_names"]
     db_conn = ctx["db_conn"]
 
+    def _persist_cadastro(cad: dict) -> None:
+        if not isinstance(cad, dict):
+            raise HTTPException(400, "Cadastro inválido")
+        for section in ("banks_subsea", "banks_topside"):
+            entries = cad.get(section, [])
+            if not isinstance(entries, list):
+                raise HTTPException(400, f"{section} deve ser uma lista")
+            for idx, entry in enumerate(entries):
+                if not isinstance(entry, dict):
+                    raise HTTPException(400, f"Entrada {section}[{idx}] inválida")
+                start = str(entry.get("valid_from") or "").strip()
+                end = str(entry.get("valid_to") or "").strip()
+                for label, value in (("valid_from", start), ("valid_to", end)):
+                    if value and (not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value)):
+                        raise HTTPException(400, f"{section}[{idx}].{label} deve usar AAAA-MM-DD")
+                    if value:
+                        try:
+                            date.fromisoformat(value)
+                        except ValueError as exc:
+                            raise HTTPException(400, f"{section}[{idx}].{label} não é uma data válida") from exc
+                if start and end and start > end:
+                    raise HTTPException(400, f"Vigência invertida em {section}[{idx}]")
+        temp_path = cadastro_path.with_suffix(cadastro_path.suffix + ".tmp")
+        temp_path.write_text(json.dumps(cad, ensure_ascii=False, indent=2), "utf-8")
+        temp_path.replace(cadastro_path)
+        conn = db_conn()
+        try:
+            rebuild_active_view(conn, get_inactive_tag_associados(), get_tag_validity_rules())
+            conn.execute("DELETE FROM measurement_dimensions")
+            refresh_measurement_dimensions(conn)
+        finally:
+            conn.close()
+
     @app.get("/api/cadastro")
     def api_get_cadastro():
         return load_cadastro()
@@ -23,7 +59,7 @@ def register_admin_routes(app, ctx: dict) -> None:
     @app.post("/api/cadastro")
     async def api_save_cadastro(request: Request):
         body = await request.json()
-        cadastro_path.write_text(json.dumps(body, ensure_ascii=False, indent=2), "utf-8")
+        _persist_cadastro(body)
         return {"ok": True}
 
     @app.post("/api/cadastro/toggle-ativo")
@@ -38,12 +74,7 @@ def register_admin_routes(app, ctx: dict) -> None:
         if index < 0 or index >= len(entries):
             raise HTTPException(404, "Entrada não encontrada")
         entries[index]["ativo"] = not entries[index].get("ativo", True)
-        cadastro_path.write_text(json.dumps(cad, ensure_ascii=False, indent=2), "utf-8")
-        conn = db_conn()
-        try:
-            rebuild_active_view(conn, get_inactive_tag_associados())
-        finally:
-            conn.close()
+        _persist_cadastro(cad)
         return {"ok": True, "ativo": entries[index]["ativo"]}
 
     @app.post("/api/cadastro/toggle-anp")
@@ -58,7 +89,7 @@ def register_admin_routes(app, ctx: dict) -> None:
         if index < 0 or index >= len(entries):
             raise HTTPException(404, "Entrada não encontrada")
         entries[index]["aprovado_anp"] = not entries[index].get("aprovado_anp", False)
-        cadastro_path.write_text(json.dumps(cad, ensure_ascii=False, indent=2), "utf-8")
+        _persist_cadastro(cad)
         return {"ok": True, "aprovado_anp": entries[index]["aprovado_anp"]}
 
     @app.post("/api/edit/{filename}/{sheet}")

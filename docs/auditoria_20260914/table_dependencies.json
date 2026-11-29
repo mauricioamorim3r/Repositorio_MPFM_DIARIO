@@ -1,0 +1,385 @@
+[
+  {
+    "table": "daily_card_edits",
+    "columns": [
+      "id",
+      "daily_card_id",
+      "field_name",
+      "old_value",
+      "new_value",
+      "reason",
+      "edited_at"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "daily_cards",
+        "from": "daily_card_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  {
+    "table": "daily_cards",
+    "columns": [
+      "id",
+      "production_date",
+      "bank",
+      "card_type",
+      "tag",
+      "instrument",
+      "title",
+      "flow_velocity_ms",
+      "dp_value",
+      "sep_test_aligned",
+      "observations",
+      "manual_payload",
+      "created_at",
+      "updated_at",
+      "is_active",
+      "is_official",
+      "resolution_status"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table": "measurement_dimensions",
+    "columns": [
+      "dimension_kind",
+      "dimension_value",
+      "updated_at"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table": "measurements_curated",
+    "columns": [
+      "id",
+      "run_id",
+      "source_file",
+      "source_record_id",
+      "excel_file",
+      "sheet_name",
+      "row_kind",
+      "day_ref",
+      "hour_ref",
+      "bank",
+      "loop",
+      "tipo",
+      "tag",
+      "instrument",
+      "metric_name",
+      "metric_value",
+      "metric_unit",
+      "is_official",
+      "created_at"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "processing_runs",
+        "from": "run_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  {
+    "table": "measurements_raw",
+    "columns": [
+      "id",
+      "run_id",
+      "source_file_raw_id",
+      "source_record_id",
+      "row_kind",
+      "content_date",
+      "hour_ref",
+      "bank",
+      "tag",
+      "instrument",
+      "metric_name",
+      "metric_value_raw",
+      "metric_unit_raw",
+      "payload_json",
+      "created_at"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "source_files_raw",
+        "from": "source_file_raw_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "id": 1,
+        "seq": 0,
+        "table": "processing_runs",
+        "from": "run_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  {
+    "table": "painel_operador_measurement_limits",
+    "columns": [
+      "id",
+      "active",
+      "family",
+      "tag",
+      "metric_name",
+      "value_unit",
+      "calibrated_min",
+      "calibrated_max",
+      "pam_min",
+      "pam_max",
+      "alarm_low",
+      "alarm_high",
+      "valid_from",
+      "valid_to",
+      "source_type",
+      "source_path",
+      "evidence_ref",
+      "approval_status",
+      "notes",
+      "payload_json",
+      "created_at",
+      "updated_at"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table": "painel_operador_measurement_points",
+    "columns": [
+      "id",
+      "sync_run_id",
+      "stable_key",
+      "point_date",
+      "family",
+      "family_name",
+      "tag",
+      "fluid",
+      "principal",
+      "secondary",
+      "meter_type",
+      "active_status",
+      "computador_vazao",
+      "volume_corrigido",
+      "volume_bruto",
+      "volume_liquido",
+      "temperatura",
+      "pressao",
+      "in_range",
+      "payload_json",
+      "created_at"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "painel_operador_sync_runs",
+        "from": "sync_run_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  {
+    "table": "recon_campaigns",
+    "columns": [
+      "id",
+      "created_at",
+      "updated_at",
+      "bank",
+      "tag",
+      "baseline_day_ref",
+      "baseline_run_id",
+      "post_day_ref",
+      "post_run_id",
+      "pvt_params_id",
+      "pvt_snapshot",
+      "analytical_snapshot",
+      "sep_alignment_snapshot",
+      "current_k_factor",
+      "proposal_mode",
+      "proposal_rule",
+      "proposal_status",
+      "proposed_k_factor_hc",
+      "proposed_k_factor_total",
+      "proposed_k_factor_selected",
+      "proposed_k_factor_manual",
+      "applied_k_factor",
+      "applied_at",
+      "baseline_desvio_hc_pct",
+      "baseline_desvio_total_pct",
+      "post_desvio_hc_pct",
+      "post_desvio_total_pct",
+      "improvement_hc_pp",
+      "improvement_total_pp",
+      "monitoring_status",
+      "author",
+      "notes",
+      "status",
+      "applied_k_factors_json"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "recon_runs",
+        "from": "post_run_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "id": 1,
+        "seq": 0,
+        "table": "recon_runs",
+        "from": "baseline_run_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      },
+      {
+        "id": 2,
+        "seq": 0,
+        "table": "pvt_params",
+        "from": "pvt_params_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  {
+    "table": "recon_runs",
+    "columns": [
+      "id",
+      "run_at",
+      "bank",
+      "tag",
+      "day_ref",
+      "campaign_id",
+      "campaign_phase",
+      "pvt_params_id",
+      "pvt_snapshot",
+      "analytical_snapshot",
+      "sep_hourly_json",
+      "mpfm_hourly_json",
+      "calc_hourly_json",
+      "resumo_json",
+      "horas_validas",
+      "cobertura_pct",
+      "status_linha",
+      "status_standard",
+      "status_final",
+      "author",
+      "notes",
+      "test_window_json",
+      "window_start_at",
+      "window_end_at",
+      "availability_json",
+      "separator_authorized_json",
+      "phase_k_proposal_json",
+      "final_approval_json"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "pvt_params",
+        "from": "pvt_params_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  },
+  {
+    "table": "sep_alignments",
+    "columns": [
+      "id",
+      "production_date",
+      "bank",
+      "mpfm_tag",
+      "sep_meter_id",
+      "sep_tag",
+      "notes",
+      "is_active",
+      "is_official",
+      "resolution_status",
+      "created_at",
+      "updated_at"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table": "sep_source_files",
+    "columns": [
+      "id",
+      "production_date",
+      "fluid_kind",
+      "meter_id",
+      "location",
+      "report_kind",
+      "report_start",
+      "report_end",
+      "identity_key",
+      "time_source",
+      "source_file",
+      "source_hash",
+      "is_active",
+      "is_official",
+      "resolution_status",
+      "created_at",
+      "updated_at"
+    ],
+    "foreign_keys": []
+  },
+  {
+    "table": "validation_issues",
+    "columns": [
+      "id",
+      "run_id",
+      "excel_file",
+      "issue_type",
+      "severity",
+      "ref_key",
+      "day_ref",
+      "details",
+      "created_at"
+    ],
+    "foreign_keys": [
+      {
+        "id": 0,
+        "seq": 0,
+        "table": "processing_runs",
+        "from": "run_id",
+        "to": "id",
+        "on_update": "NO ACTION",
+        "on_delete": "NO ACTION",
+        "match": "NONE"
+      }
+    ]
+  }
+]

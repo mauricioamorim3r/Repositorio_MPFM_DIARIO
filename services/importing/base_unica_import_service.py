@@ -411,7 +411,7 @@ def preview_base_unica_import(db_conn_fn, workbook_path: Path, target_month: str
         SELECT day_ref, hour_ref, row_kind, COALESCE(bank,'') AS bank, COALESCE(loop,'') AS loop,
                COALESCE(tipo,'') AS tipo, COALESCE(tag,'') AS tag, COALESCE(instrument,'') AS instrument,
                COALESCE(metric_name,'') AS metric_name, COALESCE(metric_value,0) AS metric_value
-        FROM measurements_curated
+        FROM measurements_active
         WHERE substr(day_ref,1,7)=?
         """,
         (month,),

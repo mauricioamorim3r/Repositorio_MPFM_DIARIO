@@ -1,0 +1,169 @@
+"""
+Patch para adicionar cache ao gerar_base_unica_standalone.py
+
+INSTRUÇÕES DE USO:
+==================
+
+1. Adicione estas linhas NO INÍCIO do arquivo gerar_base_unica_standalone.py
+   (logo após os imports, antes da seção CONFIG):
+
+---INÍCIO DO PATCH---
+
+# ═══════════════════════════════════════════════════════════════════════
+# CACHE DE PDFS - Performance otimização
+# ═══════════════════════════════════════════════════════════════════════
+
+import hashlib
+import json
+from pathlib import Path as _PPath
+
+_PDF_CACHE_DIR = _PPath("data/pdf_cache")
+_PDF_CACHE_DIR.mkdir(parents=True, exist_ok=True)
+_PDF_CACHE_ENABLED = True  # Mude para False para desabilitar
+
+
+def _pdf_cache_hash(pdf_path) -> str:
+    \"\"\"Calcula hash do PDF.\"\"\"
+    sha256 = hashlib.sha256()
+    with open(pdf_path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            sha256.update(chunk)
+    return sha256.hexdigest()
+
+
+def _pdf_cache_get(pdf_path, pdf_hash: str = None):
+    \"\"\"Tenta recuperar do cache.\"\"\"
+    if not _PDF_CACHE_ENABLED:
+        return None
+
+    path = _PPath(pdf_path)
+    cache_file = _PDF_CACHE_DIR / f"{path.stem}.cache.json"
+
+    if not cache_file.exists():
+        return None
+
+    try:
+        with open(cache_file, "r", encoding="utf-8") as f:
+            cached = json.load(f)
+
+        # Verifica hash
+        if pdf_hash is None:
+            pdf_hash = _pdf_cache_hash(pdf_path)
+
+        if cached.get("file_hash") != pdf_hash:
+            return None
+
+        return cached.get("data")
+
+    except Exception:
+        return None
+
+
+def _pdf_cache_put(pdf_path, data, pdf_hash: str = None):
+    \"\"\"Armazena no cache.\"\"\"
+    if not _PDF_CACHE_ENABLED:
+        return
+
+    try:
+        path = _PPath(pdf_path)
+        cache_file = _PDF_CACHE_DIR / f"{path.stem}.cache.json"
+
+        if pdf_hash is None:
+            pdf_hash = _pdf_cache_hash(pdf_path)
+
+        cached = {
+            "file_hash": pdf_hash,
+            "data": data,
+        }
+
+        with open(cache_file, "w", encoding="utf-8") as f:
+            json.dump(cached, f, ensure_ascii=False, indent=2)
+
+    except Exception:
+        pass  # Cache é opcional
+
+---FIM DO PATCH---
+
+
+2. Modifique a função parse_pdf (linha ~582) para usar cache:
+
+ANTES:
+------
+def parse_pdf(pdf_path, report_type='daily'):
+    text = _flat_text(pdf_path)
+
+    if 'FPSO South' in text[:300]:
+        fpso_side = 'South'
+    ...
+
+
+DEPOIS:
+-------
+def parse_pdf(pdf_path, report_type='daily'):
+    # Tenta cache primeiro
+    cached = _pdf_cache_get(pdf_path)
+    if cached is not None:
+        return cached
+
+    # Cache miss - faz parse
+    text = _flat_text(pdf_path)
+
+    if 'FPSO South' in text[:300]:
+        fpso_side = 'South'
+    ...
+
+    # No final da função, ANTES do return:
+    # _pdf_cache_put(pdf_path, result)
+    # return result
+
+
+3. Na linha do return da função parse_pdf, adicione cache:
+
+ENCONTRE a linha de return (deve estar perto da linha 627):
+    return result
+
+SUBSTITUA por:
+    _pdf_cache_put(pdf_path, result)
+    return result
+
+
+4. PRONTO! Execute normalmente:
+
+    py -3 AUTOMACAO_HTML/gerar_base_unica_standalone.py --days 3
+
+    Primeira execução: mesma velocidade (popula cache)
+    Segunda execução: ~7x mais rápido!
+
+
+LOGS DE PERFORMANCE:
+====================
+
+Para ver estatísticas do cache, adicione no final de main():
+
+    cache_files = list(_PDF_CACHE_DIR.glob("*.cache.json"))
+    print(f"\\n📊 Cache: {len(cache_files)} PDFs armazenados")
+    print(f"   Localização: {_PDF_CACHE_DIR}")
+
+
+LIMPAR CACHE:
+=============
+
+Para forçar reprocessamento completo:
+
+    import shutil
+    shutil.rmtree("data/pdf_cache")
+
+Ou via Python:
+
+    py -3 -c "import shutil; shutil.rmtree('data/pdf_cache', ignore_errors=True); print('Cache limpo')"
+
+
+DESABILITAR CACHE:
+==================
+
+Mude a linha:
+    _PDF_CACHE_ENABLED = True
+
+Para:
+    _PDF_CACHE_ENABLED = False
+"""

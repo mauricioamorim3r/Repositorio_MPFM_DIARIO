@@ -29,7 +29,16 @@ if errorlevel 1 (
 )
 
 echo  Verificando dependencias...
-python -m pip install fastapi uvicorn python-multipart PyPDF2 pandas openpyxl numpy --quiet
+python -c "import fastapi, uvicorn, multipart, pypdf, pdfplumber, pandas, openpyxl, xlsxwriter, numpy, dotenv" >nul 2>&1
+if errorlevel 1 (
+	echo  Instalando dependencias locais necessarias...
+	python -m pip install -r requirements-core.txt --quiet --disable-pip-version-check
+	if errorlevel 1 (
+		echo  [ERRO] Dependencias ausentes e instalacao indisponivel.
+		pause
+		exit /b 1
+	)
+)
 
 echo  Descobrindo IP da maquina host...
 for /f "usebackq delims=" %%I in (`powershell -NoProfile -ExecutionPolicy Bypass -Command "$configs = Get-NetIPConfiguration -ErrorAction SilentlyContinue ^| Where-Object { $_.IPv4Address -and $_.NetAdapter.Status -eq 'Up' }; $ips = @(); foreach ($cfg in $configs) { foreach ($entry in $cfg.IPv4Address) { $ip = [string]$entry.IPAddress; if ($ip -and -not $ip.StartsWith('127.') -and -not $ip.StartsWith('169.254.')) { $ips += $ip } } }; $ips = $ips ^| Select-Object -Unique; if ($ips.Count -gt 0) { $ips[0] } else { $env:COMPUTERNAME }"`) do set "MPFM_PUBLIC_HOST=%%I"
@@ -64,6 +73,7 @@ echo.
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$env:MPFM_PORT='%MPFM_PORT%';" ^
   "$env:MPFM_HOST='%MPFM_HOST%';" ^
+  "$env:MPFM_AUTH_ENABLED='true';" ^
   "$env:MPFM_PUBLIC_BASE_URL='%MPFM_PUBLIC_BASE_URL%';" ^
   "$p = Start-Process python -ArgumentList 'server.py' -WorkingDirectory '%CD%' -PassThru -WindowStyle Hidden -RedirectStandardOutput '%LOG_OUT%' -RedirectStandardError '%LOG_ERR%';" ^
   "Set-Content -Path '%PID_FILE%' -Value $p.Id"

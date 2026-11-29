@@ -1,0 +1,92 @@
+{
+  "partial_replacement": [
+    {
+      "tag": "Riser_P5",
+      "source_file": "13FT0367",
+      "metric_value": 20.0
+    }
+  ],
+  "validator_unknown_bank_empty_metrics": [],
+  "daily_23h_window_accepted": {
+    "actual_duration_hours": 23,
+    "errors": [],
+    "parsed_dt_from": null,
+    "parsed_dt_to": null
+  },
+  "recon_hour_join": {
+    "sep_hours": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "mpfm_hours": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "matched_hours": 23,
+    "unmatched_sep": [
+      24
+    ],
+    "unmatched_mpfm": [
+      0
+    ]
+  },
+  "failed_write_then_retry": {
+    "first_status": "warn",
+    "state_processed": [
+      "B03_02_09"
+    ],
+    "retry_status": "empty",
+    "retry_log": [
+      "ℹ️  B03_MPFM_Daily-test.pdf  →  PDF identico ja importado - ignorado"
+    ],
+    "rows": 0
+  },
+  "zip_backup_wal": {
+    "live_rows": 1,
+    "backup_rows": 0
+  }
+}

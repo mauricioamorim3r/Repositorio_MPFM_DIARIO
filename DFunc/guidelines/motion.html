@@ -1,0 +1,12 @@
+<!-- @dsCard group="Spacing" viewport="700x130" name="Movimento" subtitle="90 / 140 / 200 / 320ms com cubic-bezier(.2,0,0,1)" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+body{padding:16px;background:var(--nk-surface-page);font:var(--nk-type-body-sm)}
+.row{display:flex;gap:var(--nk-space-4);flex-wrap:wrap;align-items:flex-start}
+.sw{display:flex;flex-direction:column;gap:4px;min-width:64px}
+.chip{height:44px;border-radius:var(--nk-radius-xs)}
+.k{font-family:var(--nk-font-mono);font-size:10px;color:var(--nk-text-muted)}
+.n{font-family:var(--nk-font-mono);font-size:11px;color:var(--nk-text-secondary)}
+@keyframes slide{from{width:12%}to{width:100%}}
+</style></head><body><div class="row"><div class="sw" style="min-width:150px"><div style="height:6px;background:var(--nk-surface-sunken);overflow:hidden"><div style="height:100%;background:var(--nk-red-500);animation:slide 90ms var(--nk-ease-standard) infinite alternate"></div></div><span class="k">--nk-duration-instant · 90ms</span></div><div class="sw" style="min-width:150px"><div style="height:6px;background:var(--nk-surface-sunken);overflow:hidden"><div style="height:100%;background:var(--nk-red-500);animation:slide 140ms var(--nk-ease-standard) infinite alternate"></div></div><span class="k">--nk-duration-fast · 140ms</span></div><div class="sw" style="min-width:150px"><div style="height:6px;background:var(--nk-surface-sunken);overflow:hidden"><div style="height:100%;background:var(--nk-red-500);animation:slide 200ms var(--nk-ease-standard) infinite alternate"></div></div><span class="k">--nk-duration-base · 200ms</span></div><div class="sw" style="min-width:150px"><div style="height:6px;background:var(--nk-surface-sunken);overflow:hidden"><div style="height:100%;background:var(--nk-red-500);animation:slide 320ms var(--nk-ease-standard) infinite alternate"></div></div><span class="k">--nk-duration-slow · 320ms</span></div></div></body></html>

@@ -24,4 +24,7 @@ def load_import_state(work_dir, yr, mo):
 
 def save_import_state(work_dir, state: dict):
     path = work_dir / f"state_{state['yr']}_{state['mo']}.json"
-    path.write_text(json.dumps(state, ensure_ascii=False, indent=2), "utf-8")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    temp_path.write_text(json.dumps(state, ensure_ascii=False, indent=2), "utf-8")
+    temp_path.replace(path)

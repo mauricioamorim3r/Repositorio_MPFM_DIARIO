@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "started_at": "2026-11-23T17:31:53",
+  "finished_at": "2026-11-23T17:31:58",
+  "checks": {
+    "database": {
+      "status": "ok",
+      "detail": "SQLite acessível, gravável e com tabelas essenciais.",
+      "path": "C:\\Apps\\app_mpfm_end-main\\data\\mpfm_local.db",
+      "duration_ms": 31
+    },
+    "directories": {
+      "status": "ok",
+      "detail": "Pastas operacionais disponíveis para leitura e escrita.",
+      "duration_ms": 203
+    },
+    "llm": {
+      "status": "ok",
+      "configured": true,
+      "online": true,
+      "model": "gemini-flash-lite-latest",
+      "attempts": 1,
+      "detail": "Gemini respondeu ao teste real de conectividade.",
+      "duration_ms": 4125
+    }
+  },
+  "issues": [],
+  "recoveries": []
+}

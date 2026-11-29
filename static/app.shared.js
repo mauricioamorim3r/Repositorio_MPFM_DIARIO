@@ -112,7 +112,51 @@ async function loadPrefs() {
     if (typeof applyThemePreference === 'function') applyThemePreference(state.prefs.theme_mode);
   }
   if (typeof buildColCheckGrid === 'function') buildColCheckGrid();
+  renderAllRecentFolderPathOptions();
   return d;
+}
+
+// ── Histórico selecionável de caminhos de pasta ─────────────────────────────
+// Guarda os últimos caminhos digitados em campos de "pasta" (Processar pasta
+// local, Importar SEP diário, Monitoramento automático) em data/user_prefs.json,
+// para que o usuário possa escolher em vez de redigitar toda vez (via <datalist>).
+const RECENT_FOLDER_PATH_FIELDS = {
+  folderPath: 'folderPathHistory',
+  sepFolderRoot: 'sepFolderRootHistory',
+  autoFolderPath: 'autoFolderPathHistory',
+};
+
+function getRecentFolderPaths(fieldId) {
+  const store = (typeof state !== 'undefined' && state.prefs && state.prefs.recent_folder_paths) || {};
+  return store[fieldId] || [];
+}
+
+function renderRecentFolderPathOptions(fieldId) {
+  const datalistId = RECENT_FOLDER_PATH_FIELDS[fieldId];
+  const list = datalistId && document.getElementById(datalistId);
+  if (!list) return;
+  const paths = getRecentFolderPaths(fieldId);
+  list.innerHTML = paths.map(p => `<option value="${String(p).replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"></option>`).join('');
+}
+
+function renderAllRecentFolderPathOptions() {
+  Object.keys(RECENT_FOLDER_PATH_FIELDS).forEach(renderRecentFolderPathOptions);
+}
+
+async function rememberRecentFolderPath(fieldId, path, maxEntries = 8) {
+  const value = String(path || '').trim();
+  if (!value || typeof state === 'undefined') return;
+  state.prefs = state.prefs || {};
+  const store = { ...(state.prefs.recent_folder_paths || {}) };
+  const existing = (store[fieldId] || []).filter(item => String(item).toLowerCase() !== value.toLowerCase());
+  store[fieldId] = [value, ...existing].slice(0, maxEntries);
+  state.prefs = { ...state.prefs, recent_folder_paths: store };
+  renderRecentFolderPathOptions(fieldId);
+  try {
+    await j(`${API}/user-prefs`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(state.prefs) });
+  } catch (error) {
+    console.error('Falha ao salvar histórico de pastas recentes', error);
+  }
 }
 
 const fmt = v => v == null ? '—' : new Intl.NumberFormat('pt-BR', {maximumFractionDigits:3}).format(v);
@@ -306,17 +350,29 @@ function handleAppModalOpen(modal) {
 
 function handleAppModalClose(modal) {
   ensureAppModalA11y(modal);
-  modal.setAttribute('aria-hidden', 'true');
+  const focusedInsideModal = document.activeElement instanceof HTMLElement && modal.contains(document.activeElement);
   if (activeAppModal === modal) {
-    activeAppModal = Array.from(document.querySelectorAll('.modal.show')).pop() || null;
-    if (activeAppModal) {
-      handleAppModalOpen(activeAppModal);
-      return;
+    const nextModal = Array.from(document.querySelectorAll('.modal.show')).filter(item => item !== modal).pop() || null;
+    activeAppModal = nextModal;
+    if (nextModal) {
+      ensureAppModalA11y(nextModal);
+      nextModal.setAttribute('aria-hidden', 'false');
+      if (focusedInsideModal) {
+        const nextFocus = getModalFocusables(nextModal)[0] || nextModal.querySelector('.modalbox') || nextModal;
+        nextFocus.focus({preventScroll: true});
+      }
+    } else {
+      const target = modalReturnFocus;
+      modalReturnFocus = null;
+      if (focusedInsideModal) {
+        if (target && document.contains(target) && !modal.contains(target)) target.focus({preventScroll: true});
+        else document.activeElement.blur();
+      }
     }
-    const target = modalReturnFocus;
-    modalReturnFocus = null;
-    if (target && document.contains(target)) requestAnimationFrame(() => target.focus({preventScroll: true}));
+  } else if (focusedInsideModal) {
+    document.activeElement.blur();
   }
+  modal.setAttribute('aria-hidden', 'true');
   if (modal.dataset.removeOnClose === 'true' && document.contains(modal)) {
     requestAnimationFrame(() => modal.remove());
   }
@@ -430,3 +486,92 @@ function setLoading(elOrId, on) {
   el.classList.toggle('is-loading', !!on);
 }
 window.setLoading = setLoading;
+
+// ── Generic chart zoom controls (reusable by any Chart.js chart) ──────────────
+// Ajusta o min/max das escalas Y (verticais) com base no intervalo de dados,
+// sem depender de plugin externo de zoom. Detecta os eixos Y pelas instâncias
+// de escala JÁ RESOLVIDAS em tempo de execução (chart.scales), não pela
+// configuração original (chart.options.scales) — assim funciona mesmo quando
+// o gráfico não declara `type: 'linear'` explicitamente no eixo (Chart.js
+// resolve o tipo padrão internamente, mas nem sempre grava de volta na config).
+// Nesta versão do Chart.js, a instância de escala não expõe `axis` de forma
+// confiável; por isso o filtro exclui apenas os tipos claramente horizontais/
+// categóricos (category/time/timeseries), tratando o restante como eixo de
+// valor (Y) — suficiente para os gráficos desta aplicação (sempre X categórico
+// + 1 ou mais eixos Y numéricos).
+function _chartZoomVerticalScaleIds(chart) {
+  const runtimeScales = chart.scales || {};
+  return Object.keys(runtimeScales).filter(id => {
+    const s = runtimeScales[id];
+    if (!s) return false;
+    if (id === 'x' || id === 'x2') return false;
+    return !['category', 'time', 'timeseries'].includes(s.type);
+  });
+}
+
+function _chartZoomScaleValues(chart, scaleId, multiScale) {
+  const datasets = chart.data?.datasets || [];
+  const relevant = multiScale ? datasets.filter(ds => (ds.yAxisID || 'y') === scaleId) : datasets;
+  const values = [];
+  relevant.forEach(ds => {
+    (ds.data || []).forEach(v => {
+      if (v == null) return;
+      const num = typeof v === 'object' ? v.y : v;
+      const parsed = Number(num);
+      if (num != null && !Number.isNaN(parsed)) values.push(parsed);
+    });
+  });
+  return values;
+}
+
+/**
+ * Liga os botões +/-/⟲ de um gráfico Chart.js ao zoom das escalas verticais.
+ * @param {() => any} getChart - função que retorna a instância Chart.js atual (pode mudar ao recarregar dados).
+ * @param {{in:string,out:string,reset:string}} ids - IDs dos botões de zoom in/out/reset.
+ */
+function createChartZoomBinding(getChart, ids) {
+  let zoomLevel = 1.0;
+
+  function adjust(factor) {
+    const chart = getChart();
+    if (!chart || !chart.options || !chart.data) return;
+    zoomLevel = Math.max(0.1, Math.min(5.0, zoomLevel * factor));
+    const scaleIds = _chartZoomVerticalScaleIds(chart);
+    if (!scaleIds.length) return;
+    const multiScale = scaleIds.length > 1;
+    chart.options.scales = chart.options.scales || {};
+    scaleIds.forEach(scaleId => {
+      const values = _chartZoomScaleValues(chart, scaleId, multiScale);
+      if (!values.length) return;
+      const dataMin = Math.min(...values);
+      const dataMax = Math.max(...values);
+      const dataRange = (dataMax - dataMin) || Math.abs(dataMax) || 1;
+      const padding = dataRange * 0.1;
+      const center = (dataMax + dataMin) / 2;
+      const newRange = dataRange / zoomLevel;
+      const scale = chart.options.scales[scaleId] || (chart.options.scales[scaleId] = {});
+      scale.min = center - newRange / 2 - padding;
+      scale.max = center + newRange / 2 + padding;
+    });
+    if (typeof chart.update === 'function') chart.update('none');
+  }
+
+  function reset() {
+    const chart = getChart();
+    if (!chart || !chart.options) return;
+    zoomLevel = 1.0;
+    chart.options.scales = chart.options.scales || {};
+    _chartZoomVerticalScaleIds(chart).forEach(scaleId => {
+      const scale = chart.options.scales[scaleId];
+      if (!scale) return;
+      delete scale.min;
+      delete scale.max;
+    });
+    if (typeof chart.update === 'function') chart.update('none');
+  }
+
+  document.getElementById(ids.in)?.addEventListener('click', () => adjust(1.3));
+  document.getElementById(ids.out)?.addEventListener('click', () => adjust(1 / 1.3));
+  document.getElementById(ids.reset)?.addEventListener('click', reset);
+}
+window.createChartZoomBinding = createChartZoomBinding;

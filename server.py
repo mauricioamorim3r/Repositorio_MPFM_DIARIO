@@ -11,7 +11,7 @@ MPFM Manager Local v4
 import os, sys, re, json, shutil, tempfile, glob, pathlib, sqlite3, math, zipfile, hashlib, threading, warnings, time, secrets, base64, asyncio, logging
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timedelta
 from collections import defaultdict
 from typing import Optional
 
@@ -34,6 +34,8 @@ from app_config import (
     PUBLIC_BASE_URL,
     DAILY_BACKUP_ENABLED,
     STARTUP_BACKUP_ENABLED,
+    STARTUP_HEALTH_ENABLED,
+    STARTUP_LLM_PROBE_ENABLED,
     STATIC_DIR,
     UPLOAD_DIR,
     WORK_DIR,
@@ -48,6 +50,7 @@ from db_schema import apply_schema, run_migrations, rebuild_active_view
 from routes.cards_routes import register_cards_routes
 from routes.export_routes import register_export_routes
 from routes.monthly_reports_routes import register_monthly_reports_routes
+from routes.agents_routes import register_agents_routes
 from routes.methodology_flow_routes import register_methodology_flow_routes
 from routes.mpfm_adjustment_routes import register_mpfm_adjustment_routes
 from routes.ops_routes import register_ops_routes
@@ -80,6 +83,7 @@ from services.importing.base_unica_import_service import (
     preview_base_unica_import as preview_base_unica_import_service,
 )
 from services.painel_operador import PainelOperadorStagingService
+from services.startup_health_service import StartupHealthService, get_startup_health_snapshot
 from services.sep import (
     sep_detail_headers,
     sep_detail_kind,
@@ -137,7 +141,7 @@ _pdf_cache = get_pdf_cache()
 
 def _parse_pdf_cached(pdf_path, report_type="daily"):
     source_path = Path(pdf_path)
-    cache_version = f"mpfm:{engine.PARSER_VERSION}:{report_type}"
+    cache_version = f"mpfm:{engine.PARSER_VERSION}:pdf-record-v2:{report_type}"
     parsed = _pdf_cache.get_or_parse(
         source_path,
         lambda path: engine.parse_pdf(str(path), report_type),
@@ -285,7 +289,8 @@ async def add_security_headers(request, call_next):
     """Attach essential HTTP security headers to every response."""
     response = await call_next(request)
     response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Content-Security-Policy"] = "frame-ancestors 'self'"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
@@ -301,6 +306,11 @@ warnings.filterwarnings(
 # ── SQLite ────────────────────────────────────────────────────────────────────
 
 BACKUP_DIR = WORK_DIR / "backups"
+EVIDENCE_DIR = WORK_DIR / "evidence"
+
+
+def _import_repository() -> ImportRepository:
+    return ImportRepository(db_conn, _file_sha1, _infer_metric_unit, EVIDENCE_DIR)
 
 def db_conn():
     # Se houver uma conexão compartilhada no escopo da requisição, reutiliza.
@@ -312,6 +322,7 @@ def db_conn():
     conn = sqlite3.connect(db_target, uri=db_target.startswith("file:"), timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA busy_timeout = 30000")
+    conn.execute("PRAGMA foreign_keys = ON")
     try:
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA synchronous=NORMAL")
@@ -381,8 +392,17 @@ def init_db():
     except Exception as _mig_err:
         print(f"[ERROR] Falha em migracao do banco: {_mig_err}")
     conn.commit()
-    from app_config import get_inactive_tag_associados
-    rebuild_active_view(conn, get_inactive_tag_associados())
+    stale_before = (datetime.now() - timedelta(hours=6)).isoformat(timespec='seconds')
+    cur.execute(
+        """UPDATE processing_runs
+           SET status='interrupted', finished_at=COALESCE(finished_at, ?),
+               notes_json=COALESCE(notes_json, '{"reason":"startup_recovery"}')
+           WHERE status='running' AND started_at<?""",
+        (datetime.now().isoformat(timespec='seconds'), stale_before),
+    )
+    conn.commit()
+    from app_config import get_inactive_tag_associados, get_tag_validity_rules
+    rebuild_active_view(conn, get_inactive_tag_associados(), get_tag_validity_rules())
     ensure_measurement_dimensions(conn)
     conn.close()
 
@@ -395,6 +415,17 @@ init_db()
 
 if DAILY_BACKUP_ENABLED:
     threading.Thread(target=_daily_backup_loop, daemon=True, name="daily-backup").start()
+
+_startup_health_service = StartupHealthService(
+    db_conn=db_conn,
+    db_path=DB_PATH,
+    work_dir=WORK_DIR,
+    upload_dir=UPLOAD_DIR,
+    output_dir=OUTPUT_DIR,
+    llm_probe_enabled=STARTUP_LLM_PROBE_ENABLED,
+)
+if STARTUP_HEALTH_ENABLED:
+    _startup_health_service.start_background()
 
 
 def start_run(source_type: str, source_ref: str, density: float, files_count: int) -> int:
@@ -459,7 +490,7 @@ def _load_sep_data_by_day(production_date: str) -> dict:
         return {}
     conn = db_conn()
     rows = conn.execute(
-        "SELECT hour_ref, metric_name, metric_value FROM measurements_curated WHERE row_kind='sep' AND bank='SEP' AND COALESCE(is_official,1)=1 AND day_ref=? ORDER BY COALESCE(hour_ref,999), metric_name",
+        "SELECT hour_ref, metric_name, metric_value FROM measurements_active WHERE row_kind='sep' AND bank='SEP' AND COALESCE(is_official,1)=1 AND day_ref=? ORDER BY COALESCE(hour_ref,999), metric_name",
         (production_date,)
     ).fetchall()
     conn.close()
@@ -478,7 +509,7 @@ def _load_sep_data_by_range(date_from: str, date_to: str) -> dict[str, dict]:
     rows = conn.execute(
         """
         SELECT day_ref, hour_ref, metric_name, metric_value
-        FROM measurements_curated
+        FROM measurements_active
         WHERE row_kind='sep' AND bank='SEP' AND COALESCE(is_official,1)=1
           AND day_ref>=? AND day_ref<=
         ? ORDER BY day_ref, COALESCE(hour_ref,999), metric_name
@@ -594,7 +625,7 @@ def db_log_file(
     processed_ok: bool = True,
     message: str = '',
 ):
-    ImportRepository(db_conn, _file_sha1, _infer_metric_unit).log_file(
+    _import_repository().log_file(
         run_id,
         filename,
         ext,
@@ -615,21 +646,21 @@ def db_log_file(
 
 
 def db_log_raw_file(run_id: int, source_path: Path, source_type: str, meta: dict) -> int | None:
-    return ImportRepository(db_conn, _file_sha1, _infer_metric_unit).log_raw_file(run_id, source_path, source_type, meta)
+    return _import_repository().log_raw_file(run_id, source_path, source_type, meta)
 
 
 def db_log_parsing_event(run_id: int, source_file_raw_id: int | None, parser_name: str, parser_stage: str, status: str, details: dict | None = None):
-    ImportRepository(db_conn, _file_sha1, _infer_metric_unit).log_parsing_event(
+    _import_repository().log_parsing_event(
         run_id, source_file_raw_id, parser_name, parser_stage, status, details
     )
 
 
 def db_find_import_by_identity(identity_key: str) -> dict | None:
-    return ImportRepository(db_conn, _file_sha1, _infer_metric_unit).find_latest_import_by_identity(identity_key)
+    return _import_repository().find_latest_import_by_identity(identity_key)
 
 
 def db_add_issue(run_id: int, excel_file: str, issue_type: str, severity: str, ref_key: str, day_ref: str, details: str):
-    ImportRepository(db_conn, _file_sha1, _infer_metric_unit).add_issue(
+    _import_repository().add_issue(
         run_id, excel_file, issue_type, severity, ref_key, _normalize_day_ref(day_ref), details
     )
 
@@ -671,7 +702,7 @@ def _file_sha1(path: str) -> str:
 
 
 def _recompute_sep_source_resolution(production_date: str, fluid_kind: str, meter_id: str):
-    return ImportRepository(db_conn, _file_sha1, _infer_metric_unit).recompute_sep_source_resolution(
+    return _import_repository().recompute_sep_source_resolution(
         production_date,
         fluid_kind,
         meter_id,
@@ -689,7 +720,7 @@ def db_register_sep_source_file(
     identity_key: str = '',
     time_source: str = 'content',
 ):
-    return ImportRepository(db_conn, _file_sha1, _infer_metric_unit).register_sep_source_file(
+    return _import_repository().register_sep_source_file(
         file_path,
         fluid_kind,
         meter_id,
@@ -703,11 +734,11 @@ def db_register_sep_source_file(
 
 
 def db_store_sheet_rows(run_id: int, excel_file: str, sheet_name: str, rows):
-    ImportRepository(db_conn, _file_sha1, _infer_metric_unit).store_sheet_rows(run_id, excel_file, sheet_name, rows)
+    _import_repository().store_sheet_rows(run_id, excel_file, sheet_name, rows)
 
 
 def _sanitize_files_imported_history(target_month: str = ''):
-    return ImportRepository(db_conn, _file_sha1, _infer_metric_unit).sanitize_files_imported_history(target_month)
+    return _import_repository().sanitize_files_imported_history(target_month)
 
 
 def _normalize_admin_date_input(value: str) -> str:
@@ -1262,7 +1293,7 @@ def dataframe_to_records(df):
 
 # ── Cadastro-driven validation ───────────────────────────────────────────────
 
-def _build_cadastro_index():
+def _build_cadastro_index(day_ref: str = ""):
     """
     Builds lookup structures from cadastro.json:
       - expected_tags[bank_code] = set of expected TAG/sistema strings
@@ -1276,8 +1307,6 @@ def _build_cadastro_index():
     tag_to_instrument = {}
 
     for entry in cad.get('banks_subsea', []) + cad.get('banks_topside', []):
-        if not entry.get('ativo', True):
-            continue
         bc  = entry.get('bank_code', '').strip()
         tag = (entry.get('sistema') or '').strip()
         ins = (entry.get('tag_associado') or '').strip()
@@ -1285,6 +1314,18 @@ def _build_cadastro_index():
             continue
         normalized_tag = _normalize_tag_name(tag)
         if not normalized_tag:
+            continue
+        valid_from = str(entry.get('valid_from') or '').strip()
+        valid_to = str(entry.get('valid_to') or '').strip()
+        is_active = entry.get('ativo', True) is not False
+        if day_ref:
+            if valid_from and day_ref < valid_from:
+                continue
+            if valid_to and day_ref > valid_to:
+                continue
+            if not is_active and not valid_to:
+                continue
+        elif not is_active:
             continue
         expected_tags.setdefault(bc, set()).add(normalized_tag)
         tag_to_instrument.setdefault(bc, {})[normalized_tag] = ins
@@ -1309,7 +1350,7 @@ def _validate_with_cadastro(run_id: int, excel_file: str, unit_code: str,
       - missing_tag   : tag expected in cadastro but absent from PDF (warn)
       - no_sep_data   : bank has sep_meter but no TXT data for the day (warn)
     """
-    idx = _build_cadastro_index()
+    idx = _build_cadastro_index(_normalize_day_ref(day_ref))
     expected = idx['expected_tags'].get(unit_code, set())
 
     found_set    = {_normalize_tag_name(tag) for tag in found_tags if _normalize_tag_name(tag)}
@@ -1340,7 +1381,6 @@ def _rebuild_validation_snapshot_for_month(target_month: str):
     yr, mo = int(target_month[:4]), int(target_month[5:7])
     date_from = f'{target_month}-01'
     date_to = f'{target_month}-{calendar.monthrange(yr, mo)[1]:02d}'
-    cadastro = _build_cadastro_index()
     now = datetime.now().isoformat(timespec='seconds')
 
     conn = db_conn()
@@ -1366,7 +1406,7 @@ def _rebuild_validation_snapshot_for_month(target_month: str):
     daily_pairs = cur.execute(
         """
         SELECT DISTINCT day_ref, bank
-        FROM measurements_curated
+        FROM measurements_active
         WHERE row_kind='daily' AND day_ref BETWEEN ? AND ?
         ORDER BY day_ref, bank
         """,
@@ -1375,7 +1415,7 @@ def _rebuild_validation_snapshot_for_month(target_month: str):
     daily_tags_rows = cur.execute(
         """
         SELECT DISTINCT day_ref, bank, tag
-        FROM measurements_curated
+        FROM measurements_active
         WHERE row_kind='daily' AND day_ref BETWEEN ? AND ? AND COALESCE(tag,'')<>''
         """,
         (date_from, date_to),
@@ -1383,7 +1423,7 @@ def _rebuild_validation_snapshot_for_month(target_month: str):
     hourly_rows = cur.execute(
         """
         SELECT DISTINCT day_ref, bank, hour_ref
-        FROM measurements_curated
+        FROM measurements_active
         WHERE row_kind='hourly' AND day_ref BETWEEN ? AND ? AND hour_ref IS NOT NULL
         """,
         (date_from, date_to),
@@ -1430,7 +1470,7 @@ def _rebuild_validation_snapshot_for_month(target_month: str):
         day_ref = row['day_ref']
         day_ref_iso = _normalize_day_ref(day_ref)
         bank = row['bank']
-        expected = cadastro['expected_tags'].get(bank, set())
+        expected = _build_cadastro_index(day_ref_iso)['expected_tags'].get(bank, set())
         found = found_tags_by_day_bank.get((day_ref, bank), set())
 
         for tag in sorted(found - expected):
@@ -1571,33 +1611,57 @@ def _purge_mpfm_rows(bank: str, day_ref: str, row_kind: str, hour_refs: list[int
     conn.close()
 
 
+def _retry_on_db_locked(fn, attempts: int = 6, base_delay: float = 5.0):
+    """Retry a DB task while another writer holds the SQLite lock."""
+    import time as _time
+    for attempt in range(1, attempts + 1):
+        try:
+            return fn()
+        except sqlite3.OperationalError as exc:
+            if 'locked' not in str(exc).lower() or attempt == attempts:
+                raise
+            _time.sleep(base_delay * attempt)
+
+
+def _log_background_issue(run_id: int, excel_file: str, issue_type: str, ref_key: str, day_ref: str, detail: str) -> None:
+    """Record a warning from a background thread without letting a DB lock kill it."""
+    try:
+        _retry_on_db_locked(
+            lambda: db_add_issue(run_id, excel_file, issue_type, 'warn', ref_key, day_ref, detail)
+        )
+    except Exception as exc:
+        print(f"[WARN] Falha ao registrar {issue_type} ({ref_key}): {exc}", flush=True)
+
+
 def _rebuild_recon_from_curated(bank: str, production_date: str, run_id: int, excel_file: str):
     conn = db_conn()
-    cur = conn.cursor()
-    daily_rows = cur.execute(
-        """
-        SELECT bank, loop, tipo, tag, instrument, metric_name, metric_value
-        FROM measurements_curated
-        WHERE row_kind='daily' AND bank=? AND day_ref=?
-        ORDER BY tag, metric_name
-        """,
-        (bank, production_date),
-    ).fetchall()
-    hourly_rows = cur.execute(
-        """
-        SELECT hour_ref, tag, instrument, metric_name, metric_value
-        FROM measurements_curated
-        WHERE row_kind='hourly' AND bank=? AND day_ref=?
-        ORDER BY hour_ref, tag, metric_name
-        """,
-        (bank, production_date),
-    ).fetchall()
-    cur.execute(
-        "DELETE FROM measurements_curated WHERE row_kind='recon' AND bank=? AND day_ref=?",
-        (bank, production_date),
-    )
-    conn.commit()
-    conn.close()
+    try:
+        cur = conn.cursor()
+        daily_rows = cur.execute(
+            """
+            SELECT bank, loop, tipo, tag, instrument, metric_name, metric_value
+            FROM measurements_active
+            WHERE row_kind='daily' AND bank=? AND day_ref=?
+            ORDER BY tag, metric_name
+            """,
+            (bank, production_date),
+        ).fetchall()
+        hourly_rows = cur.execute(
+            """
+            SELECT hour_ref, tag, instrument, metric_name, metric_value
+            FROM measurements_active
+            WHERE row_kind='hourly' AND bank=? AND day_ref=?
+            ORDER BY hour_ref, tag, metric_name
+            """,
+            (bank, production_date),
+        ).fetchall()
+        cur.execute(
+            "DELETE FROM measurements_curated WHERE row_kind='recon' AND bank=? AND day_ref=?",
+            (bank, production_date),
+        )
+        conn.commit()
+    finally:
+        conn.close()
 
     if not daily_rows:
         return False
@@ -1663,6 +1727,13 @@ def _rebuild_recon_from_curated(bank: str, production_date: str, run_id: int, ex
 
 
 def _apply_mpfm_overwrite_purges(data: dict, state: dict, run_id: int, excel_file: str, logger):
+    """Identify overwrite targets without deleting the currently published revision.
+
+    Replacement is performed by ImportRepository.store_sheet_rows in the same
+    transaction that inserts the new rows.  Keeping deletion out of this phase
+    guarantees that parsing or persistence failures leave the former revision
+    available.
+    """
     recon_targets = set()
     for key, daily_item in list(data.get('daily', {}).items()):
         daily_rec, unit_code = daily_item
@@ -1671,12 +1742,10 @@ def _apply_mpfm_overwrite_purges(data: dict, state: dict, run_id: int, excel_fil
         production_date = daily_rec.get('date_from') or ''
         if not production_date:
             continue
-        _purge_mpfm_rows(unit_code, production_date, 'daily')
-        _purge_mpfm_rows(unit_code, production_date, 'recon')
         _clear_mpfm_state_for_daily(state, key)
         recon_targets.add((unit_code, production_date))
         db_add_issue(run_id, excel_file, 'measurement_overwritten', 'info', key, production_date, 'PDF daily mais recente sobrescreveu medicao da mesma janela.')
-        logger(f'  ♻️  {unit_code} {production_date}: daily anterior removido para sobrescrita')
+        logger(f'  ♻️  {unit_code} {production_date}: daily preparado para substituição transacional')
 
     for key, hourly_recs in list(data.get('hourly', {}).items()):
         overwritten_hours = sorted({int(rec.get('hour')) for rec in hourly_recs if rec.get('_overwrite_existing') and rec.get('hour') is not None})
@@ -1688,18 +1757,16 @@ def _apply_mpfm_overwrite_purges(data: dict, state: dict, run_id: int, excel_fil
         production_date = hourly_recs[0].get('date_from') or ''
         if not production_date:
             continue
-        _purge_mpfm_rows(unit_code, production_date, 'hourly', overwritten_hours)
-        _purge_mpfm_rows(unit_code, production_date, 'recon')
         _clear_mpfm_state_for_hours(state, key, overwritten_hours)
         recon_targets.add((unit_code, production_date))
         hours_label = ", ".join(f"{hour:02d}" for hour in overwritten_hours)
         db_add_issue(run_id, excel_file, 'measurement_overwritten', 'info', key, production_date, f'PDF hourly mais recente sobrescreveu hora(s): {hours_label}.')
-        logger(f'  ♻️  {unit_code} {production_date}: hourly {hours_label} removidas para sobrescrita')
+        logger(f'  ♻️  {unit_code} {production_date}: hourly {hours_label} preparada para substituição transacional')
 
     return recon_targets
 
 
-def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload', source_ref='', force_overwrite=False):
+def _process_file_list_unlocked(paths_names, density=DEFAULT_DENSITY, source_type='upload', source_ref='', force_overwrite=False):
     """
     FLUXO:
     - PDFs: parseia conteúdo e usa date_from interno para mês/dia.
@@ -1713,7 +1780,7 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
     _t_parse0 = _time.monotonic()
     if force_overwrite:
         _warm_pdf_cache(paths_names)
-    import_repo = ImportRepository(db_conn, _file_sha1, _infer_metric_unit)
+    import_repo = _import_repository()
     with import_repo.batch_writes():
         prepared = prepare_ingestion_batches(
             paths_names,
@@ -1756,16 +1823,18 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
 
         for record, unit_code, report_type, name, content_date in prepared['parsed_pdfs']:
             checked += 1
-            expected_tags = {
+            parsed_tags = {
                 _normalize_tag_name(tag)
                 for tag in (record.get('tags') or {}).keys()
                 if _normalize_tag_name(tag)
             }
+            active_expected_tags = _build_cadastro_index(content_date)['expected_tags'].get(unit_code, set())
+            expected_tags = active_expected_tags or parsed_tags
             if report_type == 'daily':
                 rows = cur.execute(
                     """
                     SELECT DISTINCT tag
-                    FROM measurements_curated
+                    FROM measurements_active
                     WHERE run_id=? AND bank=? AND row_kind='daily' AND day_ref=?
                     """,
                     (run_id, unit_code, content_date),
@@ -1775,7 +1844,7 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
                 rows = cur.execute(
                     """
                     SELECT DISTINCT tag
-                    FROM measurements_curated
+                    FROM measurements_active
                     WHERE run_id=? AND bank=? AND row_kind='hourly' AND day_ref=? AND hour_ref=?
                     """,
                     (run_id, unit_code, content_date, int(hour_ref) if hour_ref is not None else None),
@@ -1907,6 +1976,7 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
 
         new_sheets = {}
         _t_mpfm0 = _time.monotonic()
+        state_before_publish = json.loads(json.dumps(state))
         month_result = process_monthly_mpfm_inputs(
             data,
             run_id=run_id,
@@ -1949,6 +2019,8 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
                 log.append(f'  ✅ Banco atualizado: {len(sheet_records_for_db)} conjunto(s) de medições')
             except Exception as exc:
                 db_write_ok = False
+                state = state_before_publish
+                import_repo.mark_run_publication(run_id, 'failed', f'{yr}-{mo}')
                 db_add_issue(run_id, fname, 'database_write_error', 'error', fname, '', str(exc))
                 log.append(f'  ❌ Erro ao gravar medições no banco: {exc}')
 
@@ -1959,8 +2031,10 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
             if production_date:
                 recon_targets.add((unit_code, production_date))
 
-        state['last_run'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
-        save_state(state)
+        if db_write_ok:
+            state['last_run'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+            save_state(state)
+            import_repo.mark_run_publication(run_id, 'published', f'{yr}-{mo}')
 
         has_month_updates = bool(sheet_records_for_db or data.get('txts'))
         if db_write_ok and has_month_updates:
@@ -1969,21 +2043,18 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
             def _background_recon_and_base():
                 for unit_code, production_date in sorted(recon_targets):
                     try:
-                        _rebuild_recon_from_curated(unit_code, production_date, run_id, fname)
+                        _retry_on_db_locked(
+                            lambda: _rebuild_recon_from_curated(unit_code, production_date, run_id, fname)
+                        )
                     except Exception as exc:
-                        db_add_issue(
-                            run_id,
-                            fname,
-                            'recon_rebuild_error',
-                            'warn',
-                            f'{unit_code}/{production_date}',
-                            production_date,
-                            str(exc),
+                        _log_background_issue(
+                            run_id, fname, 'recon_rebuild_error',
+                            f'{unit_code}/{production_date}', production_date, str(exc),
                         )
                 try:
                     schedule_monthly_base_unica(outxls, yr, mo)
                 except Exception as exc:
-                    db_add_issue(run_id, fname, 'base_unica_schedule_error', 'warn', fname, '', str(exc))
+                    _log_background_issue(run_id, fname, 'base_unica_schedule_error', fname, '', str(exc))
 
             threading.Thread(
                 target=_background_recon_and_base,
@@ -2027,6 +2098,15 @@ def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload'
     return {'log': log, 'excels': list(dict.fromkeys(excels)), 'run_id': run_id, 'import_check': import_check, 'status': run_status}
 
 
+_ingestion_lock = threading.RLock()
+
+
+def process_file_list(paths_names, density=DEFAULT_DENSITY, source_type='upload', source_ref='', force_overwrite=False):
+    """Serialize publications so JSON state and SQLite revisions cannot race."""
+    with _ingestion_lock:
+        return _process_file_list_unlocked(paths_names, density, source_type, source_ref, force_overwrite)
+
+
 # ── API Routes ────────────────────────────────────────────────────────────────
 register_system_routes(
     app,
@@ -2043,6 +2123,8 @@ register_system_routes(
         'public_base_url': PUBLIC_BASE_URL,
         'db_path': DB_PATH,
         'is_monthly_workbook_rebuilding': is_monthly_workbook_rebuilding,
+        'startup_health_service': _startup_health_service,
+        'startup_health_snapshot': get_startup_health_snapshot,
     },
 )
 
@@ -2145,9 +2227,9 @@ def _month_calendar_status(day: str):
     out = []
     for d in range(1, last_day + 1):
         day_ref = f"{yr:04d}-{mo:02d}-{d:02d}"
-        banks = cur.execute("SELECT COUNT(DISTINCT bank) FROM measurements_curated WHERE day_ref=? AND row_kind='daily' AND bank<>'' AND bank<>'SEP'", (day_ref,)).fetchone()[0]
-        daily_rows = cur.execute("SELECT COUNT(*) FROM measurements_curated WHERE day_ref=? AND row_kind='daily' AND bank<>''", (day_ref,)).fetchone()[0]
-        hours_received = cur.execute("SELECT COUNT(DISTINCT printf('%s-%02d', bank, hour_ref)) FROM measurements_curated WHERE day_ref=? AND row_kind='hourly' AND bank<>'' AND bank<>'SEP' AND hour_ref IS NOT NULL", (day_ref,)).fetchone()[0]
+        banks = cur.execute("SELECT COUNT(DISTINCT bank) FROM measurements_active WHERE day_ref=? AND row_kind='daily' AND bank<>'' AND bank<>'SEP'", (day_ref,)).fetchone()[0]
+        daily_rows = cur.execute("SELECT COUNT(*) FROM measurements_active WHERE day_ref=? AND row_kind='daily' AND bank<>''", (day_ref,)).fetchone()[0]
+        hours_received = cur.execute("SELECT COUNT(DISTINCT printf('%s-%02d', bank, hour_ref)) FROM measurements_active WHERE day_ref=? AND row_kind='hourly' AND bank<>'' AND bank<>'SEP' AND hour_ref IS NOT NULL", (day_ref,)).fetchone()[0]
         expected = banks * 24
         alerts = cur.execute("SELECT COUNT(*) FROM validation_issues WHERE day_ref=?", (day_ref,)).fetchone()[0]
         if daily_rows == 0 and hours_received == 0 and alerts == 0:
@@ -2166,15 +2248,57 @@ def _month_calendar_status(day: str):
 def _build_backup_zip():
     ts = datetime.now().strftime('%Y%m%d%H%M%S')
     zpath = OUTPUT_DIR / f'MPFM_backup_{ts}.zip'
-    with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as zf:
-        for path in [DB_PATH, CADASTRO_PATH]:
-            if path.exists():
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    snapshot_path = OUTPUT_DIR / f'.mpfm_snapshot_{ts}.db'
+    try:
+        if DB_PATH.exists():
+            src = sqlite3.connect(str(DB_PATH), timeout=30.0)
+            dst = sqlite3.connect(str(snapshot_path))
+            try:
+                src.execute('PRAGMA busy_timeout=30000')
+                src.backup(dst)
+                dst.execute('PRAGMA journal_mode=DELETE')
+                check = dst.execute('PRAGMA quick_check').fetchone()
+                if not check or check[0] != 'ok':
+                    raise RuntimeError(f'Snapshot SQLite inválido: {check}')
+            finally:
+                dst.close()
+                src.close()
+        manifest = {
+            'format': 'mpfm-backup-v2',
+            'created_at': datetime.now().isoformat(timespec='seconds'),
+            'database': DB_PATH.name,
+            'sqlite_snapshot': True,
+        }
+        with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as zf:
+            if snapshot_path.exists():
+                zf.write(snapshot_path, arcname=DB_PATH.name)
+            if CADASTRO_PATH.exists():
+                zf.write(CADASTRO_PATH, arcname=CADASTRO_PATH.name)
+            for path in WORK_DIR.glob('state_*.json'):
                 zf.write(path, arcname=path.name)
-        for path in WORK_DIR.glob('state_*.json'):
-            zf.write(path, arcname=path.name)
-        for path in OUTPUT_DIR.glob('*.xlsx'):
-            zf.write(path, arcname=f'outputs/{path.name}')
+            for path in OUTPUT_DIR.glob('*.xlsx'):
+                zf.write(path, arcname=f'outputs/{path.name}')
+            zf.writestr('backup_manifest.json', json.dumps(manifest, ensure_ascii=False, indent=2))
+    finally:
+        _remove_snapshot_file(snapshot_path)
     return zpath
+
+
+def _remove_snapshot_file(snapshot_path: Path, attempts: int = 10, delay: float = 3.0) -> None:
+    """Remove the temporary snapshot; Windows may keep it locked briefly (AV/indexer)."""
+    import time as _time
+    for suffix in ('', '-wal', '-shm', '-journal'):
+        target = snapshot_path.with_name(snapshot_path.name + suffix)
+        for attempt in range(attempts):
+            try:
+                target.unlink(missing_ok=True)
+                break
+            except PermissionError:
+                if attempt == attempts - 1:
+                    print(f"[BACKUP] Não foi possível remover o temporário {target.name}; remova manualmente.", flush=True)
+                else:
+                    _time.sleep(delay)
 
 
 def _clear_local_data(keep_backup_zip: bool = True):
@@ -2564,6 +2688,28 @@ register_monthly_reports_routes(
         'normalize_tag_name': _normalize_tag_name,
         'month_pt': MONTH_PT,
     },
+)
+
+register_agents_routes(
+    app,
+    {
+        'db_conn': db_conn,
+        'normalize_tag_name': _normalize_tag_name,
+        'month_pt': MONTH_PT,
+        'output_dir': OUTPUT_DIR,
+        'module_root': Path(__file__).resolve().parent / 'Painel_Operador',
+        'backup_dir': BACKUP_DIR,
+    },
+)
+
+from services.agents.scheduler import start_scheduler as _start_agents_scheduler
+_start_agents_scheduler(
+    db_conn,
+    _normalize_tag_name,
+    MONTH_PT,
+    OUTPUT_DIR,
+    Path(__file__).resolve().parent / 'Painel_Operador',
+    BACKUP_DIR,
 )
 
 from repositories.xml042 import Xml042Repository

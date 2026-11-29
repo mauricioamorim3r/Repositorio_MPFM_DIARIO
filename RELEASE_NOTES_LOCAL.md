@@ -1,27 +1,30 @@
-# MPFM Manager - pacote de testes/producao
+# MPFM Manager - pacote local para homologacao operacional
 
-Gerado em: 2026-07-06T07:30:08
+Gerado em: 2026-09-14T07:59:57
 
 ## Como iniciar
 
-1. Instale Python 3.11+.
-2. Instale dependencias: `pip install -r requirements.txt`.
-3. Rode `python server.py` ou use `start_app.ps1`.
-4. Acesse `http://localhost:8765`.
+1. Extraia a pasta em um disco local da maquina de homologacao.
+2. Instale Python 3.11+ se ainda nao estiver instalado.
+3. Execute `iniciar_simples.bat`; ele instala as dependencias essenciais se faltarem.
+4. Acesse `http://127.0.0.1:8765`; o modo local nao solicita login adicional.
+5. Use Upload/Importacao para carregar os PDFs e TXTs a partir das pastas dessa maquina.
 
-## Incluido
+## Dados e arquivos incluidos
 
-- arquivos raiz: 21 arquivo(s)
+- Banco: snapshot SQLite de `C:\MPFM\app_mpfm_end-main\data\staging_package_20260914\mpfm_local.db`.
+- Agosto e setembro de 2026 estao preparados para reimportacao; os demais meses foram preservados.
+- arquivos raiz: 23 arquivo(s)
 - repositories: 15 arquivo(s)
-- routes: 16 arquivo(s)
-- scripts: 50 arquivo(s)
-- services: 40 arquivo(s)
-- static: 97 arquivo(s)
-- templates: 10 arquivo(s)
-- docs: 77 arquivo(s)
-- design-system: 1 arquivo(s)
-- data minima: 31 arquivo(s)
-- Painel_Operador/dashboard-anp-radar: 46 arquivo(s)
+- routes: 19 arquivo(s)
+- scripts: 84 arquivo(s)
+- services: 48 arquivo(s)
+- static: 100 arquivo(s)
+- templates: 5 arquivo(s)
+- docs: 133 arquivo(s)
+- design-system: 716 arquivo(s)
+- data minima: 11 arquivo(s)
+- Painel_Operador/dashboard-anp-radar: 45 arquivo(s)
 - twin runtime: 8 arquivo(s)
 
 ## Excluido de proposito
@@ -31,4 +34,5 @@ Gerado em: 2026-07-06T07:30:08
 - Builds portateis anteriores em `dist`.
 - Massa bruta pesada do Painel Operador, mantendo apenas o modulo `dashboard-anp-radar` sem `node_modules`, `MODELOS`, builds e zips.
 - Prototipos internos pesados do Twin, mantendo apenas `twin/index.html` e `twin/assets/a02` usados pela aplicacao.
+- PDFs/TXTs da pasta de origem e arquivos temporarios de upload.
 - `.env` e demais arquivos locais/sensiveis.

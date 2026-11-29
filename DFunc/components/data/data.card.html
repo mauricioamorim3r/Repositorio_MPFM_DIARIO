@@ -1,0 +1,45 @@
+<!-- @dsCard group="Components" viewport="700x400" name="Data — Table, KpiCard, Chart, ProgressBar" subtitle="Tabela, indicadores, gráfico e barra de utilização" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-local.js" data-base="../../"></script>
+<style>
+  body { padding: 20px; background: var(--nk-surface-page); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nk-space-5); }
+  .col { display: flex; flex-direction: column; gap: var(--nk-space-5); }
+  .lbl { font: var(--nk-type-label); letter-spacing: var(--nk-tracking-label); text-transform: uppercase; color: var(--nk-text-muted); }
+</style></head><body>
+<div id="root"></div>
+<script type="text/ds-app">
+const { Table, KpiCard, Chart, ProgressBar, Badge } = NS;
+const rows = [
+  { id: 1, tag: "FQI-2201", tec: "Ultrassônico", q: "1 284,60", en: "0,42", st: "normal" },
+  { id: 2, tag: "FQI-2204", tec: "Coriolis", q: "842,15", en: "0,61", st: "watch" },
+  { id: 3, tag: "MPFM-31", tec: "Multifásico", q: "2 106,08", en: "2,14", st: "critical" }
+];
+const tones = { normal: ["normal","Conforme"], watch: ["watch","Atenção"], critical: ["critical","Não conforme"] };
+function Demo() {
+  return (
+    <div className="col">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "var(--nk-space-5)" }}>
+        <KpiCard accent label="Produção bruta" value="18 742" unit="m³/d" delta="+1,8%" deltaTone="up" footnote="vs. dia anterior" />
+        <KpiCard label="Diferença de balanço" value="0,37" unit="%" delta="-0,12 pp" deltaTone="up" footnote="limite 0,5%" />
+        <KpiCard label="Pontos fora do envelope" value="2" delta="+1" deltaTone="down" footnote="de 34 pontos" />
+      </div>
+      <Table dense columns={[
+        { key: "tag", header: "Tag" },
+        { key: "tec", header: "Tecnologia" },
+        { key: "q", header: "Vazão (m³/d)", numeric: true, align: "right" },
+        { key: "en", header: "En", numeric: true, align: "right" },
+        { key: "st", header: "Situação", render: (r) => <Badge tone={tones[r.st][0]} dot>{tones[r.st][1]}</Badge> }
+      ]} rows={rows} />
+      <Chart type="area" height={140} unit="m³/d" labels={["04","08","12","16","20","24"]}
+        series={[{ name: "Medido", data: [1180, 1240, 1290, 1255, 1310, 1284] }, { name: "Alocado", data: [1150, 1210, 1260, 1240, 1280, 1262] }]} />
+      <ProgressBar label="Capacidade do separador de teste" value={72} tone="watch" />
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<Demo />);
+</script></body></html>

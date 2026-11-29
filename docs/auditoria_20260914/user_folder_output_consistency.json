@@ -1,0 +1,253 @@
+{
+  "day": "2026-03-01",
+  "stage_only": true,
+  "workbook_path": "C:\\MPFM\\app_mpfm_end-main\\data\\staging_reload_2026_08_09\\outputs\\MPFM_MAR_2026.xlsx",
+  "workbook_exists": true,
+  "active_db_rows": [
+    {
+      "bank": "B10",
+      "row_kind": "daily",
+      "row_count": 27,
+      "tag_count": 1,
+      "hour_count": 0
+    },
+    {
+      "bank": "B10",
+      "row_kind": "hourly",
+      "row_count": 624,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "B10",
+      "row_kind": "recon",
+      "row_count": 18,
+      "tag_count": 1,
+      "hour_count": 0
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep",
+      "row_count": 200,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_agua_detail",
+      "row_count": 300,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_gas_detail",
+      "row_count": 245,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_oleo_detail",
+      "row_count": 325,
+      "tag_count": 1,
+      "hour_count": 24
+    }
+  ],
+  "reconciliation_metrics_in_db": [
+    {
+      "tag": "PE_2",
+      "metric_name": "Daily Gás (t)",
+      "metric_value": 0.0,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Daily HC (t)",
+      "metric_value": 5438.767,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Daily PVT Gás (Sm³)",
+      "metric_value": 1567060.0,
+      "metric_unit": "Sm³"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Daily PVT Óleo (m³)",
+      "metric_value": 4737.535,
+      "metric_unit": "m³"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Daily Água (t)",
+      "metric_value": 4.912,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Daily Óleo (t)",
+      "metric_value": 5438.767,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Soma h. Gás (t)",
+      "metric_value": 0.0,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Soma h. HC (t)",
+      "metric_value": 5438.766,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Soma h. PVT Gás (Sm³)",
+      "metric_value": 1567061.0,
+      "metric_unit": "Sm³"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Soma h. PVT Óleo (m³)",
+      "metric_value": 4737.537,
+      "metric_unit": "m³"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Soma h. Água (t)",
+      "metric_value": 4.915,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Soma h. Óleo (t)",
+      "metric_value": 5438.766,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Δ Gás (t)",
+      "metric_value": 0.0,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Δ HC (t)",
+      "metric_value": -0.001,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Δ PVT Gás",
+      "metric_value": 1.0,
+      "metric_unit": ""
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Δ PVT Óleo",
+      "metric_value": 0.002,
+      "metric_unit": ""
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Δ Água (t)",
+      "metric_value": 0.003,
+      "metric_unit": "t"
+    },
+    {
+      "tag": "PE_2",
+      "metric_name": "Δ Óleo (t)",
+      "metric_value": -0.001,
+      "metric_unit": "t"
+    }
+  ],
+  "cards_for_bank_day": [],
+  "workbook_rows": {
+    "DAILYS": {
+      "matched_row_count": 1,
+      "sample_rows": [
+        {
+          "Granularity": "Daily",
+          "Hour": null,
+          "Tag": "PE_2",
+          "MPFM corr HC (t)": 5438.767,
+          "SEP HC (t)": null,
+          "Recon Daily HC (t)": null,
+          "Recon Soma h. HC (t)": null,
+          "Recon Δ HC (t)": null
+        }
+      ]
+    },
+    "HOURLYS": {
+      "matched_row_count": 24,
+      "sample_rows": [
+        {
+          "Granularity": "Hourly",
+          "Hour": "00:00",
+          "Tag": "PE_2",
+          "MPFM corr HC (t)": 227.944,
+          "SEP HC (t)": null,
+          "Recon Daily HC (t)": null,
+          "Recon Soma h. HC (t)": null,
+          "Recon Δ HC (t)": null
+        },
+        {
+          "Granularity": "Hourly",
+          "Hour": "01:00",
+          "Tag": "PE_2",
+          "MPFM corr HC (t)": 227.892,
+          "SEP HC (t)": null,
+          "Recon Daily HC (t)": null,
+          "Recon Soma h. HC (t)": null,
+          "Recon Δ HC (t)": null
+        },
+        {
+          "Granularity": "Hourly",
+          "Hour": "02:00",
+          "Tag": "PE_2",
+          "MPFM corr HC (t)": 227.679,
+          "SEP HC (t)": null,
+          "Recon Daily HC (t)": null,
+          "Recon Soma h. HC (t)": null,
+          "Recon Δ HC (t)": null
+        }
+      ]
+    },
+    "RECON": {
+      "matched_row_count": 1,
+      "sample_rows": [
+        {
+          "Granularity": "Recon",
+          "Hour": null,
+          "Tag": "PE_2",
+          "MPFM corr HC (t)": null,
+          "SEP HC (t)": null,
+          "Recon Daily HC (t)": 5438.767,
+          "Recon Soma h. HC (t)": 5438.766,
+          "Recon Δ HC (t)": -0.001
+        }
+      ]
+    }
+  },
+  "run_issues": [
+    {
+      "issue_type": "measurement_overwritten",
+      "severity": "info",
+      "n": 1
+    },
+    {
+      "issue_type": "postcheck_missing_output",
+      "severity": "warn",
+      "n": 25
+    },
+    {
+      "issue_type": "unknown_tag",
+      "severity": "warn",
+      "n": 2
+    }
+  ],
+  "quick_check": "validated during import run report"
+}

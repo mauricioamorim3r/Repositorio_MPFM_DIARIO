@@ -1,0 +1,38 @@
+:root {
+  --nk-text-2xs: 11px;
+  --nk-text-xs:  12px;
+  --nk-text-sm:  13px;
+  --nk-text-md:  15px;
+  --nk-text-lg:  17px;
+  --nk-text-xl:  20px;
+  --nk-text-2xl: 24px;
+  --nk-text-3xl: 30px;
+  --nk-text-4xl: 38px;
+  --nk-text-5xl: 50px;
+  --nk-text-6xl: 64px;
+
+  --nk-leading-tight:  1.15;
+  --nk-leading-snug:   1.3;
+  --nk-leading-normal: 1.5;
+  --nk-leading-relaxed:1.65;
+
+  --nk-weight-regular: 400;
+  --nk-weight-medium:  500;
+  --nk-weight-semibold:600;
+  --nk-weight-bold:    700;
+
+  --nk-tracking-display: -0.02em;
+  --nk-tracking-tight:   -0.01em;
+  --nk-tracking-normal:  0;
+  --nk-tracking-label:   0.08em;
+
+  /* Composed roles */
+  --nk-type-display: var(--nk-weight-bold) var(--nk-text-5xl)/var(--nk-leading-tight) var(--nk-font-display);
+  --nk-type-h1: var(--nk-weight-semibold) var(--nk-text-3xl)/var(--nk-leading-tight) var(--nk-font-display);
+  --nk-type-h2: var(--nk-weight-semibold) var(--nk-text-2xl)/var(--nk-leading-snug) var(--nk-font-display);
+  --nk-type-h3: var(--nk-weight-semibold) var(--nk-text-xl)/var(--nk-leading-snug) var(--nk-font-display);
+  --nk-type-body: var(--nk-weight-regular) var(--nk-text-md)/var(--nk-leading-relaxed) var(--nk-font-body);
+  --nk-type-body-sm: var(--nk-weight-regular) var(--nk-text-sm)/var(--nk-leading-normal) var(--nk-font-body);
+  --nk-type-label: var(--nk-weight-semibold) var(--nk-text-xs)/1.2 var(--nk-font-body);
+  --nk-type-data: var(--nk-weight-medium) var(--nk-text-sm)/1.4 var(--nk-font-mono);
+}

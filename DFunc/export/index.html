@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nordkraft — exemplo de referência externa</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>body{margin:0;padding:24px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+/* Babel-standalone's default text/babel auto-run uses the automatic JSX
+   runtime, which needs react/jsx-runtime — not present with plain UMD React.
+   Fetch and run both scripts ourselves with the classic runtime instead. */
+async function run() {
+  const bundleSrc = await (await fetch("nordkraft-bundle.jsx")).text();
+  new Function(Babel.transform(bundleSrc, { presets: [["react", { runtime: "classic" }]] }).code)();
+
+  const demoSrc = `
+    const { Navbar, Card, Button, Badge, KpiCard } = window.Nordkraft;
+    function Demo() {
+      return (
+        <div>
+          <Navbar subtitle="Referência externa" items={[{id:"a",label:"Painel"}]} activeId="a"
+            actions={<Button size="sm" variant="secondary">Conta</Button>} />
+          <div style={{ padding: "24px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
+            <KpiCard accent label="Produção bruta" value="18 742" unit="m³/d" delta="+1,8%" deltaTone="up" />
+            <Card kicker="Exemplo" title="Este cartão é o smoke test" action={<Badge tone="normal">OK</Badge>}>
+              Se este cartão e a barra acima renderizaram com a tipografia e as cores do Nordkraft, o pacote está funcionando fora deste projeto.
+            </Card>
+          </div>
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(Demo));
+  `;
+  new Function(Babel.transform(demoSrc, { presets: [["react", { runtime: "classic" }]] }).code)();
+}
+run();
+</script>
+</body>
+</html>

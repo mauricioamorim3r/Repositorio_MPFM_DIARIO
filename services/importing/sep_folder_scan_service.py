@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
+from datetime import date, timedelta
 from pathlib import Path
 import re
 
@@ -81,7 +82,13 @@ def inside_date_range(day: str, date_from: str = "", date_to: str = "") -> bool:
     return True
 
 
-def iter_search_roots(source_root: Path, folder_names: list[str] | None = None) -> list[Path]:
+def iter_search_roots(
+    source_root: Path,
+    folder_names: list[str] | None = None,
+    *,
+    date_from: str = "",
+    date_to: str = "",
+) -> list[Path]:
     allowed = {value.casefold() for value in normalize_folder_names(folder_names)}
     roots: list[Path] = []
     seen: set[Path] = set()
@@ -90,6 +97,53 @@ def iter_search_roots(source_root: Path, folder_names: list[str] | None = None) 
         resolved = source_root.resolve()
         roots.append(resolved)
         seen.add(resolved)
+
+    if date_from and date_to:
+        first_day: date | None
+        last_day: date | None
+        try:
+            first_day = date.fromisoformat(date_from)
+            last_day = date.fromisoformat(date_to)
+        except ValueError:
+            first_day = last_day = None
+        if (
+            first_day is not None
+            and last_day is not None
+            and first_day <= last_day
+            and (last_day - first_day).days < 366
+            and source_root.is_dir()
+        ):
+            year_folders = [
+                item for item in source_root.iterdir()
+                if item.is_dir() and re.fullmatch(r"\d{4}", item.name)
+            ]
+            if year_folders:
+                day = first_day
+                while day <= last_day:
+                    year_folder = source_root / str(day.year)
+                    if year_folder.is_dir():
+                        month_prefix = f"{day.month:02d}."
+                        month_folders = [
+                            item for item in year_folder.iterdir()
+                            if item.is_dir() and item.name.startswith(month_prefix)
+                        ]
+                        day_name = f"FPSO-Bacalhau_Daily reports_{day.isoformat()}"
+                        for month_folder in month_folders:
+                            daily_folder = month_folder / day_name
+                            cv_root = daily_folder / "01 - CV_Reports"
+                            if not cv_root.is_dir():
+                                continue
+                            for candidate in cv_root.iterdir():
+                                if (
+                                    candidate.is_dir()
+                                    and _normalize_folder_name(candidate.name).casefold() in allowed
+                                ):
+                                    resolved = candidate.resolve()
+                                    if resolved not in seen:
+                                        seen.add(resolved)
+                                        roots.append(resolved)
+                    day += timedelta(days=1)
+                return sorted(roots, key=lambda item: str(item).casefold())
 
     for path in source_root.rglob("*"):
         if not path.is_dir():
@@ -122,7 +176,12 @@ def collect_candidates(
     folder_names: list[str] | None = None,
 ) -> tuple[list[SepCandidate], dict[str, int], list[str]]:
     candidates: list[SepCandidate] = []
-    search_roots = iter_search_roots(source_root, folder_names)
+    search_roots = iter_search_roots(
+        source_root,
+        folder_names,
+        date_from=date_from,
+        date_to=date_to,
+    )
     stats = {
         "search_root_count": len(search_roots),
         "txt_seen": 0,

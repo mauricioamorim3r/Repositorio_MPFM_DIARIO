@@ -27,7 +27,16 @@ if errorlevel 1 (
 )
 
 echo  Verificando dependencias...
-python -m pip install fastapi uvicorn python-multipart PyPDF2 pandas openpyxl numpy --quiet
+python -c "import fastapi, uvicorn, multipart, pypdf, pdfplumber, pandas, openpyxl, xlsxwriter, numpy, dotenv" >nul 2>&1
+if errorlevel 1 (
+    echo  Instalando dependencias locais necessarias...
+    python -m pip install -r requirements-core.txt --quiet --disable-pip-version-check
+    if errorlevel 1 (
+        echo  [ERRO] Dependencias ausentes e instalacao indisponivel.
+        pause
+        exit /b 1
+    )
+)
 
 echo  Verificando porta %MPFM_PORT%...
 for /f "tokens=5" %%P in ('netstat -ano ^| findstr ":%MPFM_PORT% " ^| findstr "LISTENING"') do set "PORT_PID=%%P"
@@ -58,6 +67,7 @@ echo.
 powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$env:MPFM_PORT='%MPFM_PORT%';" ^
   "$env:MPFM_HOST='%MPFM_HOST%';" ^
+  "$env:MPFM_AUTH_ENABLED='false';" ^
   "$env:MPFM_PUBLIC_BASE_URL='%MPFM_URL%';" ^
   "$p = Start-Process python -ArgumentList 'server.py' -WorkingDirectory '%CD%' -PassThru -WindowStyle Hidden -RedirectStandardOutput '%LOG_OUT%' -RedirectStandardError '%LOG_ERR%';" ^
   "Set-Content -Path '%PID_FILE%' -Value $p.Id"

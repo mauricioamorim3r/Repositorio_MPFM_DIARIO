@@ -3,7 +3,7 @@
 
 ---
 
-## STATUS DA ENTREGA — 2026-04-27
+## STATUS DA ENTREGA — 2026-09-13
 
 Entrega estabilizada para operação local.
 
@@ -11,7 +11,11 @@ Entrega estabilizada para operação local.
 - Carga de produção PDF/TXT ignora subpastas reservadas de alarmes, evitando que PDFs FCS320 sejam tratados como medição.
 - Aba `CARDS_RESUMO` removida dos workbooks mensais e do Excel de produção por decisão operacional; cards seguem disponíveis na UI/API.
 - Gráficos, XML042, alarmes FCS320 e exportações CSV/XLSX foram validados em runtime isolado.
-- Validação automatizada final: `python -m pytest -q` com `289 passed` e `python scripts/api_smoke_test.py` com `SMOKE TEST PASSED`.
+- Estabilização da ingestão, publicação, evidência RAW, backup/restauração e validação temporal executada conforme `docs/ANALISE_TECNICA_APLICACAO_2026-09-13.md`.
+- Validação automatizada desta cópia: `python -m pytest -q` com `28 passed` e `python scripts/api_smoke_test.py` com `SMOKE TEST PASSED`.
+- Modo local abre apenas em `127.0.0.1` sem segundo login; o modo rede exige autenticação Basic configurada.
+- Cadastro de pontos aceita `valid_from` e `valid_to` (`AAAA-MM-DD`) para filtrar medições históricas sem apagar registros.
+- A suíte e o smoke local passaram; a cópia de homologação de agosto/setembro está descrita em `docs/RELATORIO_EXECUCAO_ESTABILIZACAO_2026-09-14.md`.
 
 ---
 
@@ -76,7 +80,7 @@ Se não tiver, baixe em: https://www.python.org/downloads/
 ### Windows
 Dê **duplo clique** no arquivo `iniciar.bat`
 
-O script instala as dependências automaticamente e abre o browser.
+O script verifica as dependências locais e instala apenas o runtime essencial se estiver faltando; depois abre o browser. Pacotes opcionais de IA/cloud não são necessários para ingestão e visualização local.
 
 ### Windows - modo equipe (uma maquina host)
 Na maquina que vai hospedar o sistema, use `iniciar_rede.bat`.

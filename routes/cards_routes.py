@@ -6,6 +6,7 @@ from routes.date_utils import normalize_date_input, normalize_date_range
 from repositories.cards import CardsRepository
 from services.cards import build_daily_cards
 from services.deadline_excel_import import DEFAULT_RANP44_DEADLINES_PATH, import_ranp44_deadlines
+from services.deadline_calendar_import import DEFAULT_CALENDAR_HTML_PATH, import_calendar_deadlines
 
 
 def register_cards_routes(app, ctx: dict) -> None:
@@ -109,6 +110,21 @@ def register_cards_routes(app, ctx: dict) -> None:
             raise HTTPException(404, str(exc)) from exc
         except Exception as exc:
             raise HTTPException(400, f"Falha ao importar planilha de prazos: {exc}") from exc
+        return {"ok": True, **result}
+
+    @app.post("/api/deadlines/import-calendar")
+    async def api_deadlines_import_calendar(request: Request):
+        body = await request.json()
+        path = body.get("path") or DEFAULT_CALENDAR_HTML_PATH
+        dry_run = bool(body.get("dry_run", False))
+        try:
+            result = import_calendar_deadlines(ctx["db_conn"], path, dry_run=dry_run)
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        except Exception as exc:
+            raise HTTPException(400, f"Falha ao importar calendário regulatório: {exc}") from exc
         return {"ok": True, **result}
 
     @app.delete("/api/deadlines/{item_id}")

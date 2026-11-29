@@ -7,17 +7,12 @@ function aiEscape(value) {
 // ── Catálogo de modelos por provider ──────────────────────────────────────────
 const AI_MODELS = {
   '': [
-    { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash  ·  atual' },
+    { value: 'gemini-flash-lite-latest', label: 'Gemini Flash Lite  ·  atual' },
   ],
   gemini: [
-    { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash  ·  atual' },
-    { value: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro  ·  avançado' },
-    { value: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash Lite  ·  rápido' },
-  ],
-  kimi: [
-    { value: 'moonshot-v1-8k', label: 'Kimi K3  ·  8k' },
-    { value: 'moonshot-v1-32k', label: 'Kimi K3  ·  32k' },
-    { value: 'moonshot-v1-128k', label: 'Kimi K3  ·  128k' },
+    { value: 'gemini-flash-lite-latest', label: 'Gemini Flash Lite  ·  atual (mais rápido)' },
+    { value: 'gemini-flash-latest', label: 'Gemini Flash  ·  padrão' },
+    { value: 'gemini-pro-latest', label: 'Gemini Pro  ·  avançado' },
   ],
 };
 
@@ -79,12 +74,15 @@ function _renderStatusBlock(elId, d) {
   if (!container) return;
   const providers = d.providers || {};
   const anyReady = d.any_ready;
+  const online = d.online;
   const rows = Object.entries(providers).map(([p, ok]) =>
-    `<div class="ai-status-row"><span class="ai-status-dot ${ok ? 'ok' : 'off'}"></span><span>${aiEscape(p)}</span><span class="muted">${ok ? 'configurado' : 'sem chave'}</span></div>`
+    `<div class="ai-status-row"><span class="ai-status-dot ${ok && online !== false ? 'ok' : 'off'}"></span><span>${aiEscape(p)}</span><span class="muted">${!ok ? 'sem chave' : online === true ? 'online' : online === false ? 'indisponível' : 'verificando'}</span></div>`
   ).join('');
+  const ready = anyReady && online !== false;
   container.innerHTML = `
-    <div class="ai-status-label">${anyReady ? '✓ Pronto para usar' : '⚠ Nenhum provider configurado'}</div>
+    <div class="ai-status-label">${ready ? (online === true ? '✓ Online e pronto para usar' : '◌ Verificando conectividade') : anyReady ? '⚠ Provider temporariamente indisponível' : '⚠ Nenhum provider configurado'}</div>
     ${rows}
+    ${d.detail && online === false ? `<div class="ai-status-hint muted fs11 mt6">${aiEscape(d.detail)}</div>` : ''}
     ${!anyReady ? `<div class="ai-status-hint muted fs11 mt6">Configure uma chave na aba <strong>⚙ Config.</strong></div>` : ''}
   `;
 }

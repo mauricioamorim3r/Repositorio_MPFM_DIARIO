@@ -1,0 +1,22 @@
+.pi-envelope-summary-wrap{max-height:360px}
+.pi-envelope-daily-wrap{max-height:560px}
+.pi-envelope-detail-wrap{max-height:520px}
+.pi-envelope-table th,
+.pi-envelope-table td{white-space:nowrap}
+.pi-envelope-table td.pi-envelope-value{text-align:right;font-variant-numeric:tabular-nums}
+.pi-envelope-file{display:block;max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi-envelope-quality{display:inline-flex;align-items:center;justify-content:center;min-width:64px}
+.pi-envelope-quality--good{color:var(--green)}
+.pi-envelope-quality--uncertain,
+.pi-envelope-quality--unknown{color:var(--amber)}
+.pi-envelope-quality--bad,
+.pi-envelope-quality--error{color:var(--red);font-weight:700}
+.pi-envelope-summary-card__value{font-variant-numeric:tabular-nums}
+.bc-table-wrap{max-height:480px}
+.bc-job-days{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bc-job-days:empty{display:none}
+.bc-job-day{display:flex;gap:6px;align-items:baseline;padding:3px 8px;border:1px solid var(--border,rgba(255,255,255,.12));border-radius:6px;font-size:12px}
+.bc-job-day--ok strong{color:var(--green)}
+.bc-job-day--partial strong,
+.bc-job-day--running strong{color:var(--amber)}
+.bc-job-day--error strong{color:var(--red)}

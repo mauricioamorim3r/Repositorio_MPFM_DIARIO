@@ -1,0 +1,221 @@
+{
+  "errors": [],
+  "http_errors": [
+    {
+      "status": 404,
+      "url": "http://127.0.0.1:8876/api/alarmes/latest-pdf-preview"
+    },
+    {
+      "status": 500,
+      "url": "http://127.0.0.1:8876/api/painel-operador/nfsm-abertas-excel"
+    },
+    {
+      "status": 500,
+      "url": "http://127.0.0.1:8876/api/painel-operador/dashboard-principal?month=2026-09"
+    }
+  ],
+  "pages": [
+    {
+      "id": "resumo",
+      "text": "Resumo do Mês",
+      "new_errors": [],
+      "visible_heading": [
+        "Resumo do Mês",
+        "Leitura mensal para produção, cobertura e desvios",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "mpfm",
+      "text": "Dados MPFM",
+      "new_errors": [],
+      "visible_heading": [
+        "Dados MPFM",
+        "Leitura detalhada, filtro operacional e edição rastreada",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "monitoramento",
+      "text": "Monitoramento MPFM",
+      "new_errors": [],
+      "visible_heading": [
+        "Monitoramento MPFM",
+        "Acompanhamento diário de subsea e topside com anotações operacionais",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "cards",
+      "text": "Cards Diários",
+      "new_errors": [],
+      "visible_heading": [
+        "Cards Diários",
+        "Resumo técnico diário para leitura rápida e edição controlada",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "graficos",
+      "text": "Gráficos",
+      "new_errors": [],
+      "visible_heading": [
+        "Gráficos",
+        "Séries comparáveis para leitura rápida de tendência e desvio",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "upload",
+      "text": "Processar Arquivos",
+      "new_errors": [],
+      "visible_heading": [
+        "Processar Arquivos",
+        "Upload, descoberta automática e trilha de processamento",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "separador",
+      "text": "Dados Separador",
+      "new_errors": [],
+      "visible_heading": [
+        "Dados Separador",
+        "Completude, alinhamento e detalhe técnico dos TXTs",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "xml042",
+      "text": "XML 042",
+      "new_errors": [],
+      "visible_heading": [
+        "XML 042",
+        "Geração isolada de TPOC por poço e por dia",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "alertas",
+      "text": "Alarmes MPFM",
+      "new_errors": [],
+      "visible_heading": [
+        "Alarmes MPFM",
+        "Carregue o PDF do FCS320, analise o cenário e trate as ocorrências em uma única superfície",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "painel-operador",
+      "text": "Painel Operador",
+      "new_errors": [],
+      "visible_heading": [
+        "Painel do Operador",
+        "Fechamento, ingestão e auditoria do Painel do Operador",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "recon",
+      "text": "Reconciliação",
+      "new_errors": [],
+      "visible_heading": [
+        "Reconciliação ⚖",
+        "Calibração TOPSIDE vs SEPARADOR em campanha operacional de 24h",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "fluxo",
+      "text": "Fluxo Metodológico",
+      "new_errors": [],
+      "visible_heading": [
+        "Fluxo Metodológico",
+        "Balanço de massas por fase com rastreabilidade real da campanha",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "twin",
+      "text": "Twin MPFM",
+      "new_errors": [],
+      "visible_heading": [
+        "Twin MPFM",
+        "Diagramas dinâmicos de medição",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "relatorios",
+      "text": "Relatórios Mensais",
+      "new_errors": [],
+      "visible_heading": [
+        "Relatórios Mensais",
+        "Fechamento, validação e reporte mensal em HTML com exportação para PDF",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "sgmfm",
+      "text": "Registros do SGM-FM",
+      "new_errors": [],
+      "visible_heading": [
+        "Registros do SGM-FM",
+        "Rotina diária, logbook documental e análise PVT em uma única trilha operacional",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "exportar",
+      "text": "Exportar",
+      "new_errors": [],
+      "visible_heading": [
+        "Exportar",
+        "Arquivos gerados prontos para consulta, download e conferência",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "prazos",
+      "text": "Prazos",
+      "new_errors": [],
+      "visible_heading": [
+        "Prazos & Contadores",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "cadastro",
+      "text": "Cadastro",
+      "new_errors": [],
+      "visible_heading": [
+        "Cadastro",
+        "Base mestre dos bancos, medidores e TAGs usadas pelo app",
+        "Visão Geral"
+      ]
+    },
+    {
+      "id": "assistente",
+      "text": "Assistente IA",
+      "new_errors": [],
+      "visible_heading": [
+        "Assistente IA",
+        "Visão Geral"
+      ]
+    }
+  ],
+  "width_375": {
+    "viewport": 375,
+    "body": 375,
+    "document": 375
+  },
+  "width_768": {
+    "viewport": 768,
+    "body": 768,
+    "document": 768
+  },
+  "frame_urls": [
+    "http://127.0.0.1:8876/#resumo",
+    "chrome-error://chromewebdata/"
+  ]
+}

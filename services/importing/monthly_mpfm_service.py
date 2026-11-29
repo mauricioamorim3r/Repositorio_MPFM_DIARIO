@@ -65,6 +65,16 @@ def process_monthly_mpfm_inputs(
             if not df_hourly.empty:
                 hourly_rows = dataframe_to_records_fn(df_hourly)
                 if hourly_rows:
+                    source_by_hour = {
+                        int(record.get("hour")): record
+                        for record in hourly_recs
+                        if record.get("hour") is not None
+                    }
+                    for row in hourly_rows:
+                        source = source_by_hour.get(int(row.get("Hora"))) if row.get("Hora") is not None else None
+                        if source:
+                            row["_source_file_raw_id"] = source.get("_source_file_raw_id")
+                            row["_source_filename"] = source.get("_source_filename")
                     sheet_records_for_db.append((sheet_name, hourly_rows))
                     persisted_hours = [record.get("hour") for record in hourly_recs if record.get("hour") is not None]
             else:
@@ -86,6 +96,9 @@ def process_monthly_mpfm_inputs(
             df_recon = engine.build_recon_df(daily_rec, hourly_recs_all, unit_code)
             daily_records = dataframe_to_records_fn(df_daily)
             recon_records = dataframe_to_records_fn(df_recon)
+            for row in daily_records + recon_records:
+                row["_source_file_raw_id"] = daily_rec.get("_source_file_raw_id")
+                row["_source_filename"] = daily_rec.get("_source_filename")
             sheet_records_for_db.append((daily_sheet, daily_records))
             sheet_records_for_db.append((recon_sheet, recon_records))
             area_total = engine.build_area_totals_row(daily_rec, unit_code)

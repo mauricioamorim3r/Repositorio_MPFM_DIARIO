@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import argparse
 import fnmatch
 import json
 import os
@@ -29,6 +30,7 @@ ROOT_FILES = [
     "db_schema.py",
     "import_recent_reports.py",
     "index.html",
+    "INICIAR LOCAL.bat",
     "iniciar.bat",
     "iniciar.sh",
     "iniciar_simples.bat",
@@ -42,6 +44,7 @@ ROOT_FILES = [
     "README_EXECUCAO.txt",
     "recon_engine.py",
     "requirements.txt",
+    "requirements-core.txt",
     "server.py",
     "start_app.ps1",
     "start_app_network.ps1",
@@ -142,18 +145,17 @@ def _snapshot_sqlite(src: Path, dst: Path) -> None:
         source.close()
 
 
-def _copy_data(stage: Path) -> int:
+def _copy_data(stage: Path, database_source: Path | None = None) -> int:
     data_src = ROOT / "data"
     data_dst = stage / "data"
     count = 0
-    db = data_src / "mpfm_local.db"
+    db = database_source or (data_src / "mpfm_local.db")
     if db.exists():
         _snapshot_sqlite(db, data_dst / "mpfm_local.db")
         count += 1
-    for name in ("cadastro.json", "state_2026_02.json", "state_2026_03.json", "state_2026_04.json", "state_2026_05.json", "state_2026_06.json"):
-        src = data_src / name
-        if src.exists():
-            count += _copy_file(src, data_dst / name)
+    for src in sorted(data_src.glob("cadastro.json")) + sorted(data_src.glob("state_*.json")):
+        if "-lt-" not in src.name:
+            count += _copy_file(src, data_dst / src.name)
     prefs = data_src / "user_prefs.json"
     if prefs.exists():
         try:
@@ -201,21 +203,24 @@ def _copy_twin(stage: Path) -> int:
     return count
 
 
-def _write_release_notes(stage: Path, included: dict[str, int]) -> None:
+def _write_release_notes(stage: Path, included: dict[str, int], database_source: Path) -> None:
     lines = [
-        "# MPFM Manager - pacote de testes/producao",
+        "# MPFM Manager - pacote local para homologacao operacional",
         "",
         f"Gerado em: {dt.datetime.now().isoformat(timespec='seconds')}",
         "",
         "## Como iniciar",
         "",
-        "1. Instale Python 3.11+.",
-        "2. Instale dependencias: `pip install -r requirements.txt`.",
-        "3. Rode `python server.py` ou use `start_app.ps1`.",
-        "4. Acesse `http://localhost:8765`.",
+        "1. Extraia a pasta em um disco local da maquina de homologacao.",
+        "2. Instale Python 3.11+ se ainda nao estiver instalado.",
+        "3. Execute `iniciar_simples.bat`; ele instala as dependencias essenciais se faltarem.",
+        "4. Acesse `http://127.0.0.1:8765`; o modo local nao solicita login adicional.",
+        "5. Use Upload/Importacao para carregar os PDFs e TXTs a partir das pastas dessa maquina.",
         "",
-        "## Incluido",
+        "## Dados e arquivos incluidos",
         "",
+        f"- Banco: snapshot SQLite de `{database_source}`.",
+        "- Agosto e setembro de 2026 estao preparados para reimportacao; os demais meses foram preservados.",
     ]
     for key, value in included.items():
         lines.append(f"- {key}: {value} arquivo(s)")
@@ -229,13 +234,27 @@ def _write_release_notes(stage: Path, included: dict[str, int]) -> None:
             "- Builds portateis anteriores em `dist`.",
             "- Massa bruta pesada do Painel Operador, mantendo apenas o modulo `dashboard-anp-radar` sem `node_modules`, `MODELOS`, builds e zips.",
             "- Prototipos internos pesados do Twin, mantendo apenas `twin/index.html` e `twin/assets/a02` usados pela aplicacao.",
+            "- PDFs/TXTs da pasta de origem e arquivos temporarios de upload.",
             "- `.env` e demais arquivos locais/sensiveis.",
         ]
     )
     (stage / "RELEASE_NOTES_LOCAL.md").write_text("\n".join(lines), encoding="utf-8")
+    (stage / "INSTRUCOES_PACOTE_LOCAL.txt").write_text(
+        "MPFM MANAGER - HOMOLOGACAO LOCAL\n\n"
+        "1. Extraia todo o ZIP para uma pasta local, fora de uma pasta sincronizada.\n"
+        "2. Tenha Python 3.11 ou superior instalado.\n"
+        "3. Execute iniciar_simples.bat e aguarde a verificacao das dependencias.\n"
+        "4. A aplicacao abre em http://127.0.0.1:8765, sem login adicional neste modo local.\n"
+        "5. Na tela Upload/Importacao, selecione os PDFs e TXTs da maquina e confira o resultado\n"
+        "   da carga antes de iniciar a homologacao entre telas e relatorios.\n\n"
+        "O pacote contem uma copia consistente do banco MPFM existente e do cadastro vigente.\n"
+        "Os arquivos de origem PDF/TXT nao estao incluidos; selecione-os na maquina de destino.\n"
+        "O modo local atende somente esta maquina. Nao use iniciar_rede.bat para este teste.\n",
+        encoding="utf-8",
+    )
 
 
-def build_release() -> Path:
+def build_release(database_source: Path | None = None) -> Path:
     stamp = dt.datetime.now().strftime("%Y%m%d_%H%M%S")
     stage = RELEASE_DIR / f"MPFM_NOVO_RELEASE_{stamp}"
     zip_path = RELEASE_DIR / f"MPFM_NOVO_RELEASE_{stamp}.zip"
@@ -252,18 +271,25 @@ def build_release() -> Path:
     included["arquivos raiz"] = root_count
     for name in SOURCE_DIRS:
         included[name] = _copy_tree(ROOT / name, stage / name)
-    included["data minima"] = _copy_data(stage)
+    database_source = (database_source or (ROOT / "data" / "mpfm_local.db")).resolve()
+    if not database_source.is_file():
+        raise FileNotFoundError(f"Banco para o pacote nao encontrado: {database_source}")
+    included["data minima"] = _copy_data(stage, database_source)
     included["Painel_Operador/dashboard-anp-radar"] = _copy_painel_operador(stage)
     included["twin runtime"] = _copy_twin(stage)
-    _write_release_notes(stage, included)
+    _write_release_notes(stage, included, database_source)
 
     with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for path in stage.rglob("*"):
             if path.is_file():
                 zf.write(path, path.relative_to(stage))
+    shutil.rmtree(stage)
     return zip_path
 
 
 if __name__ == "__main__":
-    release = build_release()
+    parser = argparse.ArgumentParser(description="Gera o ZIP local de distribuicao do MPFM.")
+    parser.add_argument("--database", type=Path, default=None, help="Banco SQLite de origem do snapshot do pacote.")
+    args = parser.parse_args()
+    release = build_release(args.database)
     print(release)

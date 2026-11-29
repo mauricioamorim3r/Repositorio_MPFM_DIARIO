@@ -160,7 +160,7 @@ class ReconRepository:
         rows = conn.execute(
             """
             SELECT hour_ref, tag, metric_name, metric_value
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind='sep' AND bank='SEP' AND COALESCE(is_official,1)=1 AND day_ref=?
             ORDER BY hour_ref, tag, metric_name
             """,
@@ -174,7 +174,7 @@ class ReconRepository:
         rows = conn.execute(
             """
             SELECT row_kind, hour_ref, tag, metric_name, metric_value
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind IN ('sep_oleo_detail','sep_gas_detail','sep_agua_detail')
               AND bank='SEP'
               AND COALESCE(is_official,1)=1
@@ -191,7 +191,7 @@ class ReconRepository:
         rows = conn.execute(
             """
             SELECT hour_ref, metric_name, metric_value
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind='hourly' AND bank=? AND tag=? AND day_ref=?
             ORDER BY hour_ref, metric_name
             """,
@@ -205,7 +205,7 @@ class ReconRepository:
         rows = conn.execute(
             """
             SELECT DISTINCT tag
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind='hourly'
               AND bank=?
               AND COALESCE(tag, '')<>''

@@ -1,0 +1,312 @@
+<!-- @dsCard group="Aplicação" viewport="1320x900" subtitle="Painel de medição e alocação — navegação clicável" -->
+<!-- @startingPoint section="Aplicação" subtitle="Shell de aplicação de engenharia de medição" viewport="1320x900" -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nordkraft — Medição e alocação</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="../../ds-local.js" data-base="../../"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/ds-app">
+function PainelScreen({ NS, onOpenPonto }) {
+  const { Card, KpiCard, Chart, Table, Badge, Button, Alert, Tabs, ProgressBar } = NS;
+  const [range, setRange] = React.useState("d");
+  const tones = { normal: ["normal", "Conforme"], watch: ["watch", "Atenção"], critical: ["critical", "Não conforme"] };
+  const rows = [
+    { id: 1, tag: "FQI-2201", local: "Plataforma A · Saída de óleo", tec: "Ultrassônico", q: "1 284,60", en: "0,42", st: "normal" },
+    { id: 2, tag: "FQI-2204", local: "Plataforma A · Gás de exportação", tec: "Coriolis", q: "842,15", en: "0,61", st: "watch" },
+    { id: 3, tag: "MPFM-31", local: "Poço 7-RJS-441", tec: "Multifásico", q: "2 106,08", en: "2,14", st: "critical" },
+    { id: 4, tag: "FQI-2210", local: "Plataforma B · Saída de óleo", tec: "Ultrassônico", q: "3 940,22", en: "0,38", st: "normal" },
+    { id: 5, tag: "FQI-2215", local: "Plataforma B · Água produzida", tec: "Eletromagnético", q: "612,04", en: "0,55", st: "normal" }
+  ];
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-7)" }}>
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--nk-space-5) var(--nk-space-6)" }}>
+        <div>
+          <div className="nk-eyebrow">Painel operacional · Bacia de Campos</div>
+          <h1 style={{ font: "var(--nk-type-h1)", marginTop: 6 }}>Fechamento de 15 de setembro</h1>
+        </div>
+        <Tabs variant="segmented" activeId={range} onSelect={setRange} items={[{ id: "d", label: "Dia" }, { id: "m", label: "Mês" }, { id: "y", label: "Ano" }]} />
+      </div>
+
+      <Alert tone="watch" title="Um ponto fora do envelope operacional"
+        action={<Button size="sm" variant="secondary" onClick={() => onOpenPonto("MPFM-31")}>Abrir MPFM-31</Button>}>
+        A fração de água medida (78,4%) excede o limite declarado do medidor multifásico. O volume segue registrado, mas não entra na alocação.
+      </Alert>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "var(--nk-space-5)" }}>
+        <KpiCard accent label="Produção bruta" value="18 742" unit="m³/d" delta="+1,8%" deltaTone="up" footnote="vs. 14/09" />
+        <KpiCard label="Gás de exportação" value="4,12" unit="MMm³/d" delta="-0,4%" deltaTone="down" footnote="vs. 14/09" />
+        <KpiCard label="Diferença de balanço" value="0,37" unit="%" delta="-0,12 pp" deltaTone="up" footnote="limite 0,5%" />
+        <KpiCard label="Pontos fora do envelope" value="1" unit="de 34" delta="+1" deltaTone="down" footnote="últimas 24 h" />
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "var(--nk-space-5)", alignItems: "start" }}>
+        <Card kicker="Últimas 24 horas" title="Vazão medida × alocada">
+          <Chart type="area" height={210} unit="m³/d" labels={["00", "04", "08", "12", "16", "20", "24"]}
+            series={[
+              { name: "Medido", data: [17820, 18140, 18420, 18690, 18980, 18740, 18742] },
+              { name: "Alocado", data: [17640, 17980, 18260, 18510, 18770, 18560, 18566] }
+            ]} />
+        </Card>
+        <Card kicker="Disponibilidade" title="Sistemas de medição">
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-5)" }}>
+            <ProgressBar label="Computadores de vazão" value={97} tone="normal" />
+            <ProgressBar label="Amostradores automáticos" value={88} tone="normal" />
+            <ProgressBar label="Analisadores de BSW" value={71} tone="watch" />
+            <ProgressBar label="Cromatógrafos" value={100} tone="normal" />
+          </div>
+          <hr className="nk-rule" style={{ margin: "var(--nk-space-6) 0" }} />
+          <div style={{ fontSize: "var(--nk-text-xs)", color: "var(--nk-text-muted)" }}>
+            Média das últimas 720 horas, ponderada por volume movimentado.
+          </div>
+        </Card>
+      </div>
+
+      <Card kicker="Pontos de medição" title="Situação por ponto"
+        action={<Button size="sm" variant="secondary">Exportar CSV</Button>}>
+        <Table dense columns={[
+          { key: "tag", header: "Tag", render: (r) => <a href="#" onClick={(e) => { e.preventDefault(); onOpenPonto(r.tag); }}>{r.tag}</a> },
+          { key: "local", header: "Localização", wrap: true },
+          { key: "tec", header: "Tecnologia" },
+          { key: "q", header: "Vazão (m³/d)", numeric: true, align: "right" },
+          { key: "en", header: "En", numeric: true, align: "right" },
+          { key: "st", header: "Situação", render: (r) => <Badge tone={tones[r.st][0]} dot>{tones[r.st][1]}</Badge> }
+        ]} rows={rows} />
+      </Card>
+    </div>
+  );
+}
+
+function PontoScreen({ NS, tag, onBack }) {
+  const { Card, Badge, Button, Chart, Table, Field, Input, Select, Checkbox, Switch, Tabs, Alert, KpiCard } = NS;
+  const [tab, setTab] = React.useState("res");
+  const [auto, setAuto] = React.useState(true);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-7)" }}>
+      <div>
+        <a href="#" onClick={(e) => { e.preventDefault(); onBack(); }} style={{ fontSize: "var(--nk-text-xs)" }}>← Painel</a>
+        <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--nk-space-5) var(--nk-space-6)", marginTop: "var(--nk-space-4)" }}>
+          <div>
+            <div className="nk-eyebrow">Poço 7-RJS-441 · Medidor multifásico</div>
+            <h1 style={{ font: "var(--nk-type-h1)", marginTop: 6 }}>{tag}</h1>
+          </div>
+          <div style={{ display: "flex", gap: "var(--nk-space-4)", flexWrap: "wrap", alignItems: "center" }}>
+            <Badge tone="critical" dot>Fora do envelope</Badge>
+            <Button size="sm" variant="secondary">Histórico</Button>
+            <Button size="sm" variant="accent">Solicitar teste de poço</Button>
+          </div>
+        </div>
+      </div>
+
+      <Tabs activeId={tab} onSelect={setTab} items={[{ id: "res", label: "Resumo" }, { id: "inc", label: "Incertezas" }, { id: "cfg", label: "Configuração" }]} />
+
+      {tab === "res" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-6)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: "var(--nk-space-5)" }}>
+            <KpiCard accent label="Vazão de líquido" value="2 106,08" unit="m³/d" delta="+4,2%" deltaTone="up" footnote="média 6 h" />
+            <KpiCard label="Fração de água" value="78,4" unit="%" delta="+6,1 pp" deltaTone="down" footnote="limite 70%" />
+            <KpiCard label="GVF" value="42,7" unit="%" footnote="envelope 0–65%" />
+            <KpiCard label="En vs. teste" value="2,14" delta="limite 1,00" deltaTone="down" footnote="ISO/IEC 17043" />
+          </div>
+          <Alert tone="critical" title="Resultado não elegível para alocação">
+            Dois dos três parâmetros estão fora do envelope declarado no certificado do medidor. Enquanto durar a condição, a alocação usa o último teste de poço válido (11/09).
+          </Alert>
+          <Card kicker="Sete dias" title="Fração de água e GVF">
+            <Chart height={200} unit="%" labels={["09", "10", "11", "12", "13", "14", "15"]}
+              series={[{ name: "Fração de água", data: [68, 70, 71, 73, 75, 77, 78.4] }, { name: "GVF", data: [48, 47, 46, 45, 44, 43, 42.7] }]} />
+          </Card>
+        </div>
+      )}
+
+      {tab === "inc" && (
+        <Card kicker="Balanço de incertezas" title="Contribuições (k = 2)">
+          <Table columns={[
+            { key: "fonte", header: "Fonte", wrap: true },
+            { key: "tipo", header: "Tipo" },
+            { key: "u", header: "u (%)", numeric: true, align: "right" },
+            { key: "c", header: "Coef. sensibilidade", numeric: true, align: "right" },
+            { key: "contrib", header: "Contribuição (%)", numeric: true, align: "right" }
+          ]} rows={[
+            { fonte: "Calibração do medidor", tipo: "B", u: "0,35", c: "1,00", contrib: "31,2" },
+            { fonte: "Modelo de fração de água", tipo: "B", u: "0,62", c: "0,88", contrib: "48,6" },
+            { fonte: "Pressão e temperatura", tipo: "B", u: "0,18", c: "0,52", contrib: "6,1" },
+            { fonte: "PVT / fator de encolhimento", tipo: "B", u: "0,24", c: "0,71", contrib: "9,9" },
+            { fonte: "Repetibilidade", tipo: "A", u: "0,11", c: "1,00", contrib: "4,2" }
+          ]} />
+          <hr className="nk-rule-strong" style={{ margin: "var(--nk-space-6) 0 var(--nk-space-5)" }} />
+          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: "var(--nk-font-mono)", fontSize: "var(--nk-text-sm)" }}>
+            <span>Incerteza expandida combinada</span><strong>1,84 %</strong>
+          </div>
+        </Card>
+      )}
+
+      {tab === "cfg" && (
+        <Card kicker="Configuração" title="Parâmetros do ponto">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", gap: "var(--nk-space-6)" }}>
+            <Field label="Tag" htmlFor="c1"><Input id="c1" defaultValue={tag} /></Field>
+            <Field label="Tecnologia" htmlFor="c2">
+              <Select id="c2" defaultValue="mpfm"><option value="mpfm">Multifásico</option><option value="ultra">Ultrassônico</option><option value="cor">Coriolis</option></Select>
+            </Field>
+            <Field label="Limite de fração de água" hint="Do certificado do fabricante" htmlFor="c3"><Input id="c3" mono suffix="%" defaultValue="70,0" /></Field>
+            <Field label="Limite superior de GVF" htmlFor="c4"><Input id="c4" mono suffix="%" defaultValue="65,0" /></Field>
+            <Field label="Incerteza alvo" error="Excedida na condição atual" htmlFor="c5"><Input id="c5" mono invalid suffix="%" defaultValue="1,00" /></Field>
+            <Field label="Frequência de teste de poço" htmlFor="c6"><Input id="c6" mono suffix="dias" defaultValue="30" /></Field>
+          </div>
+          <hr className="nk-rule" style={{ margin: "var(--nk-space-6) 0" }} />
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-5)" }}>
+            <Checkbox id="k1" defaultChecked label="Descontar gas lift do balanço de massa" description="Usa a vazão do medidor de injeção FQI-2260" />
+            <Checkbox id="k2" label="Bloquear alocação fora do envelope" description="Recomendado para pontos de transferência de custódia" />
+            <Switch checked={auto} onChange={setAuto} label="Reconciliação automática ao fechar o dia" />
+          </div>
+          <div style={{ display: "flex", justifyContent: "flex-end", gap: "var(--nk-space-4)", marginTop: "var(--nk-space-7)" }}>
+            <Button variant="ghost">Descartar</Button>
+            <Button variant="primary">Salvar alterações</Button>
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+}
+
+function ReconciliacaoScreen({ NS }) {
+  const { Card, Table, Button, Badge, Chart, Alert, Dialog, KpiCard } = NS;
+  const [open, setOpen] = React.useState(false);
+  const [aprovado, setAprovado] = React.useState(false);
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-7)" }}>
+      <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "var(--nk-space-5) var(--nk-space-6)" }}>
+        <div>
+          <div className="nk-eyebrow">Alocação · Período 01–30 de setembro</div>
+          <h1 style={{ font: "var(--nk-type-h1)", marginTop: 6 }}>Reconciliação de volumes</h1>
+        </div>
+        <div style={{ display: "flex", gap: "var(--nk-space-4)", alignItems: "center", flexWrap: "wrap" }}>
+          {aprovado
+            ? <Badge tone="normal" dot>Aprovada</Badge>
+            : <Badge tone="watch" dot>Aguardando aprovação</Badge>}
+          <Button variant="secondary" size="md">Exportar memorial</Button>
+          <Button variant="accent" size="md" disabled={aprovado} onClick={() => setOpen(true)}>Aprovar reconciliação</Button>
+        </div>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: "var(--nk-space-5)" }}>
+        <KpiCard label="Volume medido" value="562 340" unit="m³" footnote="soma dos pontos fiscais" />
+        <KpiCard accent label="Volume alocado" value="561 258" unit="m³" delta="-0,19%" deltaTone="neutral" footnote="após fatores de ajuste" />
+        <KpiCard label="Diferença não explicada" value="1 082" unit="m³" delta="0,19%" deltaTone="up" footnote="tolerância 0,50%" />
+      </div>
+
+      <Card kicker="Por campo" title="Fatores de ajuste aplicados">
+        <Table zebra columns={[
+          { key: "campo", header: "Campo" },
+          { key: "medido", header: "Medido (m³)", numeric: true, align: "right" },
+          { key: "fator", header: "Fator", numeric: true, align: "right" },
+          { key: "alocado", header: "Alocado (m³)", numeric: true, align: "right" },
+          { key: "dif", header: "Δ (%)", numeric: true, align: "right" }
+        ]} rows={[
+          { campo: "Campo Norte", medido: "214 880", fator: "0,9982", alocado: "214 493", dif: "-0,18" },
+          { campo: "Campo Sul", medido: "186 210", fator: "0,9979", alocado: "185 819", dif: "-0,21" },
+          { campo: "Campo Leste", medido: "108 460", fator: "0,9985", alocado: "108 297", dif: "-0,15" },
+          { campo: "Campo Oeste", medido: "52 790", fator: "0,9976", alocado: "52 649", dif: "-0,27" }
+        ]} />
+      </Card>
+
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "var(--nk-space-5)", alignItems: "start" }}>
+        <Card kicker="Doze meses" title="Diferença não explicada">
+          <Chart type="bar" height={190} unit="%" labels={["O", "N", "D", "J", "F", "M", "A", "M", "J", "J", "A", "S"]}
+            series={[{ name: "Diferença", data: [0.31, 0.28, 0.42, 0.22, 0.19, 0.26, 0.35, 0.29, 0.24, 0.21, 0.33, 0.19] }]} />
+        </Card>
+        <Card kicker="Pendências" title="Antes da aprovação">
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--nk-space-4)" }}>
+            <Alert tone="info" title="Laudo de BSW pendente">Campo Oeste, amostra de 28/09.</Alert>
+            <Alert tone="watch" title="Um ponto fora do envelope">MPFM-31 usa o último teste de poço válido.</Alert>
+            <Alert tone="normal" title="Cromatografia validada">Todas as composições dentro do prazo de 90 dias.</Alert>
+          </div>
+        </Card>
+      </div>
+
+      <Dialog open={open} onClose={() => setOpen(false)}
+        title="Aprovar reconciliação de setembro?"
+        description="O volume alocado será congelado e o memorial de cálculo assinado eletronicamente."
+        actions={<>
+          <Button variant="ghost" onClick={() => setOpen(false)}>Cancelar</Button>
+          <Button variant="accent" onClick={() => { setAprovado(true); setOpen(false); }}>Aprovar</Button>
+        </>}>
+        Diferença não explicada de 0,19% (tolerância 0,50%). Uma pendência de laudo permanece aberta e será registrada na observação do memorial.
+      </Dialog>
+    </div>
+  );
+}
+
+
+function App({ NS }) {
+  const { Navbar, Sidebar, Badge, Button, Switch } = NS;
+  const [section, setSection] = React.useState("painel");
+  const [nav, setNav] = React.useState("pontos");
+  const [ponto, setPonto] = React.useState(null);
+  const [dark, setDark] = React.useState(false);
+
+  React.useEffect(() => {
+    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+  }, [dark]);
+
+  const openPonto = (tag) => { setPonto(tag); setSection("ponto"); };
+
+  return (
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column", background: "var(--nk-surface-page)" }}>
+      <Navbar logoSrc="../../assets/logo.png" subtitle="Medição e alocação"
+        activeId={section === "ponto" ? "painel" : section}
+        onSelect={(id) => { setSection(id); setPonto(null); }}
+        items={[{ id: "painel", label: "Painel" }, { id: "rec", label: "Reconciliação" }, { id: "rel", label: "Relatórios" }]}
+        actions={<>
+          <Switch checked={dark} onChange={setDark} label="Escuro" />
+          <Button size="sm" variant="secondary">M. Andersen</Button>
+        </>} />
+      <div style={{ display: "flex", flex: 1, alignItems: "stretch" }}>
+        <Sidebar activeId={nav} onSelect={setNav} groups={[
+          { label: "Medição", items: [
+            { id: "pontos", label: "Pontos de medição", meta: <Badge tone="neutral">34</Badge> },
+            { id: "cal", label: "Calibrações", meta: <Badge tone="watch">3</Badge> },
+            { id: "env", label: "Envelope operacional" }
+          ]},
+          { label: "Alocação", items: [
+            { id: "bal", label: "Balanço de massa" },
+            { id: "test", label: "Testes de poço" },
+            { id: "hist", label: "Histórico" }
+          ]},
+          { label: "Conformidade", items: [
+            { id: "anp", label: "Regulatório" },
+            { id: "doc", label: "Memoriais" }
+          ]}
+        ]} footer={<div style={{ fontSize: "var(--nk-text-xs)", color: "var(--nk-text-muted)" }}>Última sincronização<br /><span className="nk-num">15/09 06:04</span></div>} />
+        <main style={{ flex: 1, minWidth: 0, padding: "var(--nk-space-8)", maxWidth: "var(--nk-container-max)" }}>
+          {section === "painel" && <PainelScreen NS={NS} onOpenPonto={openPonto} />}
+          {section === "ponto" && <PontoScreen NS={NS} tag={ponto} onBack={() => setSection("painel")} />}
+          {section === "rec" && <ReconciliacaoScreen NS={NS} />}
+          {section === "rel" && (
+            <div>
+              <div className="nk-eyebrow">Relatórios</div>
+              <h1 style={{ font: "var(--nk-type-h1)", marginTop: 6 }}>Nenhum relatório neste período</h1>
+              <p style={{ color: "var(--nk-text-secondary)", maxWidth: "52ch", marginTop: 12 }}>
+                Os memoriais de cálculo aparecem aqui depois que a reconciliação do período é aprovada.
+              </p>
+              <Button variant="secondary" onClick={() => setSection("rec")}>Ir para a reconciliação</Button>
+            </div>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
+ReactDOM.createRoot(document.getElementById("root")).render(<App NS={NS} />);
+</script>
+</body>
+</html>

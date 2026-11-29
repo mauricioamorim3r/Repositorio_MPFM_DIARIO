@@ -487,7 +487,36 @@ PI_DAILY_CONTROL_VARIABLES = [
     "WLR", "WVF", "GVF", "GOR", "Temperature", "Pressure", "dP Inlet", "dP Outlet",
     "Velocity", "Water Conductivity", "Meter Status 1", "Meter Status 2",
     "Flow Calculation Warn.", "Calculation Mode", "Continuous Phase", "Water Conductivity Input",
+    "Oil Rate", "Gas Rate", "Water Rate", "Density",
+    "Stream Status", "PVT Error code", "Subsea meter Status", "Process Data Warn.", "PVT Warning",
+    "Live PVT", "Water Density Input",
 ]
+# Medidores cujo display mostra o bloco "Calculation Modes" (os risers topside não exibem).
+PI_DAILY_CONTROL_CALC_MODE_METERS = frozenset({"PE_2", "PE_4", "PE_EO105", "PW_104DA"})
+# Campos visíveis no display para cada medidor, usados para detectar perda
+# silenciosa entre a tela capturada e o que foi efetivamente persistido.
+PI_DAILY_CONTROL_EXPECTED_FIELDS = (
+    ("Oil Rate", "m3/h"), ("Oil Rate", "t/h"),
+    ("Gas Rate", "m3/h"), ("Gas Rate", "t/h"),
+    ("Water Rate", "m3/h"), ("Water Rate", "t/h"),
+    ("WLR", "Used"), ("WVF", "Used"), ("GVF", "Used"), ("GOR", "Used"),
+    ("Temperature", "Used"), ("Pressure", "Used"),
+    ("Density", "Mixture"), ("Density", "Gamma"),
+    ("dP Inlet", "Used"), ("dP Outlet", "Used"),
+    ("Velocity", "Mix"), ("Velocity", "Liquid"), ("Velocity", "Gas"),
+    ("Water Conductivity", "Used"), ("Water Conductivity Input", "Input"),
+    ("Stream Status", ""), ("PVT Error code", ""), ("Subsea meter Status", ""),
+    ("Meter Status 1", ""), ("Meter Status 2", ""), ("Process Data Warn.", ""),
+    ("Flow Calculation Warn.", ""), ("PVT Warning", ""),
+)
+PI_DAILY_CONTROL_EXPECTED_CALC_FIELDS = (
+    ("Continuous Phase", "Oil"), ("Continuous Phase", "Water"),
+    ("Calculation Mode", "Multiphase"), ("Calculation Mode", "Wet Gas"), ("Calculation Mode", "Auto Switch"),
+    ("Live PVT", ""), ("Water Conductivity Input", ""), ("Water Density Input", ""),
+)
+PI_DAILY_CONTROL_EXPECTED_METERS = frozenset({
+    "PE_2", "P2", "PW_104DA", "P4", "PE_4", "P5", "PE_EO105",
+})
 # Contrato mínimo do PI para condições de contorno. O filtro é aplicado ao
 # coletor normalizado e também ao carregamento de arquivos legados, evitando
 # que variáveis fora do escopo reapareçam no PI_EXTRACT_TOTAL.
@@ -2569,7 +2598,27 @@ def _daily_control_status(row: pd.Series) -> str:
         return "OK"
     if status in {"WARNING", "BAD", "ERRO", "FALHA"}:
         return status
-    return "OK"
+    return "UNKNOWN"
+
+
+def _daily_control_period_rows(
+    df: pd.DataFrame,
+    period_start: str,
+    period_end: str,
+    sheet_name: str,
+) -> pd.DataFrame:
+    """Seleciona somente o lote solicitado dentro do histórico acumulado."""
+    if df.empty:
+        return df.copy()
+    required = {"PeriodStart", "PeriodEnd"}
+    missing = sorted(required - set(df.columns))
+    if missing:
+        raise ValueError(
+            f"Aba {sheet_name} sem coluna(s) de período: {', '.join(missing)}."
+        )
+    starts = df["PeriodStart"].astype(str).str.strip()
+    ends = df["PeriodEnd"].astype(str).str.strip()
+    return df[(starts == period_start) & (ends == period_end)].copy()
 
 
 def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: datetime) -> pd.DataFrame:
@@ -2585,6 +2634,42 @@ def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: dat
     day_iso = start.strftime("%Y-%m-%d")
     registered_at = datetime.now().astimezone().isoformat()
     rows = []
+    status_rows = _daily_control_period_rows(
+        sheets.get("Status", pd.DataFrame()),
+        period_start,
+        period_end,
+        "Status",
+    )
+    if status_rows.empty:
+        raise ValueError(
+            f"O histórico Daily Control não contém status para {period_start} a {period_end}."
+        )
+    missing_status_columns = sorted(
+        {"RunID", "ExtractionDateTime", "Medidor", "OverallStatus"} - set(status_rows.columns)
+    )
+    if missing_status_columns:
+        raise ValueError(
+            "A aba Status não contém coluna(s): "
+            + ", ".join(missing_status_columns)
+        )
+    extraction_times = pd.to_datetime(
+        status_rows["ExtractionDateTime"],
+        errors="coerce",
+        utc=True,
+    )
+    if extraction_times.notna().any():
+        latest_index = extraction_times.idxmax()
+    else:
+        latest_index = status_rows.index[-1]
+    latest_run_id = str(status_rows.loc[latest_index, "RunID"]).strip()
+    status_rows = status_rows[
+        status_rows["RunID"].astype(str).str.strip() == latest_run_id
+    ].copy()
+    status_by_meter = {
+        str(row.get("Medidor", "")).replace("\\_", "_").strip():
+            str(row.get("OverallStatus", "")).strip()
+        for _, row in status_rows.iterrows()
+    }
 
     def emit(meta: dict, group: str, variable: str, channel: str, value, unit: str = "", source_sheet: str = ""):
         if variable not in PI_CONTOUR_VARIABLES:
@@ -2621,7 +2706,14 @@ def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: dat
         })
 
     mappings = {
-        "FlowRates": [],
+        "FlowRates": [
+            ("OilRate_m3h", "Uncorrected Flow Rates", "Oil Rate", "m3/h", "m3/h"),
+            ("OilRate_th", "Uncorrected Flow Rates", "Oil Rate", "t/h", "t/h"),
+            ("GasRate_m3h", "Uncorrected Flow Rates", "Gas Rate", "m3/h", "m3/h"),
+            ("GasRate_th", "Uncorrected Flow Rates", "Gas Rate", "t/h", "t/h"),
+            ("WaterRate_m3h", "Uncorrected Flow Rates", "Water Rate", "m3/h", "m3/h"),
+            ("WaterRate_th", "Uncorrected Flow Rates", "Water Rate", "t/h", "t/h"),
+        ],
         "Envelope": [
             ("WLR", "Measured Fractions", "WLR", "Used", "%"),
             ("WVF", "Measured Fractions", "WVF", "Used", "%"),
@@ -2629,6 +2721,8 @@ def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: dat
             ("GOR", "Measured Fractions", "GOR", "Used", ""),
             ("Temperature_C", "Process Variables", "Temperature", "Used", "degC"),
             ("Pressure_bar", "Process Variables", "Pressure", "Used", "bar"),
+            ("Density_kgm3", "Process Variables", "Density", "Mixture", "kg/m3"),
+            ("DensityGamma_kgm3", "Process Variables", "Density", "Gamma", "kg/m3"),
             ("DP_Inlet_mbar", "Process Variables", "dP Inlet", "Used", "mbar"),
             ("DP_Outlet_mbar", "Process Variables", "dP Outlet", "Used", "mbar"),
             ("Velocity_Gas_ms", "Other", "Velocity", "Gas", "m/s"),
@@ -2638,9 +2732,14 @@ def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: dat
             ("WaterConductivity_Input_mScm", "Process Variables", "Water Conductivity Input", "Input", "mS/cm"),
         ],
         "Status": [
+            ("StreamStatus", "Status", "Stream Status", "", ""),
+            ("PVTErrorCode", "Status", "PVT Error code", "", ""),
+            ("SubseaMeterStatus", "Status", "Subsea meter Status", "", ""),
             ("MeterStatus1", "Status", "Meter Status 1", "", ""),
             ("MeterStatus2", "Status", "Meter Status 2", "", ""),
+            ("ProcessDataWarning", "Status", "Process Data Warn.", "", ""),
             ("FlowCalculationWarning", "Status", "Flow Calculation Warn.", "", ""),
+            ("PVTWarning", "Status", "PVT Warning", "", ""),
         ],
         "CalculationModes": [
             ("ContinuousPhaseOil", "Calculation Modes", "Continuous Phase", "Oil", ""),
@@ -2648,7 +2747,9 @@ def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: dat
             ("CalculationModeMultiphase", "Calculation Modes", "Calculation Mode", "Multiphase", ""),
             ("CalculationModeWetGas", "Calculation Modes", "Calculation Mode", "Wet Gas", ""),
             ("CalculationModeAutoSwitch", "Calculation Modes", "Calculation Mode", "Auto Switch", ""),
+            ("LivePVT", "Calculation Modes", "Live PVT", "", ""),
             ("WaterConductivityInputMode", "Calculation Modes", "Water Conductivity Input", "", ""),
+            ("WaterDensityInputMode", "Calculation Modes", "Water Density Input", "", ""),
         ],
         "Accumulators": [],
     }
@@ -2656,16 +2757,37 @@ def _load_daily_control_v5_extract(history_path: Path, start: datetime, end: dat
         df = sheets.get(sheet, pd.DataFrame())
         if df.empty:
             continue
+        df = _daily_control_period_rows(df, period_start, period_end, sheet)
+        if df.empty:
+            continue
+        if "RunID" not in df.columns:
+            raise ValueError(f"Aba {sheet} não contém a coluna RunID.")
+        df = df[df["RunID"].astype(str).str.strip() == latest_run_id].copy()
+        if df.empty:
+            continue
         df = df.where(pd.notna(df), "")
         for _, row in df.iterrows():
             meta = _daily_control_meta(row)
-            meta["OverallStatus"] = row.get("OverallStatus", "")
+            meta["OverallStatus"] = status_by_meter.get(
+                meta["Medidor"],
+                row.get("OverallStatus", ""),
+            )
             for col, group, variable, channel, unit in sheet_mappings:
                 if col in row.index:
                     emit(meta, group, variable, channel, row.get(col), unit, sheet)
 
     quality = sheets.get("LogQualidade", pd.DataFrame())
     if quality is not None and not quality.empty:
+        quality = _daily_control_period_rows(
+            quality,
+            period_start,
+            period_end,
+            "LogQualidade",
+        )
+        if "RunID" in quality.columns:
+            quality = quality[
+                quality["RunID"].astype(str).str.strip() == latest_run_id
+            ].copy()
         quality = quality.where(pd.notna(quality), "")
         for _, row in quality.iterrows():
             meta = _daily_control_meta(row)
@@ -2938,7 +3060,7 @@ def _pi_capture_daily_control_snapshot(pi_root: Path, day: str, host: str = PI_C
 
 
 def _ensure_pi_edge_cdp(pi_root: Path, config_path: Path) -> None:
-    """Abre Edge com CDP quando necessário e prepara a aba antes do coletor."""
+    """Abre o Edge no endereço PI quando necessário e prepara as abas do coletor."""
     host = os.environ.get("PI_CDP_HOST", PI_CDP_HOST).strip() or PI_CDP_HOST
     try:
         port = int(os.environ.get("PI_CDP_PORT", PI_CDP_PORT))
@@ -2953,18 +3075,35 @@ def _ensure_pi_edge_cdp(pi_root: Path, config_path: Path) -> None:
             local_app_data = os.environ.get("LOCALAPPDATA", str(Path.home()))
             profile = str(Path(local_app_data) / "PI_Vision_CDP")
         Path(profile).mkdir(parents=True, exist_ok=True)
-        target_url = _pi_configured_url(config_path)
-        command = [str(edge), f"--remote-debugging-port={port}", f"--user-data-dir={profile}", "--new-window"]
-        command.append(target_url or "about:blank")
-        print(f"[INFO] Edge PI Vision não estava disponível; abrindo com CDP em {host}:{port}...")
+        target_url = (
+            os.environ.get("PI_DAILY_CONTROL_URL", "").strip() or PI_DAILY_CONTROL_URL
+            if "daily_control" in config_path.name.lower()
+            else _pi_configured_url(config_path)
+        )
+        command = [
+            str(edge),
+            f"--remote-debugging-port={port}",
+            f"--user-data-dir={profile}",
+            "--new-window",
+            target_url or PI_DAILY_CONTROL_URL,
+        ]
+        print(f"[INFO] Abrindo o Edge no endereço PI Vision em {host}:{port}...")
         creationflags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)
-        subprocess.Popen(command, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=creationflags)
+        subprocess.Popen(
+            command,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            creationflags=creationflags,
+        )
         deadline = time.monotonic() + PI_EDGE_START_TIMEOUT_SECONDS
         while time.monotonic() < deadline and not _pi_cdp_available(host, port):
             time.sleep(0.5)
         if not _pi_cdp_available(host, port):
-            raise RuntimeError(f"Edge foi iniciado, mas a porta CDP {host}:{port} não respondeu em {PI_EDGE_START_TIMEOUT_SECONDS}s.")
-        print(f"[OK] Edge disponível para automação em {host}:{port}.")
+            raise RuntimeError(
+                f"O Edge foi aberto, mas não ficou disponível para a coleta em "
+                f"{host}:{port} após {PI_EDGE_START_TIMEOUT_SECONDS}s."
+            )
+        print("[OK] Edge aberto. A autenticação permanece sob responsabilidade do usuário.")
     _pi_open_configured_tab(config_path, host, port)
 
 
@@ -2990,6 +3129,113 @@ def write_pi_extract_sheet(workbook_path: Path, df_pi: pd.DataFrame, sheet_name:
             summary.to_excel(writer, sheet_name="PI_EXTRACT_RESUMO", index=False)
 
 
+def validate_pi_collection_complete(df_pi: pd.DataFrame, expected_days: list[str]) -> dict:
+    """Descreve a completude do lote sem impedir a gravação dos dados disponíveis."""
+    expected_days = sorted({str(day).strip() for day in expected_days if str(day).strip()})
+    issues: list[str] = []
+    missing_by_day: dict[str, list[str]] = {}
+    failed_by_day: dict[str, list[str]] = {}
+    required_columns = {"PI Dia Coleta", "Medidor", "Variavel"}
+    missing_columns = sorted(required_columns - set(df_pi.columns))
+    if missing_columns:
+        issues.append("colunas ausentes: " + ", ".join(missing_columns))
+        return {
+            "complete": False,
+            "expected_days": expected_days,
+            "missing_by_day": missing_by_day,
+            "failed_by_day": failed_by_day,
+            "issues": issues,
+        }
+
+    normalized = df_pi.copy()
+    normalized["PI Dia Coleta"] = normalized["PI Dia Coleta"].astype(str).str.strip()
+    normalized["Medidor"] = normalized["Medidor"].astype(str).str.strip()
+    normalized["Variavel"] = normalized["Variavel"].astype(str).str.strip()
+    authorized = normalized[
+        normalized["Variavel"].isin(PI_CONTOUR_VARIABLES)
+    ].copy()
+
+    unexpected_days = sorted(
+        set(authorized["PI Dia Coleta"].dropna()) - set(expected_days)
+    )
+    if unexpected_days:
+        issues.append("dias inesperados: " + ", ".join(unexpected_days))
+
+    for day in expected_days:
+        day_rows = authorized[authorized["PI Dia Coleta"] == day]
+        present = set(day_rows["Medidor"])
+        missing = sorted(PI_DAILY_CONTROL_EXPECTED_METERS - present)
+        if missing:
+            missing_by_day[day] = missing
+
+        failed: list[str] = []
+        if "PI Status Coleta" in day_rows.columns:
+            statuses = day_rows["PI Status Coleta"].astype(str).str.strip().str.upper()
+            failed = sorted(set(
+                day_rows.loc[
+                    statuses.isin({"FALHA", "ERRO", "ERROR"}),
+                    "Medidor",
+                ]
+            ))
+        if failed:
+            failed_by_day[day] = failed
+
+    if missing_by_day:
+        issues.append(
+            "medidores ausentes: "
+            + "; ".join(f"{day}={','.join(meters)}" for day, meters in missing_by_day.items())
+        )
+    if failed_by_day:
+        issues.append(
+            "medidores com falha: "
+            + "; ".join(f"{day}={','.join(meters)}" for day, meters in failed_by_day.items())
+        )
+    return {
+        "complete": not issues,
+        "expected_days": expected_days,
+        "meters": sorted(set(authorized["Medidor"])),
+        "variables": sorted(set(authorized["Variavel"])),
+        "rows": len(authorized),
+        "missing_by_day": missing_by_day,
+        "failed_by_day": failed_by_day,
+        "issues": issues,
+    }
+
+
+def find_missing_pi_fields(df_pi: pd.DataFrame, expected_days: list[str]) -> dict[str, list[str]]:
+    """Lista, por medidor coletado, os campos do display que não chegaram ao lote.
+
+    Medidores totalmente ausentes já são reportados em `missing_meters` e não
+    são repetidos aqui. Com mais de um dia, a chave inclui o dia."""
+    required = {"PI Dia Coleta", "Medidor", "Variavel"}
+    if df_pi is None or df_pi.empty or required - set(df_pi.columns):
+        return {}
+    data = df_pi.copy()
+    data["PI Dia Coleta"] = data["PI Dia Coleta"].astype(str).str.strip()
+    data["Medidor"] = data["Medidor"].astype(str).str.strip()
+    data["Variavel"] = data["Variavel"].astype(str).str.strip()
+    channels = data["Canal"] if "Canal" in data.columns else pd.Series("", index=data.index)
+    data["Canal"] = channels.fillna("").astype(str).str.strip()
+    days = sorted({str(day).strip() for day in expected_days if str(day).strip()})
+    missing: dict[str, list[str]] = {}
+    for day in days:
+        day_rows = data[data["PI Dia Coleta"] == day]
+        for meter, rows in day_rows.groupby("Medidor"):
+            present = set(zip(rows["Variavel"], rows["Canal"]))
+            expected = list(PI_DAILY_CONTROL_EXPECTED_FIELDS)
+            if meter in PI_DAILY_CONTROL_CALC_MODE_METERS:
+                expected.extend(PI_DAILY_CONTROL_EXPECTED_CALC_FIELDS)
+            absent = [
+                f"{variable} {channel}".strip()
+                for variable, channel in expected
+                if (variable, channel) not in present
+            ]
+            if absent:
+                key = meter if len(days) == 1 else f"{meter} ({day})"
+                missing[key] = absent
+    return missing
+
+
 def update_master_pi_extract(master_path: Path, df_pi: pd.DataFrame) -> dict:
     """Atualiza a aba consolidada do PI no mesmo arquivo Base_Unica total."""
     if df_pi is None or df_pi.empty:
@@ -3012,12 +3258,48 @@ def update_master_pi_extract(master_path: Path, df_pi: pd.DataFrame) -> dict:
     previous = previous.reindex(columns=all_columns) if not previous.empty else pd.DataFrame(columns=all_columns)
     increment = df_pi.reindex(columns=all_columns)
     increment = increment.where(pd.notna(increment), "")
-    combined = pd.concat([previous, increment], ignore_index=True)
-    dedup_keys = [col for col in ["PI Inicio", "PI Final", "DataHora", "Medidor", "Grupo", "Variavel", "Canal"] if col in combined.columns]
-    if dedup_keys:
-        for col in dedup_keys:
-            combined[col] = combined[col].where(pd.notna(combined[col]), "").astype(str)
-        combined.drop_duplicates(subset=dedup_keys, keep="last", inplace=True)
+    combined = (
+        pd.concat([previous, increment], ignore_index=True)
+        if not previous.empty
+        else increment.reset_index(drop=True).copy()
+    )
+    daily_keys = ["PI Dia Coleta", "Medidor", "Grupo", "Variavel", "Canal"]
+    is_daily_control = (
+        "PI Modo" in combined.columns
+        and "PI Dia Coleta" in combined.columns
+        and combined["PI Modo"].astype(str).str.upper().eq("DAILY_CONTROL_V5").any()
+    )
+    if is_daily_control and all(col in combined.columns for col in daily_keys):
+        daily_mask = combined["PI Modo"].astype(str).str.upper().eq("DAILY_CONTROL_V5")
+        daily = combined.loc[daily_mask].copy()
+        legacy = combined.loc[~daily_mask].copy()
+        for col in daily_keys:
+            daily[col] = daily[col].where(pd.notna(daily[col]), "").astype(str)
+        daily.drop_duplicates(subset=daily_keys, keep="last", inplace=True)
+        legacy_keys = [
+            col for col in [
+                "PI Inicio", "PI Final", "DataHora", "Medidor",
+                "Grupo", "Variavel", "Canal",
+            ]
+            if col in legacy.columns
+        ]
+        if legacy_keys:
+            for col in legacy_keys:
+                legacy[col] = legacy[col].where(pd.notna(legacy[col]), "").astype(str)
+            legacy.drop_duplicates(subset=legacy_keys, keep="last", inplace=True)
+        combined = pd.concat([legacy, daily], ignore_index=True).reindex(columns=all_columns)
+    else:
+        dedup_keys = [
+            col for col in [
+                "PI Inicio", "PI Final", "DataHora", "Medidor",
+                "Grupo", "Variavel", "Canal",
+            ]
+            if col in combined.columns
+        ]
+        if dedup_keys:
+            for col in dedup_keys:
+                combined[col] = combined[col].where(pd.notna(combined[col]), "").astype(str)
+            combined.drop_duplicates(subset=dedup_keys, keep="last", inplace=True)
     if master_path.exists():
         with pd.ExcelWriter(master_path, engine="openpyxl", mode="a", if_sheet_exists="replace") as writer:
             combined.to_excel(writer, sheet_name=PI_MASTER_SHEET_NAME, index=False)
@@ -3032,6 +3314,34 @@ def update_master_pi_extract(master_path: Path, df_pi: pd.DataFrame) -> dict:
             combined.to_excel(writer, sheet_name=PI_MASTER_SHEET_NAME, index=False)
             pd.DataFrame([{"Item": "Linhas totais", "Valor": len(combined)}]).to_excel(writer, sheet_name="PI_EXTRACT_RESUMO", index=False)
     return {"previous_rows": previous_rows, "increment_rows": len(increment), "total_rows": len(combined)}
+
+
+def _persist_pi_extract_to_db(pi_output_path: Path) -> dict:
+    import sqlite3 as _sqlite3
+
+    db_path = Path(__file__).parents[1] / "data" / "mpfm_local.db"
+    if not db_path.is_file():
+        raise FileNotFoundError(f"Banco da aplicação não encontrado: {db_path}")
+    if not pi_output_path.is_file():
+        raise FileNotFoundError(f"Excel PI consolidado não encontrado: {pi_output_path}")
+
+    project_root = str(Path(__file__).parents[1])
+    if project_root not in sys.path:
+        sys.path.insert(0, project_root)
+    from services.importing.pi_vision_import_service import import_pi_excel
+
+    conn = _sqlite3.connect(db_path)
+    try:
+        result = import_pi_excel(conn, excel_path=pi_output_path)
+    finally:
+        conn.close()
+    if result.get("ok") is not True:
+        raise RuntimeError(str(result.get("error") or "Importação PI no banco não concluída."))
+    if not any(result.get(key, 0) for key in ("inserted", "updated", "unchanged")):
+        raise RuntimeError(
+            f"Nenhuma leitura PI autorizada foi gravada a partir de {pi_output_path}."
+        )
+    return result
 
 
 def run_pi_collection(
@@ -3092,12 +3402,11 @@ def run_pi_collection_for_days(
     days_iso: list,
     retries: int = PI_RETRIES,
 ) -> pd.DataFrame:
-    """Executa PI Vision por dia quando a janela passa de 24h e acumula a aba PI_EXTRACT.
+    """Executa PI Vision por dia e grava no Excel os dados obtidos no lote.
 
     Alguns coletores PI interpretam uma janela grande como leitura única início/fim.
     Para preservar a leitura diária, esta função faz uma captura por dia, aguarda
-    a conclusão de cada processo, importa a saída normalizada e regrava a aba
-    PI_EXTRACT acumulada antes de passar ao próximo dia.
+    a conclusão de cada processo e registra também eventuais falhas rastreáveis.
     """
     ordered_days = sorted(str(day) for day in days_iso)
     if not ordered_days:
@@ -3139,16 +3448,31 @@ def run_pi_collection_for_days(
             df_day.insert(7, "PI Status Coleta", "OK")
         df_day.insert(0, "PI Ordem Coleta", index)
         frames.append(df_day)
-        df_accumulated = pd.concat(frames, ignore_index=True).where(lambda data: pd.notna(data), "")
-        write_pi_extract_sheet(workbook_path, df_accumulated, PI_SHEET_NAME)
-        print(f"💾 Dia PI {day} registrado na aba {PI_SHEET_NAME}; acumulado: {len(df_accumulated)} linha(s).")
         if day in failed_days and index < len(ordered_days):
             if not _prompt_yes_no("Deseja continuar a coleta PI para o próximo dia?", default=True):
                 print("[SKIP] Etapa PI encerrada pelo usuário. A automação seguirá para a próxima etapa com o que já foi registrado.")
                 break
     if failed_days:
-        print(f"[WARN] Coleta PI concluída com falha(s) registrada(s) para: {', '.join(failed_days)}")
-    return pd.concat(frames, ignore_index=True).where(lambda data: pd.notna(data), "")
+        print(
+            "[WARN] O Excel será gerado com os dados disponíveis; falha(s) "
+            f"registrada(s) para: {', '.join(failed_days)}"
+        )
+
+    df_accumulated = pd.concat(frames, ignore_index=True).where(lambda data: pd.notna(data), "")
+    validation = validate_pi_collection_complete(df_accumulated, ordered_days)
+    if not validation["complete"]:
+        print(
+            "[WARN] Lote PI parcial: "
+            + " | ".join(validation["issues"])
+            + ". Os dados disponíveis serão mantidos no Excel."
+        )
+    write_pi_extract_sheet(workbook_path, df_accumulated, PI_SHEET_NAME)
+    print(
+        f"💾 Lote PI registrado na aba {PI_SHEET_NAME}: "
+        f"{len(ordered_days)} dia(s), {len(validation['meters'])} medidores e "
+        f"{validation['rows']} linha(s) autorizada(s)."
+    )
+    return df_accumulated
 
 
 def run_email_download_automation(mpfm_root: Path, sep_root: Path, continue_on_warning: bool = False) -> dict:
@@ -7040,11 +7364,62 @@ def main() -> int | None:
                 df_pi_only = run_pi_collection_for_days(
                     pi_root, pi_config, pi_output_path, pi_period_output_path, output_path, pi_days, retries=pi_retries
                 )
-                print(f"\n[OK] Automação PI concluída: {len(df_pi_only)} linha(s) gravadas em {output_path} / aba {PI_SHEET_NAME}")
+                if "Variavel" not in df_pi_only.columns:
+                    raise RuntimeError("A coleta PI não produziu a coluna Variavel.")
+                authorized = df_pi_only[
+                    df_pi_only["Variavel"].astype(str).str.strip().isin(PI_CONTOUR_VARIABLES)
+                ].copy()
+                if authorized.empty:
+                    raise RuntimeError("A coleta PI não produziu leituras autorizadas para importar.")
+
+                validation = validate_pi_collection_complete(authorized, pi_days)
+                pi_archive_stats = update_master_pi_extract(pi_output_path, authorized)
+                pi_db_stats = _persist_pi_extract_to_db(pi_output_path)
+                meters = set(authorized["Medidor"].astype(str).str.strip())
+                missing_meters = sorted(PI_DAILY_CONTROL_EXPECTED_METERS - meters)
+                quality_issues = {}
+                if "PI Status Coleta" in authorized.columns:
+                    for meter, group in authorized.groupby("Medidor"):
+                        statuses = sorted({
+                            str(status).strip().upper()
+                            for status in group["PI Status Coleta"]
+                            if str(status).strip().upper() not in {"OK", "GOOD", "SUCESSO", "APROVADO"}
+                        })
+                        if statuses:
+                            quality_issues[str(meter)] = ", ".join(statuses)
+                failed_statuses = sorted(
+                    meter for meter, statuses in quality_issues.items()
+                    if any(status in statuses.split(", ") for status in {"FALHA", "ERRO", "ERROR"})
+                )
+                missing_fields = find_missing_pi_fields(authorized, pi_days)
+                for meter, fields in missing_fields.items():
+                    print(f"[WARN] PI {meter}: {len(fields)} campo(s) do display sem valor persistido: {', '.join(fields)}")
+                collection_status = "partial" if missing_meters or failed_statuses or missing_fields else "complete"
+                result_record = {
+                    "status": collection_status,
+                    "day": pi_days[0] if len(pi_days) == 1 else "",
+                    "excel_generated": True,
+                    "complete": validation["complete"],
+                    "rows": validation["rows"],
+                    "meters": sorted(meters),
+                    "expected_meters": sorted(PI_DAILY_CONTROL_EXPECTED_METERS),
+                    "variables": validation["variables"],
+                    "missing_meters": missing_meters,
+                    "failed_meters": failed_statuses,
+                    "missing_fields": missing_fields,
+                    "quality_issues": quality_issues,
+                    "archive_rows": pi_archive_stats["total_rows"],
+                    "database": {
+                        key: pi_db_stats.get(key, 0)
+                        for key in ("inserted", "updated", "unchanged", "skipped")
+                    },
+                }
+                print(f"\n[OK] Automação PI concluída: {len(authorized)} linha(s) autorizada(s) gravadas.")
+                print("PI_COLLECTION_RESULT=" + json.dumps(result_record, ensure_ascii=False))
+                return 2 if collection_status == "partial" else 0
             except Exception as exc:
-                print(f"[WARN] Falha na coleta PI Vision: {exc}")
-                if not continue_without_pi:
-                    return 1
+                print(f"[ERROR] Falha na coleta ou persistência PI Vision: {exc}")
+                return 1
         elif run_email:
             print("\n[OK] Automação de baixar/organizar PDF/TXT concluída. Modo selecionado não executa PI nem Base_Unica.")
         return
@@ -7505,26 +7880,15 @@ def main() -> int | None:
     # ── Persistência PI Vision no banco local ────────────────────────────────
     if not df_pi_extract.empty:
         try:
-            import sqlite3 as _sqlite3
-            _db_path = Path(__file__).parents[1] / "data" / "mpfm_local.db"
-            if _db_path.exists():
-                import sys as _sys
-                _proj_root = str(Path(__file__).parents[1])
-                if _proj_root not in _sys.path:
-                    _sys.path.insert(0, _proj_root)
-                from services.importing.pi_vision_import_service import import_pi_excel as _import_pi_excel
-                _conn = _sqlite3.connect(_db_path)
-                try:
-                    _pi_res = _import_pi_excel(_conn, excel_path=pi_output_path)
-                    print(
-                        f"[PI→DB] {_pi_res.get('inserted', 0)} leituras inseridas, "
-                        f"{_pi_res.get('skipped', 0)} ignoradas "
-                        f"({_pi_res.get('elapsed_s', 0):.1f}s) — {pi_output_path}"
-                    )
-                finally:
-                    _conn.close()
-            else:
-                print(f"[PI→DB] Banco não encontrado em {_db_path} — dados PI não persistidos.")
+            update_master_pi_extract(pi_output_path, df_pi_extract)
+            _pi_res = _persist_pi_extract_to_db(pi_output_path)
+            print(
+                f"[PI→DB] {_pi_res.get('inserted', 0)} inseridas, "
+                f"{_pi_res.get('updated', 0)} atualizadas, "
+                f"{_pi_res.get('unchanged', 0)} inalteradas, "
+                f"{_pi_res.get('skipped', 0)} ignoradas "
+                f"({_pi_res.get('elapsed_s', 0):.1f}s) — {pi_output_path}"
+            )
         except Exception as _exc:
             print(f"[PI→DB] Falha ao persistir leituras PI no banco (não crítico): {_exc}")
 

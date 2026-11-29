@@ -1,0 +1,6 @@
+{
+  "note": "Instancia de auditoria com banco temporario",
+  "body": "{\"detail\":\"Erro ao gerar dashboard: 500: Erro ao processar NFSMs: 404: Arquivo não encontrado: C:\\\\MPFM\\\\app_mpfm_end-main\\\\Painel_Operador\\\\Falha de Medição.xlsx\"}",
+  "status": 500,
+  "date": "2026-09-13"
+}

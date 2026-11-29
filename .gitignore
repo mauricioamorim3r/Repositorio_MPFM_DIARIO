@@ -80,3 +80,16 @@ htmlcov/
 Untitled-*.md
 *.tmp
 .tmp_*.txt
+
+# Artefatos locais
+.playwright-mcp/
+.tmp_server_pid.txt
+/*.png
+/build_output_dashboard.txt
+/pytest_tests.txt
+AUTOMACAO_HTML/data/pdf_cache/
+AUTOMACAO_HTML/Zip/
+data/evidence/
+/paraorganizar*.zip
+data/db_real.zip
+arquivos soltos/tmp/

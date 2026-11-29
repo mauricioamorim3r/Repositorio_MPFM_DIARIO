@@ -1,0 +1,481 @@
+{
+  "stage_db": "C:\\MPFM\\app_mpfm_end-main\\data\\staging_reload_2026_08_09\\mpfm_local.db",
+  "production_db_touched": false,
+  "source_day": "2026-03-01",
+  "pdf_file_count": 25,
+  "sep_preview": {
+    "stats": {
+      "search_root_count": 1,
+      "txt_seen": 8,
+      "txt_ignored_by_name": 3,
+      "txt_ignored_by_meter": 0,
+      "txt_ignored_by_date": 0,
+      "classification_errors": 0,
+      "candidate_count": 5,
+      "selected_count": 5,
+      "day_count": 1
+    },
+    "phases": [
+      "Agua",
+      "Gas",
+      "Oleo"
+    ],
+    "candidate_names": [
+      "Run_24Hours1-1.2 - Copy.txt",
+      "Run_24Hours1-1.20260302000000_AGUA.txt",
+      "Run_24Hours2-1.20260302000000_GAS.txt",
+      "Run_24Hours1-1.2 - Copy (2).txt",
+      "Run_24Hours1-1.20260302000000_OLEO.txt"
+    ]
+  },
+  "import": {
+    "run_id": 981,
+    "status": "warn",
+    "import_check": {
+      "checked_files": 28,
+      "validated_files": 3,
+      "problem_files": [
+        {
+          "filename": "B10_MPFM_Daily-20260302-000000+0000.pdf",
+          "file_type": "daily",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-010000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-020000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-030000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-040000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-050000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-060000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-070000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-080000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-090000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-100000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-110000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-120000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-130000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-140000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-150000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-160000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-170000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-180000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-190000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-200000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-210000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-220000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260301-230000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        },
+        {
+          "filename": "B10_MPFM_Hourly-20260302-000000+0000.pdf",
+          "file_type": "hourly",
+          "content_date": "2026-03-01",
+          "detail": "TAGs esperadas ausentes após a carga: PE8, PE9"
+        }
+      ],
+      "failed_files": []
+    },
+    "log": [
+      "📊 B10_MPFM_Daily-20260302-000000+0000.pdf  →  DAILY [2026-03-01] TAGs:['PE_2', 'PE_8', 'PE_9'] ⚠️ TAG desconhecido: ['PE8', 'PE9']",
+      "♻️ B10_MPFM_Hourly-20260301-010000+0000.pdf  →  HOURLY [2026-03-01] h0",
+      "♻️ B10_MPFM_Hourly-20260301-020000+0000.pdf  →  HOURLY [2026-03-01] h1",
+      "♻️ B10_MPFM_Hourly-20260301-030000+0000.pdf  →  HOURLY [2026-03-01] h2",
+      "♻️ B10_MPFM_Hourly-20260301-040000+0000.pdf  →  HOURLY [2026-03-01] h3",
+      "♻️ B10_MPFM_Hourly-20260301-050000+0000.pdf  →  HOURLY [2026-03-01] h4",
+      "♻️ B10_MPFM_Hourly-20260301-060000+0000.pdf  →  HOURLY [2026-03-01] h5",
+      "♻️ B10_MPFM_Hourly-20260301-070000+0000.pdf  →  HOURLY [2026-03-01] h6",
+      "♻️ B10_MPFM_Hourly-20260301-080000+0000.pdf  →  HOURLY [2026-03-01] h7",
+      "♻️ B10_MPFM_Hourly-20260301-090000+0000.pdf  →  HOURLY [2026-03-01] h8",
+      "♻️ B10_MPFM_Hourly-20260301-100000+0000.pdf  →  HOURLY [2026-03-01] h9",
+      "♻️ B10_MPFM_Hourly-20260301-110000+0000.pdf  →  HOURLY [2026-03-01] h10",
+      "♻️ B10_MPFM_Hourly-20260301-120000+0000.pdf  →  HOURLY [2026-03-01] h11",
+      "♻️ B10_MPFM_Hourly-20260301-130000+0000.pdf  →  HOURLY [2026-03-01] h12",
+      "♻️ B10_MPFM_Hourly-20260301-140000+0000.pdf  →  HOURLY [2026-03-01] h13",
+      "♻️ B10_MPFM_Hourly-20260301-150000+0000.pdf  →  HOURLY [2026-03-01] h14",
+      "♻️ B10_MPFM_Hourly-20260301-160000+0000.pdf  →  HOURLY [2026-03-01] h15",
+      "♻️ B10_MPFM_Hourly-20260301-170000+0000.pdf  →  HOURLY [2026-03-01] h16",
+      "♻️ B10_MPFM_Hourly-20260301-180000+0000.pdf  →  HOURLY [2026-03-01] h17",
+      "♻️ B10_MPFM_Hourly-20260301-190000+0000.pdf  →  HOURLY [2026-03-01] h18",
+      "♻️ B10_MPFM_Hourly-20260301-200000+0000.pdf  →  HOURLY [2026-03-01] h19",
+      "♻️ B10_MPFM_Hourly-20260301-210000+0000.pdf  →  HOURLY [2026-03-01] h20",
+      "♻️ B10_MPFM_Hourly-20260301-220000+0000.pdf  →  HOURLY [2026-03-01] h21",
+      "♻️ B10_MPFM_Hourly-20260301-230000+0000.pdf  →  HOURLY [2026-03-01] h22",
+      "♻️ B10_MPFM_Hourly-20260302-000000+0000.pdf  →  HOURLY [2026-03-01] h23",
+      "♻️  Run_24Hours1-1.2 - Copy.txt  →  sep_agua [SEP] 20FT0251 sobrescreve janela existente",
+      "ℹ️  Run_24Hours1-1.20260302000000_AGUA.txt  →  TXT identico no mesmo lote - ignorado",
+      "♻️  Run_24Hours2-1.20260302000000_GAS.txt  →  sep_gas [SEP] 20FT0244 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.2 - Copy (2).txt  →  sep_oleo [SEP] 20FT0247 sobrescreve janela existente",
+      "ℹ️  Run_24Hours1-1.20260302000000_OLEO.txt  →  TXT identico no mesmo lote - ignorado",
+      "\n📅 Meses: MAR/2026",
+      "\n━━━ MAR/2026 ━━━",
+      "  ♻️  B10 2026-03-01: hourly 00, 01, 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23 preparada para substituição transacional",
+      "  ℹ️  SEP SEP/sep_oleo: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_gas: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_agua: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ✅ Separador extraído: 24h",
+      "  📦 B10 01_03  24h  sep:–",
+      "  ✅ Banco atualizado: 3 conjunto(s) de medições",
+      "  ℹ️  Reconciliação e Excel em atualização assíncrona",
+      "\n⚠️  Pós-checagem da carga:",
+      "  - B10_MPFM_Daily-20260302-000000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-010000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-020000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-030000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-040000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-050000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-060000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-070000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-080000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-090000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-100000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-110000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-120000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-130000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-140000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-150000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-160000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-170000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-180000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-190000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-200000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-210000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-220000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260301-230000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9",
+      "  - B10_MPFM_Hourly-20260302-000000+0000.pdf: TAGs esperadas ausentes após a carga: PE8, PE9"
+    ]
+  },
+  "current_run_rows": [
+    {
+      "bank": "B10",
+      "row_kind": "daily",
+      "row_count": 71,
+      "tag_count": 3,
+      "hour_count": 0
+    },
+    {
+      "bank": "B10",
+      "row_kind": "hourly",
+      "row_count": 1674,
+      "tag_count": 3,
+      "hour_count": 24
+    },
+    {
+      "bank": "B10",
+      "row_kind": "recon",
+      "row_count": 18,
+      "tag_count": 1,
+      "hour_count": 0
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep",
+      "row_count": 200,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_agua_detail",
+      "row_count": 300,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_gas_detail",
+      "row_count": 245,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_oleo_detail",
+      "row_count": 325,
+      "tag_count": 1,
+      "hour_count": 24
+    }
+  ],
+  "day_rows_after_import": [
+    {
+      "bank": "B03",
+      "row_kind": "daily",
+      "row_count": 49,
+      "tag_count": 2,
+      "hour_count": 0
+    },
+    {
+      "bank": "B03",
+      "row_kind": "hourly",
+      "row_count": 1171,
+      "tag_count": 2,
+      "hour_count": 24
+    },
+    {
+      "bank": "B03",
+      "row_kind": "recon",
+      "row_count": 36,
+      "tag_count": 2,
+      "hour_count": 0
+    },
+    {
+      "bank": "B05",
+      "row_kind": "daily",
+      "row_count": 93,
+      "tag_count": 4,
+      "hour_count": 0
+    },
+    {
+      "bank": "B05",
+      "row_kind": "hourly",
+      "row_count": 2170,
+      "tag_count": 4,
+      "hour_count": 24
+    },
+    {
+      "bank": "B05",
+      "row_kind": "recon",
+      "row_count": 72,
+      "tag_count": 4,
+      "hour_count": 0
+    },
+    {
+      "bank": "B08",
+      "row_kind": "daily",
+      "row_count": 54,
+      "tag_count": 2,
+      "hour_count": 0
+    },
+    {
+      "bank": "B08",
+      "row_kind": "hourly",
+      "row_count": 1296,
+      "tag_count": 2,
+      "hour_count": 24
+    },
+    {
+      "bank": "B08",
+      "row_kind": "recon",
+      "row_count": 36,
+      "tag_count": 2,
+      "hour_count": 0
+    },
+    {
+      "bank": "B10",
+      "row_kind": "daily",
+      "row_count": 71,
+      "tag_count": 3,
+      "hour_count": 0
+    },
+    {
+      "bank": "B10",
+      "row_kind": "hourly",
+      "row_count": 1674,
+      "tag_count": 3,
+      "hour_count": 24
+    },
+    {
+      "bank": "B10",
+      "row_kind": "recon",
+      "row_count": 18,
+      "tag_count": 1,
+      "hour_count": 0
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep",
+      "row_count": 200,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_agua_detail",
+      "row_count": 300,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_gas_detail",
+      "row_count": 245,
+      "tag_count": 1,
+      "hour_count": 24
+    },
+    {
+      "bank": "SEP",
+      "row_kind": "sep_oleo_detail",
+      "row_count": 325,
+      "tag_count": 1,
+      "hour_count": 24
+    }
+  ],
+  "run_issues": [
+    {
+      "issue_type": "measurement_overwritten",
+      "severity": "info",
+      "n": 1
+    },
+    {
+      "issue_type": "postcheck_missing_output",
+      "severity": "warn",
+      "n": 25
+    },
+    {
+      "issue_type": "unknown_tag",
+      "severity": "warn",
+      "n": 2
+    }
+  ],
+  "reconciliation": [],
+  "file_status": [
+    {
+      "ext": "pdf",
+      "file_type": "daily",
+      "unit_code": "B10",
+      "processed_ok": 1,
+      "n": 1
+    },
+    {
+      "ext": "pdf",
+      "file_type": "hourly",
+      "unit_code": "B10",
+      "processed_ok": 1,
+      "n": 24
+    },
+    {
+      "ext": "txt",
+      "file_type": "sep_agua",
+      "unit_code": "SEP",
+      "processed_ok": 1,
+      "n": 2
+    },
+    {
+      "ext": "txt",
+      "file_type": "sep_gas",
+      "unit_code": "SEP",
+      "processed_ok": 1,
+      "n": 1
+    },
+    {
+      "ext": "txt",
+      "file_type": "sep_oleo",
+      "unit_code": "SEP",
+      "processed_ok": 1,
+      "n": 2
+    }
+  ],
+  "quick_check": "ok"
+}

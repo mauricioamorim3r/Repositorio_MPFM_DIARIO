@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-r"""
+"""
 DPB FPSO Bacalhau - Automação oficial de extração/organização de ZIPs MPFM/FCS-320.
 
 Esta versão substitui os arquivos antigos/corrompidos LE_*.py.
@@ -35,7 +35,7 @@ from urllib.request import Request, urlopen
 
 MODE = "TODOS"  # "ULTIMO" ou "TODOS"
 
-WORKSPACE_ROOT = Path(os.environ.get("DPB_WORKSPACE_ROOT", Path(__file__).resolve().parent.parent)).expanduser()
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
 DEFAULT_ZIP_FOLDER = str(WORKSPACE_ROOT / "Zip")
 PROCESSED_DB = "dpb_processed_zips.json"
@@ -63,16 +63,20 @@ VALID_EXT_BY_KEY = {
     "eventos": {".pdf", ".txt"},
 }
 
+# Destino dos XMLs 042 (MPFM) encontrados dentro dos ZIPs de "Multiphase
+# Reports". Mesmo caminho usado pelo importador XML042 já existente
+# (services/xml042/xml042_service.py:DEFAULT_XML042_DEST_DIR) — aqui
+# calculado a partir de WORKSPACE_ROOT em vez de Path.home() direto, mas
+# resolve para a mesma pasta física.
+XML042_DEST_DIR = WORKSPACE_ROOT.parent / "3. Registros de Operação SGM Multifasico" / "3.7 Registros XML 042"
+
 BANK_ALIASES = {
     "Bank03": ["bank03", "b03", "13ft0367", "13-ft-0367", "13_ft_0367", "ft0367", "ft-0367", "ft_0367"],
     "Bank05": [
         "bank05", "b05", "18ft1506", "18-ft-1506", "18_ft_1506", "ft1506", "ft-1506", "ft_1506",
         "18ft1706", "18-ft-1706", "18_ft_1706", "ft1706", "ft-1706", "ft_1706",
-        "18ft1406", "18-ft-1406", "18_ft_1406", "ft1406", "ft-1406", "ft_1406",
-        "18ft1806", "18-ft-1806", "18_ft_1806", "ft1806", "ft-1806", "ft_1806",
         "pe4", "pe-4", "pe_4", "pe4a", "pe-4a", "pe_4a", "pe04", "pe-04", "pe_04",
-        "peeo105", "pe-eo105", "pe_eo105", "eo105", "pe105", "pe-105", "pe_105",
-        "peeo10", "pe-eo10", "pe_eo10", "eo10", "peeo4", "pe-eo4", "pe_eo4",
+        "peeo105", "pe-eo105", "pe_eo105", "eo105",
     ],
     "Bank08": ["bank08", "b08", "13ft0167", "13-ft-0167", "13_ft_0167", "ft0167", "ft-0167", "ft_0167"],
     "Bank10": ["bank10", "b10", "18ft0506", "18-ft-0506", "18_ft_0506", "ft0506", "ft-0506", "ft_0506"],
@@ -96,9 +100,11 @@ class Counters:
     stage2_duplicates_renamed: int = 0
     stage2_errors: int = 0
     stage3_missing: int = 0
+    zips_cloud_pending: int = 0
     errors: List[str] = field(default_factory=list)
     unmatched_files: List[str] = field(default_factory=list)
     invalid_files: List[str] = field(default_factory=list)
+    cloud_pending_files: List[str] = field(default_factory=list)
 
     def add_error(self, msg: str) -> None:
         self.errors.append(msg)
@@ -115,6 +121,12 @@ def setup_logger(log_path: Path) -> logging.Logger:
     fh = logging.FileHandler(log_path, mode="a", encoding="utf-8")
     fh.setFormatter(fmt)
     logger.addHandler(fh)
+    # Evita UnicodeEncodeError no console do Windows (cp1252) quando o log
+    # contém caracteres como "✓" que não existem nessa codificação.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ch = logging.StreamHandler(sys.stdout)
     ch.setFormatter(fmt)
     logger.addHandler(ch)
@@ -295,16 +307,37 @@ def parse_alarm_date_from_name(name: str, fallback_year: int) -> Optional[date]:
             return None
     m = re.search(r"(?<!\d)(\d{2})[-_.](\d{2})(?!\d)", name)
     if m:
-        first, second = int(m.group(1)), int(m.group(2))
-        # nome pode vir como DD.MM (padrão) ou MM.DD (ex.: "07.17.2026"); tenta
-        # DD.MM primeiro e inverte quando essa leitura resultar em mês inválido.
-        for day, month in ((first, second), (second, first)):
-            try:
-                return date(fallback_year, month, day)
-            except ValueError:
-                continue
-        return None
+        try:
+            return date(fallback_year, int(m.group(2)), int(m.group(1)))
+        except ValueError:
+            return None
     return None
+
+
+# Flags do Windows (GetFileAttributesW) usados pelo OneDrive "Files On-Demand"
+# para marcar arquivos que existem só na nuvem (ainda não baixados neste PC).
+_FILE_ATTRIBUTE_OFFLINE = 0x00001000
+_FILE_ATTRIBUTE_RECALL_ON_OPEN = 0x00040000
+_FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS = 0x00400000
+_CLOUD_PLACEHOLDER_MASK = (
+    _FILE_ATTRIBUTE_OFFLINE | _FILE_ATTRIBUTE_RECALL_ON_OPEN | _FILE_ATTRIBUTE_RECALL_ON_DATA_ACCESS
+)
+
+
+def is_cloud_placeholder(path: Path) -> bool:
+    """True se o arquivo é um placeholder do OneDrive ainda não baixado localmente.
+
+    Abrir/ler esses arquivos força o Windows a tentar baixá-los na hora, o que
+    pode travar o script por minutos (ou indefinidamente, se o OneDrive estiver
+    com sincronização parada/atrasada). Detectar isso antes de abrir evita o
+    travamento e permite pular o ZIP com um aviso claro, tentando de novo na
+    próxima execução.
+    """
+    try:
+        attrs = path.stat().st_file_attributes  # type: ignore[attr-defined]
+    except (AttributeError, OSError):
+        return False
+    return bool(attrs & _CLOUD_PLACEHOLDER_MASK)
 
 
 def safe_extract(zip_path: Path, extract_to: Path, logger: logging.Logger) -> None:
@@ -333,8 +366,11 @@ def process_one_zip(zip_path: Path, logger: logging.Logger, counters: Counters) 
             return
         for src in files:
             if is_xml042_filename(src.name):
+                XML042_DEST_DIR.mkdir(parents=True, exist_ok=True)
+                dst, renamed = unique_destination(XML042_DEST_DIR / src.name)
+                shutil.move(str(src), str(dst))
                 counters.stage1_xml042_seen += 1
-                logger.info("[STAGE1] XML042 reconhecido e mantido no ZIP para importador XML: %s", src.relative_to(extract_to))
+                logger.info("[STAGE1] XML042 movido para %s", dst)
                 continue
             key = infer_destination_key(src)
             if key is None:
@@ -571,8 +607,9 @@ def build_summary(c: Counters, log_file: Path, report: Optional[Path]) -> str:
         f"ZIPs encontrados/avaliados: {c.zips_found}",
         f"ZIPs processados: {c.zips_processed}",
         f"ZIPs ignorados por já processados: {c.zips_skipped}",
+        f"ZIPs pendentes de sincronização OneDrive (pulados): {c.zips_cloud_pending}",
         f"Stage 1 - PDFs movidos para base: {c.stage1_moved}",
-        f"Stage 1 - XML042 reconhecidos para importação dedicada: {c.stage1_xml042_seen}",
+        f"Stage 1 - XML042 movidos para 3.7 Registros XML 042: {c.stage1_xml042_seen}",
         f"Stage 1 - não identificados: {c.stage1_unmatched}",
         f"Stage 1 - extensão inválida/não-PDF: {c.stage1_invalid_ext}",
         f"Stage 2 - PDFs organizados/cadastrados: {c.stage2_moved}",
@@ -583,6 +620,9 @@ def build_summary(c: Counters, log_file: Path, report: Optional[Path]) -> str:
     ]
     if report:
         lines.append(f"Relatório de verificação: {report}")
+    if c.cloud_pending_files:
+        lines.append("ZIPs ainda só na nuvem do OneDrive (baixe manualmente e rode de novo):")
+        lines.extend(f"- {x}" for x in c.cloud_pending_files[:30])
     if c.errors:
         lines.append("Erros principais:")
         lines.extend(f"- {e}" for e in c.errors[:30])
@@ -706,6 +746,17 @@ def main() -> int:
         if not reprocess and processed_db_has_zip(processed_db, zip_path):
             counters.zips_skipped += 1
             logger.info("ZIP já processado; ignorado: %s", zip_path.name)
+            continue
+        if is_cloud_placeholder(zip_path):
+            counters.zips_cloud_pending += 1
+            counters.cloud_pending_files.append(zip_path.name)
+            logger.warning(
+                "ZIP ainda não sincronizado localmente (OneDrive Files On-Demand); pulado: %s. "
+                "O arquivo existe só na nuvem neste PC. Abra-o manualmente no Explorer, clique com "
+                "o botão direito e escolha \"Sempre manter neste dispositivo\" para forçar o download, "
+                "ou aguarde o OneDrive sincronizar. A automação tentará novamente na próxima execução.",
+                zip_path.name,
+            )
             continue
         try:
             process_one_zip(zip_path, logger, counters)

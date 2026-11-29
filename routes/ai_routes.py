@@ -18,6 +18,7 @@ import io
 import json
 import logging
 import os
+import sqlite3
 from pathlib import Path
 from typing import Any, Dict, Literal, Optional
 from datetime import datetime
@@ -41,7 +42,7 @@ class ChatMessage(BaseModel):
 
 class AskRequest(BaseModel):
     question: str = Field(..., min_length=1, max_length=24000)
-    provider: Optional[Literal["gemini", "kimi"]] = Field(None)
+    provider: Optional[Literal["gemini"]] = Field(None)
     model: Optional[str] = Field(None)
     system: Optional[str] = Field(None)
     history: list[ChatMessage] = Field(default_factory=list, description="Histórico de turnos anteriores")
@@ -77,7 +78,7 @@ class AIAttachmentPayload(BaseModel):
 
 class AnalyzeReportRequest(BaseModel):
     report_text: str = Field("", max_length=24000, description="Texto extraído do relatório MPFM")
-    provider: Optional[Literal["gemini", "kimi"]] = None
+    provider: Optional[Literal["gemini"]] = None
     attachments: list[AIAttachmentPayload] = Field(default_factory=list)
     conversation_id: Optional[int] = None
 
@@ -127,10 +128,18 @@ class CreateAINoteRequest(BaseModel):
 async def ai_status():
     """Retorna quais providers têm chaves válidas no .env."""
     from services.ai_assistant import providers_status
+    from services.startup_health_service import get_startup_health_snapshot
+
     status = providers_status()
+    llm_health = get_startup_health_snapshot().get("checks", {}).get("llm", {})
     return {
         "providers": status,
         "any_ready": any(status.values()),
+        "online": llm_health.get("online"),
+        "health_status": llm_health.get("status", "not_checked"),
+        "checked_at": get_startup_health_snapshot().get("finished_at", ""),
+        "model": llm_health.get("model", ""),
+        "detail": llm_health.get("detail", ""),
     }
 
 
@@ -138,6 +147,7 @@ async def ai_status():
 async def ai_ask(req: AskRequest):
     """Envia uma pergunta ao modelo AI com histórico e contexto da aplicação."""
     from services.ai_assistant import ask_ai
+    from services.ai_tools import WRITE_TOOL_REGISTRY, write_tool_declarations
 
     # Monta system prompt com contexto opcional da aplicação
     system = req.system or ""
@@ -147,10 +157,34 @@ async def ai_ask(req: AskRequest):
     # Converte histórico para format interno
     history = [{"role": m.role, "content": m.content} for m in req.history]
 
-    conversation_id = req.conversation_id or _create_ai_conversation(
-        req.question[:90],
-        str((req.app_context or {}).get("current_page") or "assistente"),
-    )
+    try:
+        conversation_id = req.conversation_id or _create_ai_conversation(
+            req.question[:90],
+            str((req.app_context or {}).get("current_page") or "assistente"),
+        )
+
+        # Registra a pergunta do usuário antes de chamar o modelo para que o
+        # message_id já exista e possa ser referenciado no log de auditoria de
+        # qualquer ferramenta de escrita executada durante esta resposta.
+        user_message_id = _log_ai_message(
+            conversation_id=conversation_id,
+            role="user",
+            content=req.question,
+            metadata={"app_context": req.app_context, "history_count": len(history)},
+        )
+    except sqlite3.OperationalError as exc:
+        raise _ai_database_http_error(exc) from exc
+
+    def _tool_executor(name: str, args: dict) -> dict:
+        fn = WRITE_TOOL_REGISTRY.get(name)
+        if fn is None:
+            return {"error": f"Ferramenta desconhecida: {name}"}
+        return fn(
+            _ai_db_conn,
+            conversation_id=conversation_id,
+            message_id=user_message_id,
+            **args,
+        )
 
     try:
         resp = await ask_ai(
@@ -161,6 +195,8 @@ async def ai_ask(req: AskRequest):
             model=req.model,
             max_tokens=req.max_tokens,
             temperature=req.temperature,
+            tools=write_tool_declarations(),
+            tool_executor=_tool_executor,
         )
     except RuntimeError as exc:
         raise HTTPException(status_code=503, detail=str(exc))
@@ -168,22 +204,19 @@ async def ai_ask(req: AskRequest):
         logger.exception("ai_ask error")
         raise HTTPException(status_code=500, detail=f"Erro ao chamar o modelo: {exc}")
 
-    _log_ai_message(
-        conversation_id=conversation_id,
-        role="user",
-        content=req.question,
-        metadata={"app_context": req.app_context, "history_count": len(history)},
-    )
-    assistant_message_id = _log_ai_message(
-        conversation_id=conversation_id,
-        role="assistant",
-        content=resp.content,
-        provider=resp.provider,
-        model=resp.model,
-        input_tokens=_token_count(resp.input_tokens),
-        output_tokens=_token_count(resp.output_tokens),
-        metadata={"request_type": "ask"},
-    )
+    try:
+        assistant_message_id = _log_ai_message(
+            conversation_id=conversation_id,
+            role="assistant",
+            content=resp.content,
+            provider=resp.provider,
+            model=resp.model,
+            input_tokens=_token_count(resp.input_tokens),
+            output_tokens=_token_count(resp.output_tokens),
+            metadata={"request_type": "ask", "tool_calls": (resp.extra or {}).get("tool_calls", [])},
+        )
+    except sqlite3.OperationalError as exc:
+        raise _ai_database_http_error(exc) from exc
 
     return AskResponse(
         content=resp.content,
@@ -197,11 +230,20 @@ async def ai_ask(req: AskRequest):
 
 
 def _ai_db_conn():
-    import sqlite3
     import app_config
-    conn = sqlite3.connect(str(app_config.DB_PATH))
-    conn.row_factory = sqlite3.Row
-    return conn
+    from services.db_scope import open_db_connection
+
+    return open_db_connection(app_config.DB_PATH)
+
+
+def _ai_database_http_error(exc: sqlite3.OperationalError) -> HTTPException:
+    logger.exception("Falha ao persistir conversa de IA")
+    if "locked" in str(exc).lower():
+        return HTTPException(
+            status_code=503,
+            detail="O banco de dados está ocupado por outra atualização. Aguarde alguns segundos e tente novamente.",
+        )
+    return HTTPException(status_code=500, detail=f"Erro ao registrar a conversa de IA: {exc}")
 
 
 def _now() -> str:
@@ -489,7 +531,7 @@ def _build_system_with_context(question: str = "", app_context: dict[str, Any] |
 
             # Última data disponível e bancos ativos
             last_date = conn.execute(
-                "SELECT MAX(day_ref) as d FROM measurements_curated WHERE row_kind='daily'"
+                "SELECT MAX(day_ref) as d FROM measurements_active WHERE row_kind='daily'"
             ).fetchone()
             if not last_date or not last_date["d"]:
                 return base_system
@@ -506,7 +548,7 @@ def _build_system_with_context(question: str = "", app_context: dict[str, Any] |
                              THEN metric_value ELSE 0 END) as water_t,
                     SUM(CASE WHEN metric_name LIKE '%HC%' AND row_kind='daily' AND is_official=1
                              THEN metric_value ELSE 0 END) as hc_t
-                FROM measurements_curated
+                FROM measurements_active
                 WHERE day_ref = ? AND row_kind = 'daily'
                 GROUP BY bank ORDER BY bank
             """, (date_ref,)).fetchall()
@@ -521,7 +563,7 @@ def _build_system_with_context(question: str = "", app_context: dict[str, Any] |
                 SELECT strftime('%Y-%m', day_ref) as month,
                        COUNT(DISTINCT bank) as banks,
                        COUNT(DISTINCT day_ref) as days
-                FROM measurements_curated
+                FROM measurements_active
                 WHERE row_kind='daily' AND is_official=1
                   AND strftime('%Y-%m', day_ref) = strftime('%Y-%m', ?, 'localtime')
                 GROUP BY month
@@ -531,7 +573,7 @@ def _build_system_with_context(question: str = "", app_context: dict[str, Any] |
                     f"Período {month_row['month']}: {month_row['banks']} bancos, "
                     f"{month_row['days']} dias com dados processados."
                 )
-            total = conn.execute("SELECT COUNT(*) as n FROM measurements_curated").fetchone()
+            total = conn.execute("SELECT COUNT(*) as n FROM measurements_active").fetchone()
             ctx_lines.append(f"Base de dados: {total['n']:,} medições históricas disponíveis.")
 
             # Alarmes do módulo e carga PDF FCS320 consolidada
@@ -677,9 +719,6 @@ _ENV_KEY_MAP: dict[str, str] = {
     "default_provider":  "AI_DEFAULT_PROVIDER",
     "gemini_key":        "GEMINI_API_KEY",
     "gemini_model":      "GEMINI_MODEL",
-    "kimi_key":          "MOONSHOT_API_KEY",
-    "kimi_model":        "MOONSHOT_MODEL",
-    "kimi_base_url":     "MOONSHOT_BASE_URL",
     "master_prompt":     "AI_MASTER_PROMPT",
 }
 
@@ -764,8 +803,7 @@ def ai_keys_status(request: Request):
 
     return {
         "default_provider": env.get("AI_DEFAULT_PROVIDER", "gemini"),
-        "gemini":    {"key": _ok("GEMINI_API_KEY"),    "model": env.get("GEMINI_MODEL", "gemini-2.5-flash")},
-        "kimi":      {"key": _ok("MOONSHOT_API_KEY"),  "model": env.get("MOONSHOT_MODEL", "moonshot-v1-8k"), "base_url": env.get("MOONSHOT_BASE_URL", "https://api.moonshot.ai/v1")},
+        "gemini":    {"key": _ok("GEMINI_API_KEY"),    "model": env.get("GEMINI_MODEL", "gemini-flash-lite-latest")},
         "master_prompt": env.get("AI_MASTER_PROMPT", "").replace("\\n", "\n"),
     }
 
@@ -774,9 +812,6 @@ class KeysPayload(BaseModel):
     default_provider: Optional[str] = None
     gemini_key:       Optional[str] = None
     gemini_model:     Optional[str] = None
-    kimi_key:         Optional[str] = None
-    kimi_model:       Optional[str] = None
-    kimi_base_url:    Optional[str] = None
     master_prompt:    Optional[str] = None
 
 

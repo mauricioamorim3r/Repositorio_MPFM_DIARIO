@@ -393,6 +393,7 @@ function poHelpOpen(tabKey) {
   const key = tabKey || (typeof painelOperadorState !== 'undefined' ? painelOperadorState.activeTab : 'overview');
   _renderHelpContent(key);
 
+  drawer.inert = false;
   drawer.classList.add('po-help-drawer--open');
   overlay.classList.add('po-help-overlay--open');
   fab && fab.classList.add('po-help-fab--active');
@@ -408,12 +409,13 @@ function poHelpClose() {
   const overlay = _helpEl('poHelpOverlay');
   const fab = _helpEl('poHelpFab');
   if (!drawer) return;
+  fab && fab.focus();
   drawer.classList.remove('po-help-drawer--open');
   overlay.classList.remove('po-help-overlay--open');
   fab && fab.classList.remove('po-help-fab--active');
   drawer.setAttribute('aria-hidden', 'true');
+  drawer.inert = true;
   _helpOpen = false;
-  fab && fab.focus();
 }
 
 // ---------------------------------------------------------------------------
@@ -441,6 +443,7 @@ function initPainelOperadorHelp() {
   const nav = _helpEl('poHelpNav');
 
   if (!fab || !drawer) return;
+  drawer.inert = true;
 
   // FAB – abre o drawer
   fab.addEventListener('click', () => {

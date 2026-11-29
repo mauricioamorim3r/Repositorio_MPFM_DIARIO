@@ -1,0 +1,58 @@
+{
+  "created_at": "2026-09-14T06:04:50",
+  "source_db": "C:\\MPFM\\app_mpfm_end-main\\data\\mpfm_local.db",
+  "source_unchanged": true,
+  "staging_data_dir": "C:\\MPFM\\app_mpfm_end-main\\data\\staging_reload_2026_08_09",
+  "staging_db": "C:\\MPFM\\app_mpfm_end-main\\data\\staging_reload_2026_08_09\\mpfm_local.db",
+  "months_prepared": [
+    "2026-08",
+    "2026-09"
+  ],
+  "before": {
+    "2026-08": {
+      "measurements_curated": 356044,
+      "measurements_raw": 0,
+      "files_imported": 24496,
+      "validation_issues": 1656,
+      "sep_sources_preserved": 93
+    },
+    "2026-09": {
+      "measurements_curated": 104910,
+      "measurements_raw": 0,
+      "files_imported": 3366,
+      "validation_issues": 248,
+      "sep_sources_preserved": 33
+    }
+  },
+  "after": {
+    "2026-08": {
+      "measurements_curated": 0,
+      "measurements_raw": 0,
+      "files_imported": 24496,
+      "validation_issues": 0,
+      "sep_sources_preserved": 93
+    },
+    "2026-09": {
+      "measurements_curated": 0,
+      "measurements_raw": 0,
+      "files_imported": 3366,
+      "validation_issues": 0,
+      "sep_sources_preserved": 33
+    }
+  },
+  "quick_check": "ok",
+  "foreign_key_violations_after": 20052,
+  "preserved": [
+    "processing_runs",
+    "source_files_raw",
+    "parsing_events_raw",
+    "sep_source_files",
+    "sep_alignments",
+    "daily_cards",
+    "recon_runs",
+    "recon_campaigns",
+    "all months outside the selected range"
+  ],
+  "reimport_behavior": "files_imported rows remain as audit history but are marked failed so identical files can be retried",
+  "promotion": "not performed; validate with source PDFs/TXTs and compare outputs first"
+}

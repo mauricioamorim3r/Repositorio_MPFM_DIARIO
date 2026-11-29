@@ -39,17 +39,20 @@ const state = {
 const PAGE_TITLES = {
   resumo:'Resumo do Mês', upload:'Processar Arquivos', mpfm:'Dados MPFM',
   monitoramento:'Monitoramento MPFM',
+  envelope:'Envelope Operacional',
   xml042:'XML 042',
   relatorios:'Relatórios Mensais',
   separador:'Dados Separador', cards:'Cards Diários', graficos:'Gráficos', alertas:'Alarmes MPFM', prazos:'Prazos & Contadores',
   'painel-operador':'Painel do Operador',
   cadastro:'Cadastro', sgmfm:'Registros do SGM-FM', exportar:'Exportar', recon:'Reconciliação ⚖', fluxo:'Fluxo Metodológico', twin:'Twin MPFM', assistente:'Assistente IA',
+  agentes:'Agentes IA',
 };
 const PAGE_SUBTITLES = {
   resumo:'Visão operacional do mês, produção, equivalências e decomposição diária',
   upload:'Upload e parsing de TXTs MPFM e PDFs Separador',
   mpfm:'Tabela de dados processados dos medidores multifásicos',
   monitoramento:'Acompanhamento diário de medidores subsea e topside com CRUD operacional',
+  envelope:'Variáveis diárias do envelope operacional coletadas diretamente do PI Vision',
   xml042:'Emissão isolada de XML 042 por poço e por dia',
   relatorios:'Fechamento mensal executivo com MPFM, XML, Separador e exceções',
   separador:'Medições de produção do separador trifásico',
@@ -64,6 +67,7 @@ const PAGE_SUBTITLES = {
   fluxo:'Fluxo visual com dados reais de reconciliação, PVT, separador e memorial de cálculo',
   twin:'Sinóptico operacional com assets do Twin MPFM e dados reais do run de reconciliação',
   assistente:'Chat técnico com IA especialista em sistemas de medição multifásica',
+  agentes:'Vigilância automática: 20 agentes de monitoramento (ingestão, envelope, regulatório, reconciliação, operação, governança)',
 };
 
 // ── Lazy loading de páginas ─────────────────────────────────────────────────
@@ -71,6 +75,7 @@ const PAGE_SCRIPT_MAP = {
   upload:           { scripts: ['/static/app.upload.js'], check: () => typeof loadProcessHistory === 'function' },
   mpfm:             { scripts: ['/static/app.mpfm.js'], check: () => typeof loadMPFM === 'function' },
   monitoramento:    { scripts: ['/static/app.monitoring.js'], check: () => typeof loadMonitoring === 'function' },
+  envelope:         { scripts: ['/static/app.pi_envelope.js?v=20261020pifields1', '/static/app.boundary_conditions.js?v=20261022bc1'], check: () => typeof loadPiEnvelope === 'function' && typeof bcInit === 'function' },
   cards:            { scripts: ['/static/app.cards.js'], check: () => typeof loadCards === 'function' },
   graficos:         { scripts: ['/static/app.charts.js'], check: () => typeof loadChartsPage === 'function' },
   xml042:           { scripts: ['/static/app.xml042.js'], check: () => typeof loadXml042Page === 'function' },
@@ -78,13 +83,14 @@ const PAGE_SCRIPT_MAP = {
   separador:        { scripts: ['/static/app.sep.js'], check: () => typeof loadSep === 'function' },
   alertas:          { scripts: ['/static/app.alarme.js'], check: () => typeof loadAlarmWorkspace === 'function' },
   prazos:           { scripts: ['/static/app.cards.js'], check: () => typeof loadDeadlines === 'function' },
-  'painel-operador':{ scripts: ['/static/app.painel_operador.js', '/static/app.painel_operador_help.js'], check: () => typeof loadPainelOperador === 'function' },
+  'painel-operador':{ scripts: ['/static/app.painel_operador.js', '/static/app.painel_operador_help.js?v=20261016a11y1'], check: () => typeof loadPainelOperador === 'function' },
   cadastro:         { scripts: ['/static/app.cadastro.js'], check: () => typeof loadCadastro === 'function' },
   sgmfm:            { scripts: ['/static/app.sgmfm.js'], check: () => typeof loadSGMFM === 'function' },
   recon:            { scripts: ['/static/app.recon.js'], check: () => typeof loadRecon === 'function' },
   fluxo:            { scripts: ['/static/app.methodology_flow.js'], check: () => typeof loadMethodologyFlow === 'function' },
   twin:             { scripts: ['/static/app.twin.js', '/static/app.dynamic_diagrams.js'], check: () => typeof loadTwinMPFM === 'function' },
   assistente:       { scripts: ['/static/app.ai.js'], check: () => typeof loadAiPage === 'function' },
+  agentes:          { scripts: ['/static/app.agentes.js'], check: () => typeof loadAgentesPage === 'function' },
 };
 
 function loadScriptOnce(src) {
@@ -145,6 +151,7 @@ async function setPage(name) {
   if (name === 'alertas' && typeof loadAlarmWorkspace === 'function') loadAlarmWorkspace();
   if (name === 'mpfm')       { syncGlobal(); loadMPFM(); }
   if (name === 'monitoramento') { syncGlobal(); loadMonitoring(); }
+  if (name === 'envelope') { syncGlobal(); loadPiEnvelope(); }
   if (name === 'xml042')     { syncGlobal(); loadXml042Page(); }
   if (name === 'relatorios') { syncGlobal(); loadMonthlyReportsPage(); }
   if (name === 'separador')  { syncGlobal(); loadSep(); }
@@ -165,10 +172,11 @@ async function setPage(name) {
   }
   if (name === 'upload')     loadProcessHistory();
   if (name === 'assistente' && typeof loadAiPage === 'function') loadAiPage();
+  if (name === 'agentes' && typeof loadAgentesPage === 'function') loadAgentesPage();
   if (name === 'painel-operador' && typeof loadPainelOperador === 'function') loadPainelOperador();
   delete state.dirtyPages[name];
 }
-document.querySelectorAll('.navbtn').forEach(b => b.onclick = () => setPage(b.dataset.page));
+document.querySelectorAll('.navbtn').forEach(b => { if (b.dataset.page) b.onclick = () => setPage(b.dataset.page); });
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 // ── Init ──────────────────────────────────────────────────────────────────────
@@ -200,6 +208,7 @@ async function initDates() {
   await loadPrefs();
   renderBranding();
   await loadSummary();
+  if (_initialPage !== 'resumo') await refreshActivePage();
   if (typeof loadDeadlines === 'function') loadDeadlines();
   startAutoRefresh();
   setTimeout(() => {
@@ -230,6 +239,7 @@ function refreshActivePage(silent = false) {
   const activePage = document.querySelector('.page.active')?.id || '';
   if (activePage === 'page-resumo') loadSummary(silent);
   else if (activePage === 'page-monitoramento') loadMonitoring(silent);
+  else if (activePage === 'page-envelope') loadPiEnvelope(silent);
   else if (activePage === 'page-xml042') loadXml042Page();
   else if (activePage === 'page-relatorios') loadMonthlyReportsPage();
   else if (activePage === 'page-mpfm') loadMPFM(silent);
@@ -303,6 +313,7 @@ function startAutoRefresh() {
       const activePage = document.querySelector('.page.active')?.id || '';
       if (activePage === 'page-resumo') await loadSummary(true);
       else if (activePage === 'page-monitoramento') await loadMonitoring(true);
+      else if (activePage === 'page-envelope') await loadPiEnvelope(true);
       else if (activePage === 'page-xml042') loadXml042Page();
       else if (activePage === 'page-mpfm') await loadMPFM(true);
       else if (activePage === 'page-separador') await loadSep(true);
@@ -339,6 +350,9 @@ async function loadAlerts() {
   }
 }
 document.getElementById('aLoad')?.addEventListener('click', loadAlerts);
+document.getElementById('btnOpenMeteringEngineerDashboard')?.addEventListener('click', () => {
+  window.open('/engenheiro-medicao', '_blank', 'noopener');
+});
 
 function initialPageFromUrl() {
   const allowed = new Set(Object.keys(PAGE_TITLES));

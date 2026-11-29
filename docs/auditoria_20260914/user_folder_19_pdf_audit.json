@@ -1,0 +1,2586 @@
+{
+  "source_root": "C:\\Users\\mauri\\OneDrive\\Desktop\\24\\19",
+  "inspection_date": "2026-09-14",
+  "folders": {
+    "PE-02": {
+      "pdf_count": 117,
+      "all_file_count": 144
+    },
+    "PW-104": {
+      "pdf_count": 32,
+      "all_file_count": 50
+    },
+    "Riser P2": {
+      "pdf_count": 32,
+      "all_file_count": 42
+    },
+    "Riser P4": {
+      "pdf_count": 2,
+      "all_file_count": 28
+    }
+  },
+  "mpfm_pdf_count": 161,
+  "mpfm_reports_by_folder": {
+    "PE-02": 108,
+    "PW-104": 26,
+    "Riser P2": 27
+  },
+  "distinct_internal_periods": 107,
+  "exact_duplicate_groups": [
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily - Copy (2).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily-20260305-000000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily-20260302-000000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (10).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-100000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (11).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-110000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (12).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-120000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (13).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-130000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (14).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-140000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (15).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-150000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (16).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-160000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (17).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-170000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (18).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-180000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (19).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-190000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (2).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-020000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (20).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-200000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (21).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-210000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (22).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-220000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (23).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-230000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (24).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260302-000000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (3).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-030000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (4).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-040000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (5).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-050000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (6).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-060000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (7).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-070000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (8).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-080000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (9).pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-090000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-010000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-160000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-160000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-170000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-170000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-180000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-180000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-190000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-190000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-200000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-200000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-210000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-210000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-220000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-220000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-230000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-230000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-000000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-000000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-010000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-010000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-020000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-020000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-030000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-030000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-040000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-040000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-050000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-050000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-060000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-060000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-070000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-070000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-080000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-080000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-090000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-090000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-100000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-100000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-110000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-110000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-120000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-120000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-130000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-130000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-140000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-140000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-150000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-150000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-160000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-160000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-170000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-170000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-180000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-180000+0000.pdf"
+    ],
+    [
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-190000+0000 - Copy.pdf",
+      "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-190000+0000.pdf"
+    ]
+  ],
+  "files": [
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily - Copy (2).pdf",
+      "filename": "B10_MPFM_Daily - Copy (2).pdf",
+      "report_type": "daily",
+      "period_start": "2026-03-04 00:00",
+      "period_end": "2026-03-05 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "bb7477e41cd9c4348ff35e58312c98de77fc07a38b53d6029f1aef95c0b94ce6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily - Copy.pdf",
+      "filename": "B10_MPFM_Daily - Copy.pdf",
+      "report_type": "daily",
+      "period_start": "2026-03-01 00:00",
+      "period_end": "2026-03-02 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "daa3fa5165bc404ff98258dbfac95c06ba2e75ba02d77018a5b9c3f9c16a144e",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily-20260302-000000+0000.pdf",
+      "filename": "B10_MPFM_Daily-20260302-000000+0000.pdf",
+      "report_type": "daily",
+      "period_start": "2026-03-01 00:00",
+      "period_end": "2026-03-02 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "daa3fa5165bc404ff98258dbfac95c06ba2e75ba02d77018a5b9c3f9c16a144e",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Daily_FCS\\B10_MPFM_Daily-20260305-000000+0000.pdf",
+      "filename": "B10_MPFM_Daily-20260305-000000+0000.pdf",
+      "report_type": "daily",
+      "period_start": "2026-03-04 00:00",
+      "period_end": "2026-03-05 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "bb7477e41cd9c4348ff35e58312c98de77fc07a38b53d6029f1aef95c0b94ce6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (10).pdf",
+      "filename": "B10_MPFM_Hour - Copy (10).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 09:00",
+      "period_end": "2026-03-01 10:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "ca3e202505f3543abb2c0bff1932792a2fb7f994a09b6516366249598a712ca6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (11).pdf",
+      "filename": "B10_MPFM_Hour - Copy (11).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 10:00",
+      "period_end": "2026-03-01 11:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "d164a119fb3e3804bba06969c613e6fe6c9905aa713cfb2d3ff5b20fa33d8a40",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (12).pdf",
+      "filename": "B10_MPFM_Hour - Copy (12).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 11:00",
+      "period_end": "2026-03-01 12:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b596925f434c03b28f28ed53bd196eecf23ac0c0674139c8bd92a6c68ae4ec26",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (13).pdf",
+      "filename": "B10_MPFM_Hour - Copy (13).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 12:00",
+      "period_end": "2026-03-01 13:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b067ea372b08f30304e06789c3758b1b11a6be568e25305e8af6c1ad3b170727",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (14).pdf",
+      "filename": "B10_MPFM_Hour - Copy (14).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 13:00",
+      "period_end": "2026-03-01 14:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7f7013e613e0f95e77b18e62e1a2dfd5bc6f86064220b9f88fb6394a9534183a",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (15).pdf",
+      "filename": "B10_MPFM_Hour - Copy (15).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 14:00",
+      "period_end": "2026-03-01 15:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd2a4348370d474a11cd87a0824c4266b406ca59f406eb373dd8918f4006ebcf",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (16).pdf",
+      "filename": "B10_MPFM_Hour - Copy (16).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 15:00",
+      "period_end": "2026-03-01 16:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fbf36ded7c3124992462de9ee22dc89a5f1a946150fe190ca37c2bd696a870bd",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (17).pdf",
+      "filename": "B10_MPFM_Hour - Copy (17).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 16:00",
+      "period_end": "2026-03-01 17:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "9510c624913aa054a9c7a6dcd942f2ddfe951a63dd60143eea9a42094b740fe7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (18).pdf",
+      "filename": "B10_MPFM_Hour - Copy (18).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 17:00",
+      "period_end": "2026-03-01 18:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "46da401aa76df57cccc94ec1d01e9171a83681776d5a4fd32871cbb7ebdbc8a3",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (19).pdf",
+      "filename": "B10_MPFM_Hour - Copy (19).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 18:00",
+      "period_end": "2026-03-01 19:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "cdbeb5b5e6a6af684a591be4d5003daf470230332969962fa77d9e7719f45983",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (2).pdf",
+      "filename": "B10_MPFM_Hour - Copy (2).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 01:00",
+      "period_end": "2026-03-01 02:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "e6c30b393de8657afb033f91b6c83fdb34db393ad08914909d79352b7e977b4c",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (20).pdf",
+      "filename": "B10_MPFM_Hour - Copy (20).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 19:00",
+      "period_end": "2026-03-01 20:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "0664b83efe87f6de18aceb0ae6453da5c414d9edb01ce3410fd155dcd170127b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (21).pdf",
+      "filename": "B10_MPFM_Hour - Copy (21).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 20:00",
+      "period_end": "2026-03-01 21:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd99959628381c3510be43afc00e1bbd2c325566dc6f93892d98b28a351d26fe",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (22).pdf",
+      "filename": "B10_MPFM_Hour - Copy (22).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 21:00",
+      "period_end": "2026-03-01 22:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "c1240d01368ccf219ab65f99c414dfa992ac31abf058bf56f533d9259f1799e2",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (23).pdf",
+      "filename": "B10_MPFM_Hour - Copy (23).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 22:00",
+      "period_end": "2026-03-01 23:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "53db00279a860e40767a9c6685ed14a5f4caa1a98aa6deb9d959baeeffef8fa8",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (24).pdf",
+      "filename": "B10_MPFM_Hour - Copy (24).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 23:00",
+      "period_end": "2026-03-02 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "1cc90f5c0c1b74c63ed2912a2131ead48b23f9dfc70d4102f46a17b9d1605b0e",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (3).pdf",
+      "filename": "B10_MPFM_Hour - Copy (3).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 02:00",
+      "period_end": "2026-03-01 03:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "07c8e83a8fc2b2352725380cd9f14254e9182d1636175b2e5b2bbf5407e2d1b5",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (4).pdf",
+      "filename": "B10_MPFM_Hour - Copy (4).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 03:00",
+      "period_end": "2026-03-01 04:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "ee106dc5b7a087541dff99fc45d457b1b9c0c939b4b2ec3f5776410e2e711435",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (5).pdf",
+      "filename": "B10_MPFM_Hour - Copy (5).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 04:00",
+      "period_end": "2026-03-01 05:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "2dc855aa53d77cf0f2f7bc0606ce882c57745675ea1f073e34e9712186b56d2d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (6).pdf",
+      "filename": "B10_MPFM_Hour - Copy (6).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 05:00",
+      "period_end": "2026-03-01 06:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "608d48c79710c98ffd9dc1daee7bd4bc146340e083c3590a02cccfd65f123762",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (7).pdf",
+      "filename": "B10_MPFM_Hour - Copy (7).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 06:00",
+      "period_end": "2026-03-01 07:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "1f74ecab792da1b5045b11140db6134fb50cec41e1dfa091e91109b261908247",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (8).pdf",
+      "filename": "B10_MPFM_Hour - Copy (8).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 07:00",
+      "period_end": "2026-03-01 08:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd1957bb89a988c4577671fa035eee32182ce2ccdf5ae45b62504b7538955302",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy (9).pdf",
+      "filename": "B10_MPFM_Hour - Copy (9).pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 08:00",
+      "period_end": "2026-03-01 09:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "6aa17e6900f6ac30004d22971a9d27e9c91cf95dce0b75da58b5926cc9934fd1",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hour - Copy.pdf",
+      "filename": "B10_MPFM_Hour - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 00:00",
+      "period_end": "2026-03-01 01:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "23251b0b024bca239c929664bfec7e5bf6f9fa2980d3f05cca6d9c8dd29a14a8",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-010000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-010000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 00:00",
+      "period_end": "2026-03-01 01:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "23251b0b024bca239c929664bfec7e5bf6f9fa2980d3f05cca6d9c8dd29a14a8",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-020000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-020000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 01:00",
+      "period_end": "2026-03-01 02:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "e6c30b393de8657afb033f91b6c83fdb34db393ad08914909d79352b7e977b4c",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-030000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-030000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 02:00",
+      "period_end": "2026-03-01 03:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "07c8e83a8fc2b2352725380cd9f14254e9182d1636175b2e5b2bbf5407e2d1b5",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-040000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-040000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 03:00",
+      "period_end": "2026-03-01 04:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "ee106dc5b7a087541dff99fc45d457b1b9c0c939b4b2ec3f5776410e2e711435",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-050000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-050000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 04:00",
+      "period_end": "2026-03-01 05:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "2dc855aa53d77cf0f2f7bc0606ce882c57745675ea1f073e34e9712186b56d2d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-060000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-060000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 05:00",
+      "period_end": "2026-03-01 06:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "608d48c79710c98ffd9dc1daee7bd4bc146340e083c3590a02cccfd65f123762",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-070000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-070000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 06:00",
+      "period_end": "2026-03-01 07:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "1f74ecab792da1b5045b11140db6134fb50cec41e1dfa091e91109b261908247",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-080000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-080000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 07:00",
+      "period_end": "2026-03-01 08:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd1957bb89a988c4577671fa035eee32182ce2ccdf5ae45b62504b7538955302",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-090000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-090000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 08:00",
+      "period_end": "2026-03-01 09:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "6aa17e6900f6ac30004d22971a9d27e9c91cf95dce0b75da58b5926cc9934fd1",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-100000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-100000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 09:00",
+      "period_end": "2026-03-01 10:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "ca3e202505f3543abb2c0bff1932792a2fb7f994a09b6516366249598a712ca6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-110000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-110000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 10:00",
+      "period_end": "2026-03-01 11:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "d164a119fb3e3804bba06969c613e6fe6c9905aa713cfb2d3ff5b20fa33d8a40",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-120000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-120000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 11:00",
+      "period_end": "2026-03-01 12:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b596925f434c03b28f28ed53bd196eecf23ac0c0674139c8bd92a6c68ae4ec26",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-130000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-130000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 12:00",
+      "period_end": "2026-03-01 13:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b067ea372b08f30304e06789c3758b1b11a6be568e25305e8af6c1ad3b170727",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-140000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-140000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 13:00",
+      "period_end": "2026-03-01 14:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7f7013e613e0f95e77b18e62e1a2dfd5bc6f86064220b9f88fb6394a9534183a",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-150000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-150000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 14:00",
+      "period_end": "2026-03-01 15:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd2a4348370d474a11cd87a0824c4266b406ca59f406eb373dd8918f4006ebcf",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-160000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-160000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 15:00",
+      "period_end": "2026-03-01 16:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fbf36ded7c3124992462de9ee22dc89a5f1a946150fe190ca37c2bd696a870bd",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-170000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-170000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 16:00",
+      "period_end": "2026-03-01 17:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "9510c624913aa054a9c7a6dcd942f2ddfe951a63dd60143eea9a42094b740fe7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-180000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-180000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 17:00",
+      "period_end": "2026-03-01 18:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "46da401aa76df57cccc94ec1d01e9171a83681776d5a4fd32871cbb7ebdbc8a3",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-190000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-190000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 18:00",
+      "period_end": "2026-03-01 19:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "cdbeb5b5e6a6af684a591be4d5003daf470230332969962fa77d9e7719f45983",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-200000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-200000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 19:00",
+      "period_end": "2026-03-01 20:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "0664b83efe87f6de18aceb0ae6453da5c414d9edb01ce3410fd155dcd170127b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-210000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-210000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 20:00",
+      "period_end": "2026-03-01 21:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd99959628381c3510be43afc00e1bbd2c325566dc6f93892d98b28a351d26fe",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-220000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-220000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 21:00",
+      "period_end": "2026-03-01 22:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "c1240d01368ccf219ab65f99c414dfa992ac31abf058bf56f533d9259f1799e2",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260301-230000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260301-230000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 22:00",
+      "period_end": "2026-03-01 23:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "53db00279a860e40767a9c6685ed14a5f4caa1a98aa6deb9d959baeeffef8fa8",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\B10_MPFM_Hourly-20260302-000000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260302-000000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-01 23:00",
+      "period_end": "2026-03-02 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "1cc90f5c0c1b74c63ed2912a2131ead48b23f9dfc70d4102f46a17b9d1605b0e",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-160000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-160000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 15:00",
+      "period_end": "2026-03-04 16:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fc591f2638a85fcecfaa683d1f567d373dbf043295bc09f7032c7ccacd932d2b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-160000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-160000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 15:00",
+      "period_end": "2026-03-04 16:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fc591f2638a85fcecfaa683d1f567d373dbf043295bc09f7032c7ccacd932d2b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-170000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-170000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 16:00",
+      "period_end": "2026-03-04 17:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "afd6c4e20721b8b5ff8c574d6cb2b95bdcfb70bd41a0348ab9854a7c6e716076",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-170000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-170000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 16:00",
+      "period_end": "2026-03-04 17:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "afd6c4e20721b8b5ff8c574d6cb2b95bdcfb70bd41a0348ab9854a7c6e716076",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-180000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-180000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 17:00",
+      "period_end": "2026-03-04 18:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "20babc3de0f4f44caecbe4b4e0596d9cc84d1e247afe0a6543abd1bce31cc71c",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-180000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-180000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 17:00",
+      "period_end": "2026-03-04 18:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "20babc3de0f4f44caecbe4b4e0596d9cc84d1e247afe0a6543abd1bce31cc71c",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-190000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-190000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 18:00",
+      "period_end": "2026-03-04 19:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "ab1c8f407101630b82280b880669ad34caa1f78cb99862c33d0f538afb704df7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-190000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-190000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 18:00",
+      "period_end": "2026-03-04 19:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "ab1c8f407101630b82280b880669ad34caa1f78cb99862c33d0f538afb704df7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-200000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-200000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 19:00",
+      "period_end": "2026-03-04 20:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7cdeb9e0d8f5489082fd7afa675cb6934f57425b1dc88b24cbd6614e5245f540",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-200000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-200000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 19:00",
+      "period_end": "2026-03-04 20:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7cdeb9e0d8f5489082fd7afa675cb6934f57425b1dc88b24cbd6614e5245f540",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-210000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-210000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 20:00",
+      "period_end": "2026-03-04 21:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "d4154f23acc991fb7b2e1f1164e12a922ccafad342197371ec0cb5ab8d8d5fc5",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-210000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-210000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 20:00",
+      "period_end": "2026-03-04 21:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "d4154f23acc991fb7b2e1f1164e12a922ccafad342197371ec0cb5ab8d8d5fc5",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-220000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-220000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 21:00",
+      "period_end": "2026-03-04 22:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "2280907e602ae6ef7bf8cef205d24f8a33397a5a1102257d2461c7ca0d69be49",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-220000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-220000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 21:00",
+      "period_end": "2026-03-04 22:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "2280907e602ae6ef7bf8cef205d24f8a33397a5a1102257d2461c7ca0d69be49",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-230000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-230000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 22:00",
+      "period_end": "2026-03-04 23:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "73460ec601c65c5700d6dc0c526c04e2bbf86dc1fc05a154475ec8ff653297ac",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260304-230000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260304-230000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 22:00",
+      "period_end": "2026-03-04 23:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "73460ec601c65c5700d6dc0c526c04e2bbf86dc1fc05a154475ec8ff653297ac",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-000000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-000000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 23:00",
+      "period_end": "2026-03-05 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "866e43a5bc975682e461a46a689be1b923be051b9da3e179fb9055081288dd94",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-000000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-000000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-04 23:00",
+      "period_end": "2026-03-05 00:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "866e43a5bc975682e461a46a689be1b923be051b9da3e179fb9055081288dd94",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-010000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-010000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 00:00",
+      "period_end": "2026-03-05 01:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "e7ce63da12f18828f258b43ea0201c23a5d810134c49de9762814519f28196bb",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-010000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-010000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 00:00",
+      "period_end": "2026-03-05 01:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "e7ce63da12f18828f258b43ea0201c23a5d810134c49de9762814519f28196bb",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-020000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-020000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 01:00",
+      "period_end": "2026-03-05 02:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "86aeec3fef39b65ac511c9d63bcacafe65ce5de7d9bce90824bfd0c3d54817aa",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-020000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-020000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 01:00",
+      "period_end": "2026-03-05 02:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "86aeec3fef39b65ac511c9d63bcacafe65ce5de7d9bce90824bfd0c3d54817aa",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-030000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-030000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 02:00",
+      "period_end": "2026-03-05 03:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "cce1ec75dca4ea900e14bbca2d6914f3347e3097ccfeef0ada2be87152ba7db6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-030000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-030000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 02:00",
+      "period_end": "2026-03-05 03:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "cce1ec75dca4ea900e14bbca2d6914f3347e3097ccfeef0ada2be87152ba7db6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-040000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-040000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 03:00",
+      "period_end": "2026-03-05 04:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b260e2c26570029347d2ddf98a5efe9ae96656df513e271548a28fffe4664775",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-040000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-040000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 03:00",
+      "period_end": "2026-03-05 04:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b260e2c26570029347d2ddf98a5efe9ae96656df513e271548a28fffe4664775",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-050000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-050000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 04:00",
+      "period_end": "2026-03-05 05:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd02a2b6627b2864e1bd549555d5e00fff2f89add5fe47c0c2277201bf650c8d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-050000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-050000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 04:00",
+      "period_end": "2026-03-05 05:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "fd02a2b6627b2864e1bd549555d5e00fff2f89add5fe47c0c2277201bf650c8d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-060000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-060000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 05:00",
+      "period_end": "2026-03-05 06:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7cf1cd59c3ddc95a40e870388b08c6ae36436406e66c2694355f7e784fba2fb7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-060000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-060000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 05:00",
+      "period_end": "2026-03-05 06:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7cf1cd59c3ddc95a40e870388b08c6ae36436406e66c2694355f7e784fba2fb7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-070000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-070000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 06:00",
+      "period_end": "2026-03-05 07:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "bb6a9363345fe928c188ca92f439d2eb1a6ceba3c37137fc27ec34e8ebbf6319",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-070000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-070000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 06:00",
+      "period_end": "2026-03-05 07:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "bb6a9363345fe928c188ca92f439d2eb1a6ceba3c37137fc27ec34e8ebbf6319",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-080000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-080000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 07:00",
+      "period_end": "2026-03-05 08:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7daadc55d0f83f20299180654f19b34262b1ddaa3bd7d211a49bbc4dba9b8a38",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-080000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-080000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 07:00",
+      "period_end": "2026-03-05 08:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "7daadc55d0f83f20299180654f19b34262b1ddaa3bd7d211a49bbc4dba9b8a38",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-090000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-090000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 08:00",
+      "period_end": "2026-03-05 09:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "78fb7f6b08a007267f33f735e0463da8ca8db737b82442544332f3ff66578ee9",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-090000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-090000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 08:00",
+      "period_end": "2026-03-05 09:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "78fb7f6b08a007267f33f735e0463da8ca8db737b82442544332f3ff66578ee9",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-100000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-100000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 09:00",
+      "period_end": "2026-03-05 10:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "e3aca0c2a897ec573ac95f60fcc89d1c68f8bbea6211aa407dda8da702ae9282",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-100000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-100000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 09:00",
+      "period_end": "2026-03-05 10:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "e3aca0c2a897ec573ac95f60fcc89d1c68f8bbea6211aa407dda8da702ae9282",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-110000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-110000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 10:00",
+      "period_end": "2026-03-05 11:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b424b99f84b0e168d75d0088f861fbe2bbe6fe2e598963112a36c24a656b59e2",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-110000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-110000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 10:00",
+      "period_end": "2026-03-05 11:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "b424b99f84b0e168d75d0088f861fbe2bbe6fe2e598963112a36c24a656b59e2",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-120000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-120000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 11:00",
+      "period_end": "2026-03-05 12:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "be841f11a0c1538ae2b74ad22436ef966ee3e86ea02d8bf06bfe8585609c761a",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-120000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-120000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 11:00",
+      "period_end": "2026-03-05 12:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "be841f11a0c1538ae2b74ad22436ef966ee3e86ea02d8bf06bfe8585609c761a",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-130000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-130000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 12:00",
+      "period_end": "2026-03-05 13:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "748f69b794c276ea7f66efac993d4690584cd963a072d5a1a33802b45f2bcc88",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-130000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-130000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 12:00",
+      "period_end": "2026-03-05 13:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "748f69b794c276ea7f66efac993d4690584cd963a072d5a1a33802b45f2bcc88",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-140000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-140000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 13:00",
+      "period_end": "2026-03-05 14:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "2f19fe090eb82049ae9afdb2ee207d9e2cc1bdc5fea6d25a406963458607d820",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-140000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-140000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 13:00",
+      "period_end": "2026-03-05 14:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "2f19fe090eb82049ae9afdb2ee207d9e2cc1bdc5fea6d25a406963458607d820",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-150000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-150000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 14:00",
+      "period_end": "2026-03-05 15:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "af231a134663765751926fc6950d07facc832b89e4f52b5d816c2f2e7e506010",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-150000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-150000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 14:00",
+      "period_end": "2026-03-05 15:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "af231a134663765751926fc6950d07facc832b89e4f52b5d816c2f2e7e506010",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-160000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-160000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 15:00",
+      "period_end": "2026-03-05 16:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "4ee866399e9d8c8260cca9c677427c2af27ab1135da7daec7cce19fd34b3c445",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-160000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-160000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 15:00",
+      "period_end": "2026-03-05 16:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "4ee866399e9d8c8260cca9c677427c2af27ab1135da7daec7cce19fd34b3c445",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-170000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-170000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 16:00",
+      "period_end": "2026-03-05 17:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "3291be71cff1cc6b622050f8d62938fe34099aac6c70c73d9973c4734916f829",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-170000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-170000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 16:00",
+      "period_end": "2026-03-05 17:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "3291be71cff1cc6b622050f8d62938fe34099aac6c70c73d9973c4734916f829",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-180000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-180000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 17:00",
+      "period_end": "2026-03-05 18:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "13883c06f9c29bdc75e97a2099d819d9d52f7e14306794bbf68187642f3bdfb7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-180000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-180000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 17:00",
+      "period_end": "2026-03-05 18:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "13883c06f9c29bdc75e97a2099d819d9d52f7e14306794bbf68187642f3bdfb7",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-190000+0000 - Copy.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-190000+0000 - Copy.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 18:00",
+      "period_end": "2026-03-05 19:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "617ebc5afe60037f4546e0159740d1badff23ac4582364e8e3c241cfb56e55f9",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PE-02",
+      "relative_path": "PE-02\\01_03_26 Calibration\\MPFM_Hourly_FCS\\hourly_monitoramento\\B10_MPFM_Hourly-20260305-190000+0000.pdf",
+      "filename": "B10_MPFM_Hourly-20260305-190000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-03-05 18:00",
+      "period_end": "2026-03-05 19:00",
+      "tags": [
+        "PE_2",
+        "PE_8"
+      ],
+      "pages": 2,
+      "sha256": "617ebc5afe60037f4546e0159740d1badff23ac4582364e8e3c241cfb56e55f9",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Daily-20260419-000000+0000.pdf",
+      "filename": "B15_MPFM_Daily-20260419-000000+0000.pdf",
+      "report_type": "daily",
+      "period_start": "2026-04-18 00:00",
+      "period_end": "2026-04-19 00:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "8efce21d107f552096ffc955c92580a3d7897c9fcdd8244bfbdb9a4005229add",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-000000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-000000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-17 23:00",
+      "period_end": "2026-04-18 00:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "a49856ea5ee227f54402e17415fe03efffc7dadc35b961f838a65bde1834b4cc",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-010000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-010000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 00:00",
+      "period_end": "2026-04-18 01:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "251089e2365dff7a9bf15fe8339151805ee74490071cc58050bbb77ec1cc3614",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-020000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-020000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 01:00",
+      "period_end": "2026-04-18 02:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "07c92f6e0ae619d3218765b30ee2cd05f35727d88b2e6a5593fdfdbe9b8c0620",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-030000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-030000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 02:00",
+      "period_end": "2026-04-18 03:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "fd31debbad309cc238cb996887884496e5adb3638f8d1baeacb6ce61aae37f1b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-040000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-040000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 03:00",
+      "period_end": "2026-04-18 04:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "0ee4c69ecb689364219467bff908bea298c00b764cf062ca2f9cf78d80e128d6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-050000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-050000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 04:00",
+      "period_end": "2026-04-18 05:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "d02519b7bb05ae72d2512c078f3ad41dac08e311ae295abf93c14fa9e5d1231a",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-060000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-060000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 05:00",
+      "period_end": "2026-04-18 06:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "1a80985fb164b674a0eaaa3aa67f00f2212273c984ec0f6a8e0eb87ec0eb439f",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-070000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-070000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 06:00",
+      "period_end": "2026-04-18 07:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "50567c3a9c5b4f4ef83374ca0b96dc5d5b5dacfe9d4c570d7aec5923963c568f",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-080000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-080000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 07:00",
+      "period_end": "2026-04-18 08:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "4b63f444c671ec538810175088103e9becfd9287dc7b87ecac6b5d031ad710af",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-090000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-090000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 08:00",
+      "period_end": "2026-04-18 09:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "8bc4b4853edc33a26000038809c3298a43f48da0cf9f2039d686a4d2a001fe87",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-100000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-100000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 09:00",
+      "period_end": "2026-04-18 10:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "7dbafdb78a0876650ff77d926ceb2815fddbf7d44dd6b9d0acc2f2537704f118",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-110000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-110000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 10:00",
+      "period_end": "2026-04-18 11:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "c6cafd1d41424de92bd936dbf3b9a0be323b8842dc4f5cf648efceecf95dbd82",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-120000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-120000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 11:00",
+      "period_end": "2026-04-18 12:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "2e2e098d49494f98efc8589b9b4dcaaecba7dc1ed70cf7ef7d678e300e5f23a8",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-130000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-130000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 12:00",
+      "period_end": "2026-04-18 13:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "329bba9a00b0e286aa3d6fbec4dc3fae0bfc94a9d8bbeb8e1f6aebc629d62e6d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-140000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-140000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 13:00",
+      "period_end": "2026-04-18 14:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "ec473a97651415a8ca333d581676e9e0871e4452988d9c2c6617d8a5642ac5ec",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-150000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-150000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 14:00",
+      "period_end": "2026-04-18 15:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "8ebb04908d3607b2c6686d3bd03ceb5d379c30f3d64392693323608bebb91194",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-160000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-160000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 15:00",
+      "period_end": "2026-04-18 16:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "f8fc59b6b151dbb0d390495a1c81bbe27e74f0f8b4cd0f33adfb22619fd32fd3",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-170000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-170000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 16:00",
+      "period_end": "2026-04-18 17:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "8b1d5900e037c998314fd3dd1cd2febf9c732138e7765b85db09aecc62658a48",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-180000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-180000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 17:00",
+      "period_end": "2026-04-18 18:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "44dfb33029e15eac0d3260595d6a0a698975f16087853b5f7a7a67b8ea684ac2",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-190000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-190000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 18:00",
+      "period_end": "2026-04-18 19:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "dd866d4c774029df538960843012f5e57808e6098abd0ca5aeece51a194a8d53",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-200000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-200000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 19:00",
+      "period_end": "2026-04-18 20:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "f2c2919898d45d7c6ad459240e0f8b613f0bcda636f1d2a4aae65d2dc3ecdf4b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-210000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-210000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 20:00",
+      "period_end": "2026-04-18 21:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "f28d9b559a52d165d5d8f344e86905f8aac6af1a6b8f76f1053c91c71542ab34",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-220000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-220000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 21:00",
+      "period_end": "2026-04-18 22:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "c8bcf4cee3e98aa8edbfbde440360169cbd12fc185f27b3f16691da3d7699656",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260418-230000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260418-230000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 22:00",
+      "period_end": "2026-04-18 23:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "2de18d668ebdeb6e0317ee47a48c1ebd614e2da9f8eaa4fb42832a6dc6f6a606",
+      "has_internal_period": true
+    },
+    {
+      "folder": "PW-104",
+      "relative_path": "PW-104\\1a Comissionamento\\Daily & Hourly MPFM Reports\\B15_MPFM_Hourly-20260419-000000+0000.pdf",
+      "filename": "B15_MPFM_Hourly-20260419-000000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-04-18 23:00",
+      "period_end": "2026-04-19 00:00",
+      "tags": [],
+      "pages": 2,
+      "sha256": "d099b8c95bf0af762e44afa4561e0fb928e0f91eea41c44db8d25cf32a2d9169",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Daily\\B08_MPFM_Daily-20260525-000000+0000.pdf",
+      "filename": "B08_MPFM_Daily-20260525-000000+0000.pdf",
+      "report_type": "daily",
+      "period_start": "2026-05-24 00:00",
+      "period_end": "2026-05-25 00:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "a140b0017716f8f94bc9d73cbbf129a7e9a03a4d9fb76a2a68fe4e890a2fcdff",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-000000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-000000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-23 23:00",
+      "period_end": "2026-05-24 00:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "a2c076377b1ba7286b2ef7c06e4c23f2b82439cb2a22d145601263d527d9782f",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-010000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-010000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 00:00",
+      "period_end": "2026-05-24 01:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "ef1f78ecb6bfa43245e5ab21f0426312ce951351173be95581a7241686067798",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-020000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-020000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 01:00",
+      "period_end": "2026-05-24 02:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "841fcad2375ec358394bc0a9a1bcfaf54905657f68a898efded39bf8a72d90ff",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-030000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-030000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 02:00",
+      "period_end": "2026-05-24 03:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "2947647b88be639675e935f499809e25b12c11c6b18a7402ea340374fc7685e6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-040000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-040000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 03:00",
+      "period_end": "2026-05-24 04:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "f8eb0787aea87ac362b0733b7867cf9938d7fdde409d0253cdbd7a6723ed9d12",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-050000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-050000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 04:00",
+      "period_end": "2026-05-24 05:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "c9e8e87e80187aaec86afcd8d22198b0b9dc497779561f2a787d90c1b33c48f9",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-060000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-060000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 05:00",
+      "period_end": "2026-05-24 06:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "b69637907c6e5c5250417c9ade47b4f76a008be01c01f612b54916719e30c3d3",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-070000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-070000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 06:00",
+      "period_end": "2026-05-24 07:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "5662738dc57659e3d7136717480b0995d2f9ae675fba2a0f5a32c12edc982060",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-080000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-080000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 07:00",
+      "period_end": "2026-05-24 08:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "a581114608164890943339329d17519f24def8beb0ac0df0c5527245aa67d1c6",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-090000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-090000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 08:00",
+      "period_end": "2026-05-24 09:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "e5178f98a308ca1d4c9f1ee0c3946ce4d942c492a22305315970b2d4146e65e2",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-100000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-100000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 09:00",
+      "period_end": "2026-05-24 10:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "ef33b2acaa9cb64612dfe99155413007fef5e29896e37824e004eaea3e02c304",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-110000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-110000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 10:00",
+      "period_end": "2026-05-24 11:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "e174b792ee6bf373c607edb31cef42e865a4f7f4098ac9a896436623a25ed1de",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-120000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-120000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 11:00",
+      "period_end": "2026-05-24 12:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "ad07634d6be8c8033818c9ab35858b7598c3cd03c9db490d3218ebb33ce2b96e",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-130000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-130000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 12:00",
+      "period_end": "2026-05-24 13:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "5dc3b1087ee1977b4dd7aebd3e5e10b94cee88d097724f0807e6455baae944ae",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-140000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-140000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 13:00",
+      "period_end": "2026-05-24 14:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "bb4537ad30eb133423b92a2e49d7465043620bcc2141dc7c5ff1d8dea7c1ff6c",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-150000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-150000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 14:00",
+      "period_end": "2026-05-24 15:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "587e49ec4aadfcb2565e4b2163163b511268a86f94bb2b0de10f282a90c40f08",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-160000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-160000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 15:00",
+      "period_end": "2026-05-24 16:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "b68100e2fa4c25f2afec2779e779f96930249862f06ac8ee1421111daade3449",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-170000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-170000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 16:00",
+      "period_end": "2026-05-24 17:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "57f4e560f402e494f835dd0ddc62373a66025a0aba59c0d6405a9b3e9da0010e",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-180000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-180000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 17:00",
+      "period_end": "2026-05-24 18:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "e6435e35d17d7e9569f7f37ee67ef0ab5946cc498e171101987ea23c31cd9a06",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-190000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-190000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 18:00",
+      "period_end": "2026-05-24 19:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "7ac507e24c7e586854a4f6d45bb0e6a51806b792651090ab120febee15c9fae5",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-200000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-200000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 19:00",
+      "period_end": "2026-05-24 20:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "6e9fe9c2716b58b070f8832bf544fab7e14cebb229e960ac4957d6e5d5e8215d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-210000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-210000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 20:00",
+      "period_end": "2026-05-24 21:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "ede38acf730d5ea1bcf51e7b51727812f84fda0eada55f987ea37b16fe97361d",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-220000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-220000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 21:00",
+      "period_end": "2026-05-24 22:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "df26d56765357987758670ae913280475a744c511995e8420e137f111569c72b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260524-230000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260524-230000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 22:00",
+      "period_end": "2026-05-24 23:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "d1fad99bf7bd57689a1a8436f1fbbc5b687c7dbc6a87d5b5338e5e044a884935",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260525-000000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260525-000000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-24 23:00",
+      "period_end": "2026-05-25 00:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "8b9ed950ae642431e76bdb3bfd9e1f369d8ad986bca59e6bb1c201b732ce663b",
+      "has_internal_period": true
+    },
+    {
+      "folder": "Riser P2",
+      "relative_path": "Riser P2\\Hourly\\B08_MPFM_Hourly-20260525-010000+0000.pdf",
+      "filename": "B08_MPFM_Hourly-20260525-010000+0000.pdf",
+      "report_type": "hourly",
+      "period_start": "2026-05-25 00:00",
+      "period_end": "2026-05-25 01:00",
+      "tags": [
+        "Riser P1",
+        "Riser P2"
+      ],
+      "pages": 2,
+      "sha256": "8b3c09813cfce005030f0e24377f9e79ae26b7df8b6cf2aa99a8349da8aa4021",
+      "has_internal_period": true
+    }
+  ]
+}

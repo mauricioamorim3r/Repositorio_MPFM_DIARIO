@@ -585,7 +585,7 @@ def build_monthly_base_unica(
     rows = cur.execute(
         """
         SELECT day_ref, hour_ref, row_kind, bank, loop, tipo, tag, instrument, metric_name, metric_value, source_file
-        FROM measurements_curated
+        FROM measurements_active
         WHERE day_ref LIKE ?
           AND row_kind IN ('hourly','daily','recon','sep')
         ORDER BY day_ref, COALESCE(hour_ref,-1), row_kind, bank, tag, metric_name

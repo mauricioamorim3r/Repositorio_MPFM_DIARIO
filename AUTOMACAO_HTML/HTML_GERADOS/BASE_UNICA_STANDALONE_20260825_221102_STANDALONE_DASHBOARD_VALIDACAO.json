@@ -1,0 +1,61 @@
+{
+  "status": "APROVADO",
+  "validatedAt": "25/08/2026 22:52",
+  "dashboard": "C:\\Users\\MAUAM\\OneDrive - Equinor\\Desktop\\app_mpfm_end-main\\AUTOMACAO_HTML\\HTML_GERADOS\\BASE_UNICA_STANDALONE_20260825_221102_STANDALONE_DASHBOARD.html",
+  "workbook": "C:\\Users\\MAUAM\\OneDrive - Equinor\\Desktop\\app_mpfm_end-main\\AUTOMACAO_HTML\\EXCEL_GERADOS\\BASE_UNICA_TOTAL.xlsx",
+  "rules": {
+    "html_rico_gerado": true,
+    "layout_responsivo_sem_lacuna": true,
+    "manifesto_embutido": true,
+    "arquivo_fonte_correto": true,
+    "todas_abas_representadas": true,
+    "linhas_colunas_conferem": true,
+    "conteudo_conferido_por_hash": true,
+    "localidade_pt_br": true,
+    "formato_data_hora_br": true
+  },
+  "sheets": [
+    {
+      "name": "BASE_UNICA_TOTAL",
+      "rows": 5460,
+      "columns": 125,
+      "fingerprint": "8df8437bd6bbbd0d6ff02766859fef6c831825a779341d2041c9435164ef5c17"
+    },
+    {
+      "name": "COMPARATIVO_MANUAL",
+      "rows": 212,
+      "columns": 45,
+      "fingerprint": "bf7f53dd7ddfe0d886719ba37458584ae5287f9dce209a3bc1ba2e1e1449fb02"
+    },
+    {
+      "name": "COMPARATIVO_TOTAL",
+      "rows": 192,
+      "columns": 45,
+      "fingerprint": "b11a6b23d400c9c040088514e3280635da0217ff3ece370e249227bd2a2700af"
+    },
+    {
+      "name": "ALARMES_EVENTOS_TOTAL",
+      "rows": 692,
+      "columns": 15,
+      "fingerprint": "534ab497371c55a3ec992be5548c9ee6a8342556c6ff8567da352754e47d2a46"
+    },
+    {
+      "name": "PI_EXTRACT_TOTAL",
+      "rows": 156559,
+      "columns": 22,
+      "fingerprint": "c55442b12ecaa884666bd2b1c957a757a677f243c9e44f64d24336ee053675b6"
+    },
+    {
+      "name": "PI_EXTRACT_RESUMO",
+      "rows": 4,
+      "columns": 2,
+      "fingerprint": "87a5952a3c002ff23597913ad2a779b50a171a91d9982a7705d8d22c080d95eb"
+    },
+    {
+      "name": "COMPARATIVO_PARES",
+      "rows": 6153,
+      "columns": 17,
+      "fingerprint": "e95b616cc357a288b23b98fee9ceed36323ff63d56a215232455e747f94f68f5"
+    }
+  ]
+}

@@ -52,6 +52,12 @@ def request_bytes(base_url: str, path: str) -> tuple[int, bytes, dict]:
         return resp.status, resp.read(), dict(resp.headers.items())
 
 
+def request_without_auth(base_url: str, path: str) -> tuple[int, bytes]:
+    req = urllib.request.Request(base_url + path, method="GET")
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return resp.status, resp.read()
+
+
 def wait_for_health(base_url: str, timeout_s: float = 20.0) -> None:
     start = time.time()
     last_error = "server did not start"
@@ -101,6 +107,19 @@ def run_isolated_smoke() -> None:
             status, health = request_json(base_url, "/api/health")
             expect(status == 200, "health endpoint failed")
             expect(health.get("status") in {"ok", "degraded"}, "unexpected health status")
+
+            status, _, headers = request_bytes(base_url, "/")
+            expect(status == 200, "main page failed")
+            frame_policy = next((value for key, value in headers.items() if key.lower() == "x-frame-options"), "")
+            expect(frame_policy.upper() == "SAMEORIGIN", "same-origin preview policy missing")
+            status, _ = request_without_auth(base_url, "/")
+            expect(status == 200, "local browser should not require a second login")
+
+            status, nfsm = request_json(base_url, "/api/painel-operador/nfsm-abertas-excel")
+            expect(status == 200, "NFSM block must degrade without taking down the panel")
+            expect("available" in nfsm, "NFSM availability status missing")
+            status, panel = request_json(base_url, "/api/painel-operador/dashboard-principal?month=2026-03")
+            expect(status == 200 and "month" in panel, "operator dashboard failed")
 
             status, prefs = request_json(base_url, "/api/user-prefs")
             expect(status == 200 and "prefs" in prefs, "prefs GET failed")
@@ -305,12 +324,50 @@ def run_external_readonly(base_url: str) -> None:
     print(f"Base URL: {base_url}")
 
 
+def run_staging_readonly(data_dir_raw: str) -> None:
+    data_dir = Path(data_dir_raw).resolve()
+    db_path = data_dir / "mpfm_local.db"
+    if not db_path.is_file():
+        raise RuntimeError(f"staging DB not found: {db_path}")
+    port = find_free_port()
+    env = os.environ.copy()
+    env.update({
+        "MPFM_PORT": str(port),
+        "MPFM_HOST": "127.0.0.1",
+        "MPFM_AUTH_ENABLED": "false",
+        "MPFM_DATA_DIR": str(data_dir),
+        "MPFM_DB_PATH": str(db_path),
+        "MPFM_DAILY_BACKUP": "false",
+        "MPFM_STARTUP_BACKUP": "false",
+    })
+    proc = subprocess.Popen(
+        [sys.executable, "server.py"], cwd=str(ROOT), env=env,
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    )
+    base_url = f"http://127.0.0.1:{port}"
+    try:
+        wait_for_health(base_url, timeout_s=60)
+        run_external_readonly(base_url)
+        status, _ = request_without_auth(base_url, "/")
+        expect(status == 200, "staging browser access unexpectedly requested credentials")
+        print(f"STAGING READ-ONLY SMOKE PASSED: {data_dir}")
+    finally:
+        proc.terminate()
+        try:
+            proc.wait(timeout=10)
+        except subprocess.TimeoutExpired:  # pragma: no cover
+            proc.kill()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Smoke test for the MPFM local API.")
     parser.add_argument("--base-url", help="Run read-only checks against an already running server.")
+    parser.add_argument("--staging-data-dir", help="Start an isolated local server against a staged DB and run read-only checks")
     args = parser.parse_args()
     try:
-        if args.base_url:
+        if args.staging_data_dir:
+            run_staging_readonly(args.staging_data_dir)
+        elif args.base_url:
             run_external_readonly(args.base_url.rstrip("/"))
         else:
             run_isolated_smoke()

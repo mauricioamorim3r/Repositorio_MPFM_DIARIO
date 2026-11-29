@@ -35,15 +35,24 @@ def register_alarme_routes(app, ctx: dict) -> None:
         return candidates[0] if candidates else None
 
     def _latest_alarm_pdf_paths() -> list[Path]:
-        """Return all PDFs in the alarmes upload folder, newest first."""
+        """Return only the most recent upload *batch* (files within 5 minutes
+        of the newest file's mtime), newest first — not every PDF ever left
+        in the upload folder. Antes retornava todos os arquivos acumulados
+        (dezenas, de meses de uso), fazendo /api/alarmes/latest-pdf-preview
+        reprocessar PDF a PDF a cada acesso à tela e travar/demorar minutos."""
         target_dir = Path(UPLOAD_DIR) / "alarmes"
         if not target_dir.exists():
             return []
-        return sorted(
+        all_pdfs = sorted(
             [p for p in target_dir.iterdir() if p.is_file() and p.suffix.lower() == ".pdf"],
             key=lambda p: p.stat().st_mtime,
             reverse=True,
         )
+        if not all_pdfs:
+            return []
+        newest_mtime = all_pdfs[0].stat().st_mtime
+        batch_window_seconds = 300
+        return [p for p in all_pdfs if newest_mtime - p.stat().st_mtime <= batch_window_seconds]
 
     @app.get("/api/alarmes/reference")
     def api_alarmes_reference():

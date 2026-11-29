@@ -4,6 +4,7 @@ import calendar
 import glob
 import hashlib
 import json
+import logging
 import math
 import os
 import re
@@ -18,9 +19,17 @@ from pathlib import Path
 
 from fastapi import HTTPException, Request
 from fastapi.responses import FileResponse, HTMLResponse
+from starlette.concurrency import run_in_threadpool
 
 from routes.date_utils import normalize_date_input
-from services.importing.sep_folder_scan_service import DEFAULT_FOLDER_NAMES, scan_sep_folder
+from services.importing.sep_folder_scan_service import (
+    DEFAULT_FOLDER_NAMES,
+    PHASE_LABELS,
+    TARGET_PHASE_BY_METER,
+    scan_sep_folder,
+)
+
+logger = logging.getLogger(__name__)
 
 
 
@@ -37,6 +46,8 @@ def register_system_routes(app, ctx: dict) -> None:
     public_base_url = ctx["public_base_url"]
     db_path = ctx["db_path"]
     is_monthly_workbook_rebuilding = ctx["is_monthly_workbook_rebuilding"]
+    startup_health_service = ctx["startup_health_service"]
+    startup_health_snapshot = ctx["startup_health_snapshot"]
     prefs_path = work_dir / "user_prefs.json"
 
     _B05_OLD_FOLDER = "3.1.4_18-FT-1506 PE 4 - Subsea B05"
@@ -89,7 +100,7 @@ def register_system_routes(app, ctx: dict) -> None:
                 SELECT day
                 FROM (
                     SELECT DISTINCT substr(day_ref,1,10) AS day
-                    FROM measurements_curated
+                    FROM measurements_active
                     WHERE day_ref NOT LIKE '0000%'
                       AND day_ref >= '1900-01-01'
                       AND row_kind IN ('daily','hourly','recon','sep')
@@ -564,9 +575,17 @@ def register_system_routes(app, ctx: dict) -> None:
     def _active_mpfm_monitor_folders() -> list[dict]:
         return [folder for folder in monitor_prefs.get("folders", []) if folder.get("active", True)]
 
-    def _candidate_existing_mpfm_roots(folder_path: str) -> list[Path]:
+    def _candidate_existing_mpfm_roots(
+        folder_path: str,
+        production_days: list[str] | None = None,
+    ) -> list[Path]:
         raw = Path(_canonical_monitor_folder_path(folder_path))
         variants: list[Path] = []
+        target_months = {
+            (day[:4], day[5:7])
+            for day in production_days or []
+            if re.match(r"^\d{4}-\d{2}-\d{2}$", day)
+        }
         if str(raw):
             variants.append(raw)
             parts = list(raw.parts)
@@ -585,11 +604,17 @@ def register_system_routes(app, ctx: dict) -> None:
                 continue
             scan_roots = [variant]
             if re.match(r"^\d{2}\.", variant.name or "") and variant.parent.is_dir() and re.match(r"^\d{4}$", variant.parent.name or ""):
-                scan_roots = [
+                matching_months = [
                     item
                     for item in variant.parent.iterdir()
-                    if item.is_dir() and re.match(r"^\d{2}\.", item.name or "")
-                ] or [variant]
+                    if item.is_dir()
+                    and re.match(r"^\d{2}\.", item.name or "")
+                    and (
+                        not target_months
+                        or (variant.parent.name, item.name[:2]) in target_months
+                    )
+                ]
+                scan_roots = matching_months or ([variant] if not target_months else [])
             else:
                 year_dirs = [
                     item
@@ -601,9 +626,15 @@ def register_system_routes(app, ctx: dict) -> None:
                     for year_dir in year_dirs
                     for month_dir in year_dir.iterdir()
                     if month_dir.is_dir() and re.match(r"^\d{2}\.", month_dir.name or "")
+                    and (
+                        not target_months
+                        or (year_dir.name, month_dir.name[:2]) in target_months
+                    )
                 ]
                 if month_dirs:
                     scan_roots = month_dirs
+                elif target_months and year_dirs:
+                    scan_roots = []
             for root in scan_roots:
                 key = str(root.resolve()).casefold()
                 if key in seen:
@@ -681,7 +712,7 @@ def register_system_routes(app, ctx: dict) -> None:
         conn = db_conn()
         cur = conn.cursor()
         rows = cur.execute(
-            "SELECT bank, day_ref, row_kind, hour_ref FROM measurements_curated "
+            "SELECT bank, day_ref, row_kind, hour_ref FROM measurements_active "
             "WHERE row_kind IN ('daily','hourly') AND bank<>'' AND bank<>'SEP' "
             "AND day_ref BETWEEN ? AND ?",
             (month_start, month_end),
@@ -837,6 +868,14 @@ def register_system_routes(app, ctx: dict) -> None:
             days_count = 1
         if requested_day and not re.match(r"^\d{4}-\d{2}-\d{2}$", requested_day):
             raise HTTPException(400, "Data de produção inválida. Use YYYY-MM-DD ou DD/MM/YYYY.")
+        requested_target_days = []
+        if requested_day:
+            end_day = datetime.strptime(requested_day, "%Y-%m-%d").date()
+            start_day = end_day - timedelta(days=days_count - 1)
+            requested_target_days = [
+                (start_day + timedelta(days=offset)).isoformat()
+                for offset in range(days_count)
+            ]
         configured_folders = _active_mpfm_monitor_folders()
         folder_candidates: list[dict] = []
         folder_summaries: list[dict] = []
@@ -856,7 +895,10 @@ def register_system_routes(app, ctx: dict) -> None:
                 "missing": [],
                 "error": "",
             }
-            scan_roots = _candidate_existing_mpfm_roots(folder_path)
+            scan_roots = _candidate_existing_mpfm_roots(
+                folder_path,
+                requested_target_days or None,
+            )
             summary["exists"] = bool(scan_roots)
             summary["scan_roots"] = [str(path) for path in scan_roots]
             if not scan_roots:
@@ -886,10 +928,8 @@ def register_system_routes(app, ctx: dict) -> None:
             {item["production_day"] for item in folder_candidates} | loaded_day_set,
             reverse=True,
         )
-        if requested_day:
-            end_day = datetime.strptime(requested_day, "%Y-%m-%d").date()
-            start_day = end_day - timedelta(days=days_count - 1)
-            target_days = [(start_day + timedelta(days=offset)).isoformat() for offset in range(days_count)]
+        if requested_target_days:
+            target_days = requested_target_days
         else:
             target_days = available_days[:days_count]
         target_day = target_days[0] if target_days else ""
@@ -1037,25 +1077,50 @@ def register_system_routes(app, ctx: dict) -> None:
             ]
             return {
                 **preview,
+                "status": "empty",
+                "candidate_count": 0,
                 "processed": 0,
                 "skipped": 0,
                 "log": log,
                 "last_date": preview.get("target_day") or (loaded_days[0] if loaded_days else ""),
             }
         overwrite_map = body.get("overwrite_map") or {}
+        duplicate_by_id = {
+            str(item.get("file_id") or ""): item
+            for item in preview.get("duplicates") or []
+            if item.get("file_id")
+        }
+        has_item_overwrite = any(value == "overwrite" for value in overwrite_map.values())
+        force_overwrite_all = bool(body.get("force_overwrite")) and not has_item_overwrite
         pairs = []
         skipped_log = []
         for item in preview.get("items") or []:
             path = item.get("path") or ""
             filename = item.get("filename") or Path(path).name
-            decision = overwrite_map.get(path) or overwrite_map.get(filename) or overwrite_map.get(item.get("file_id") or "")
+            file_id = str(item.get("file_id") or "")
+            decision = overwrite_map.get(path) or overwrite_map.get(filename) or overwrite_map.get(file_id)
             if decision == "skip":
                 skipped_log.append(f"⏭️  {filename}  →  ignorado por decisão do usuário")
                 continue
+            duplicate = duplicate_by_id.get(file_id)
+            if duplicate and decision != "overwrite" and not force_overwrite_all:
+                mode = duplicate.get("duplicate_mode") or "duplicado"
+                skipped_log.append(
+                    f"⏭️  {filename}  →  ignorado por padrão ({mode} já registrado; "
+                    "use sobrescrita explícita para reprocessar)"
+                )
+                continue
             pairs.append((Path(path), filename))
         if not pairs:
-            return {**preview, "processed": 0, "skipped": len(skipped_log), "log": skipped_log + ["⚠ Nenhum arquivo para processar (todos ignorados)."]}
-        force_overwrite = bool(body.get("force_overwrite") or any(value == "overwrite" for value in overwrite_map.values()))
+            return {
+                **preview,
+                "status": "empty",
+                "candidate_count": len(preview.get("items") or []),
+                "processed": 0,
+                "skipped": len(skipped_log),
+                "log": skipped_log + ["⚠ Nenhum arquivo para processar (todos ignorados)."],
+            }
+        force_overwrite = force_overwrite_all or has_item_overwrite
         result = process_file_list(
             pairs,
             default_density,
@@ -1064,11 +1129,23 @@ def register_system_routes(app, ctx: dict) -> None:
             force_overwrite=force_overwrite,
         )
         result["log"] = skipped_log + result.get("log", [])
+        import_check = result.get("import_check") or {}
+        problem_files = import_check.get("problem_files") or []
+        failed_files = import_check.get("failed_files") or []
+        run_status = result.get("status") or "warn"
         conn = db_conn()
         cur = conn.cursor()
-        last_date = cur.execute("SELECT MAX(day_ref) FROM measurements_curated").fetchone()[0] or ""
+        last_date = cur.execute("SELECT MAX(day_ref) FROM measurements_active").fetchone()[0] or ""
         conn.close()
-        return {**preview, **result, "ok": True, "processed": len(pairs), "skipped": len(skipped_log), "last_date": last_date}
+        return {
+            **preview,
+            **result,
+            "ok": run_status == "ok" and not problem_files and not failed_files,
+            "candidate_count": len(preview.get("items") or []),
+            "processed": int(import_check.get("validated_files") or 0),
+            "skipped": len(skipped_log),
+            "last_date": last_date,
+        }
 
     def _run_monitored_folder(folder_cfg: dict, trigger: str = "interval") -> dict:
         with monitor_state["lock"]:
@@ -1116,18 +1193,28 @@ def register_system_routes(app, ctx: dict) -> None:
                 return {"ok": True, "processed": 0, "skipped": skipped, "found": len(stable_files_all), "log": [f"Escopo: {scan_scope}"] + zip_log + skipped_log + ["⚠ Nenhum arquivo novo elegível."]}
             try:
                 result = process_file_list(pairs, default_density, source_type="auto-folder", source_ref=folder)
+                import_check = result.get("import_check") or {}
+                problem_files = import_check.get("problem_files") or []
+                failed_files = import_check.get("failed_files") or []
+                run_status = result.get("status") or "warn"
+                processed = int(import_check.get("validated_files") or 0)
                 entry["last_found"] = len(stable_files_all)
-                entry["last_processed"] = len(pairs)
+                entry["last_processed"] = processed
                 entry["last_skipped"] = skipped
+                ok = run_status == "ok" and not problem_files and not failed_files
+                if not ok:
+                    entry["last_error"] = f"Importação com status {run_status}: {len(problem_files)} aviso(s), {len(failed_files)} falha(s)."
                 _update_folder_status_summary(
                     entry,
                     trigger,
-                    len(pairs),
-                    f"{len(pairs)} arquivo(s) processado(s), {skipped} ignorado(s)",
+                    processed,
+                    f"{processed} arquivo(s) validado(s) de {len(pairs)} candidato(s), {skipped} ignorado(s)",
                 )
                 return {
-                    "ok": True,
-                    "processed": len(pairs),
+                    "ok": ok,
+                    "status": run_status,
+                    "processed": processed,
+                    "candidate_count": len(pairs),
                     "skipped": skipped,
                     "found": len(stable_files_all),
                     "log": [f"Escopo: {scan_scope}"] + zip_log + skipped_log + result.get("log", []),
@@ -1290,6 +1377,15 @@ def register_system_routes(app, ctx: dict) -> None:
         idx = Path(__file__).resolve().parent.parent / "index.html"
         return HTMLResponse(idx.read_text("utf-8") if idx.exists() else "<h1>index.html não encontrado</h1>")
 
+    @app.get("/engenheiro-medicao", response_class=HTMLResponse)
+    def metering_engineer_dashboard():
+        """Painel independente (fora da navegação principal do app) com o
+        status diário de coleta/ingestão do SGM-FM, com auto-atualização."""
+        page = static_dir / "dashboard_sgmfm.html"
+        if not page.exists():
+            raise HTTPException(404, "Painel não encontrado")
+        return HTMLResponse(page.read_text("utf-8"))
+
     @app.post("/api/admin/repair-banks")
     def api_repair_banks():
         instrument_to_bank = {
@@ -1420,7 +1516,17 @@ def register_system_routes(app, ctx: dict) -> None:
             "latest_day_ref": latest_day,
             "counts": counts,
             "detail": detail,
+            "startup": startup_health_snapshot(),
         }
+
+    @app.get("/api/health/startup")
+    def api_startup_health():
+        return startup_health_snapshot()
+
+    @app.post("/api/health/startup/refresh")
+    def api_refresh_startup_health():
+        startup_health_service.start_background()
+        return {"ok": True, "startup": startup_health_snapshot()}
 
     @app.post("/api/check-duplicates")
     async def api_check_duplicates(request: Request):
@@ -1490,7 +1596,9 @@ def register_system_routes(app, ctx: dict) -> None:
                 continue
             safe_name = Path(fname).name or f"upload_{idx}"
             dest = tmp / f"{idx:04d}_{safe_name}"
-            dest.write_bytes(await file.read())
+            with dest.open("wb") as output:
+                while chunk := await file.read(1024 * 1024):
+                    await run_in_threadpool(output.write, chunk)
             pairs.append((dest, fname))
 
         if not pairs:
@@ -1501,7 +1609,14 @@ def register_system_routes(app, ctx: dict) -> None:
             return {"ok": True, "log": skipped_log + ["⚠ Nenhum arquivo para processar (todos ignorados)."], "last_date": ""}
 
         force_overwrite = bool(overwrite_map and any(v == "overwrite" for v in overwrite_map.values()))
-        result = process_file_list(pairs, default_density, source_type="upload", source_ref="ui-upload", force_overwrite=force_overwrite)
+        result = await run_in_threadpool(
+            process_file_list,
+            pairs,
+            default_density,
+            "upload",
+            "ui-upload",
+            force_overwrite,
+        )
         result["log"] = skipped_log + result.get("log", [])
         try:
             shutil.rmtree(tmp)
@@ -1567,6 +1682,358 @@ def register_system_routes(app, ctx: dict) -> None:
     def api_latest_day_ingestion_process(body: dict):
         return _process_latest_day_ingestion(body or {})
 
+    _ZIP_EMAIL_FOLDER = (
+        Path.home() / "OneDrive - Equinor" / "DPB FPSO Bacalhau - Metering - 02 MULTIPHASE MANAGEMENT SYSTEM"
+        / "3.1 Registros Diarios MPFM" / "Zip"
+    )
+
+    def _sep_daily_reports_root() -> Path | None:
+        """Deriva a pasta raiz dos Daily Reports (onde ficam os TXT do separador,
+        em FC13/FC14/FC17) a partir de uma das pastas MPFM já monitoradas."""
+        marker = "DPB FPSO Bacalhau - Metering - "
+        for folder in _active_mpfm_monitor_folders():
+            path = str(folder.get("path") or "")
+            idx = path.find(marker)
+            if idx == -1:
+                continue
+            base = path[: idx + len(marker)]
+            return Path(base + "01 FPSO Bacalhau - Metering Management") / "03 REPORTS" / "00 - Daily Reports"
+        return None
+
+    def _scan_email_pipeline_status() -> dict:
+        """Verifica, na pasta Zip (destino do download de e-mail), se há ZIPs
+        ainda não extraídos/processados, e resume os últimos logs de execução
+        das automações de download (e-mail) e de processamento de ZIPs."""
+        zip_root = _ZIP_EMAIL_FOLDER
+        result = {
+            "zip_folder": str(zip_root),
+            "exists": zip_root.is_dir(),
+            "pending_zip_count": 0,
+            "pending_zip_files": [],
+            "last_email_download_log": None,
+            "last_zip_processing_log": None,
+        }
+        if not result["exists"]:
+            return result
+
+        pending = sorted(
+            (f for f in zip_root.glob("*.zip") if f.is_file()),
+            key=lambda f: f.stat().st_mtime,
+            reverse=True,
+        )
+        result["pending_zip_count"] = len(pending)
+        result["pending_zip_files"] = [
+            {
+                "name": f.name,
+                "modified": datetime.fromtimestamp(f.stat().st_mtime).strftime("%d-%m-%Y %H:%M"),
+                "size_kb": round(f.stat().st_size / 1024, 1),
+            }
+            for f in pending[:20]
+        ]
+
+        def _latest_log(prefix: str) -> dict | None:
+            logs = sorted(zip_root.glob(f"{prefix}*.txt"), key=lambda f: f.stat().st_mtime, reverse=True)
+            if not logs:
+                return None
+            log_file = logs[0]
+            try:
+                text = log_file.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                text = ""
+            tail = "\n".join(text.strip().splitlines()[-15:])
+            return {
+                "file": log_file.name,
+                "modified": datetime.fromtimestamp(log_file.stat().st_mtime).strftime("%d-%m-%Y %H:%M"),
+                "tail": tail,
+            }
+
+        result["last_email_download_log"] = _latest_log("DPB_Email_Download_Log_")
+        result["last_zip_processing_log"] = _latest_log("DPB_TODOS_Log_")
+        return result
+
+    def _scan_sep_status_for_window(window_days: list[str]) -> dict:
+        """Compara, para os 3 meters de separador (óleo/água/gás), os TXT
+        encontrados em disco (Daily Reports > FC13/FC14/FC17) com o que já
+        está importado em sep_source_files, dia a dia."""
+        sep_status: dict = {"enabled": False, "source_root": "", "meters": [], "error": ""}
+        daily_reports_root = _sep_daily_reports_root()
+        if daily_reports_root is None:
+            sep_status["error"] = "Não foi possível derivar a pasta de Daily Reports (SEP) a partir das pastas monitoradas."
+            return sep_status
+        sep_status["source_root"] = str(daily_reports_root)
+        if not daily_reports_root.is_dir():
+            sep_status["error"] = f"Pasta não encontrada: {daily_reports_root}"
+            return sep_status
+        sep_status["enabled"] = True
+
+        months_needed = sorted({day[:7] for day in window_days})
+        scan_roots: list[Path] = []
+        for month in months_needed:
+            year_str, mon_str = month.split("-")
+            month_name = _PT_MONTH_NAMES.get(int(mon_str))
+            if not month_name:
+                continue
+            candidate = daily_reports_root / year_str / month_name
+            if candidate.is_dir():
+                scan_roots.append(candidate)
+        if not scan_roots:
+            scan_roots = [daily_reports_root]
+
+        date_from = min(window_days)
+        date_to = max(window_days)
+        disk_days_by_meter: dict[str, set[str]] = {}
+        scan_errors: list[str] = []
+        for root in scan_roots:
+            try:
+                _candidates, selected, _preview = scan_sep_folder(
+                    root,
+                    date_from=date_from,
+                    date_to=date_to,
+                    folder_names=DEFAULT_FOLDER_NAMES,
+                    include_incomplete_days=True,
+                )
+            except Exception as exc:
+                scan_errors.append(f"{root}: {exc}")
+                continue
+            for item in selected:
+                disk_days_by_meter.setdefault(item.meter_id, set()).add(item.content_date)
+        if scan_errors:
+            sep_status["error"] = "; ".join(scan_errors)
+
+        conn = db_conn()
+        try:
+            db_rows = conn.execute(
+                "SELECT meter_id, production_date FROM sep_source_files WHERE is_active=1 AND production_date BETWEEN ? AND ?",
+                (date_from, date_to),
+            ).fetchall()
+        finally:
+            conn.close()
+        db_days_by_meter: dict[str, set[str]] = {}
+        for meter_id, production_date in db_rows:
+            db_days_by_meter.setdefault(meter_id, set()).add(production_date)
+
+        meters_out = []
+        for meter_id, fluid in TARGET_PHASE_BY_METER.items():
+            day_list = []
+            for day in window_days:
+                on_disk = day in disk_days_by_meter.get(meter_id, set())
+                in_db = day in db_days_by_meter.get(meter_id, set())
+                if in_db:
+                    status = "ok"
+                elif on_disk:
+                    status = "pending"
+                else:
+                    status = "missing"
+                day_list.append({"day": day, "status": status, "on_disk": on_disk, "in_db": in_db})
+            meters_out.append({"meter_id": meter_id, "fluid_kind": fluid, "label": PHASE_LABELS.get(fluid, fluid), "days": day_list})
+        sep_status["meters"] = meters_out
+        return sep_status
+
+    _metering_status_cache: dict[int, tuple[float, dict]] = {}
+    _METERING_STATUS_CACHE_TTL = 45.0
+
+    def _build_metering_engineer_daily_status(days: int = 3, use_cache: bool = True) -> dict:
+        """Status diário do SGM-FM para o Engenheiro de Medição (com cache
+        curto): a varredura de pastas de rede pode demorar (arquivos do
+        OneDrive/SharePoint nem sempre estão materializados localmente), por
+        isso resultados recentes são reaproveitados por alguns segundos."""
+        cache_key = max(1, min(31, int(days or 3)))
+        if use_cache:
+            cached = _metering_status_cache.get(cache_key)
+            if cached and (time.monotonic() - cached[0]) < _METERING_STATUS_CACHE_TTL:
+                return cached[1]
+        result = _build_metering_engineer_daily_status_uncached(cache_key)
+        _metering_status_cache[cache_key] = (time.monotonic(), result)
+        return result
+
+    def _build_metering_engineer_daily_status_uncached(days: int = 3) -> dict:
+        try:
+            days = max(1, min(31, int(days or 3)))
+        except Exception:
+            days = 3
+        today = datetime.now().date()
+        window_days = [(today - timedelta(days=offset)).isoformat() for offset in range(days - 1, -1, -1)]
+        window_set = set(window_days)
+        months_needed = sorted({day[:7] for day in window_days})
+
+        bank_slots: dict[str, dict] = {}
+        for month in months_needed:
+            scan = _scan_month_source_coverage(month)
+            for bank_entry in scan.get("banks", []):
+                bank = bank_entry.get("bank") or bank_entry.get("label") or "?"
+                slot = bank_slots.setdefault(
+                    bank,
+                    {"bank": bank, "label": bank_entry.get("label") or bank, "days": {}, "errors": {}},
+                )
+                if bank_entry.get("error"):
+                    slot["errors"][month] = bank_entry["error"]
+                for day_report in bank_entry.get("days", []):
+                    if day_report.get("day") in window_set:
+                        slot["days"][day_report["day"]] = day_report
+
+        mpfm_banks = []
+        total_missing = 0
+        total_pending = 0
+        for bank, slot in sorted(bank_slots.items()):
+            day_list = []
+            for day in window_days:
+                report = slot["days"].get(day)
+                month_error = slot["errors"].get(day[:7])
+                if report is None:
+                    if month_error:
+                        day_list.append({"day": day, "status": "error", "error": month_error})
+                    else:
+                        day_list.append({"day": day, "status": "ok", "missing_hours": [], "pending_hours": [], "daily_missing": False, "daily_pending": False})
+                    continue
+                if report.get("daily_missing") or report.get("missing_hours"):
+                    status = "missing"
+                    total_missing += 1
+                elif report.get("daily_pending") or report.get("pending_hours"):
+                    status = "pending"
+                    total_pending += 1
+                else:
+                    status = "ok"
+                day_list.append(
+                    {
+                        "day": day,
+                        "status": status,
+                        "missing_hours": report.get("missing_hours") or [],
+                        "pending_hours": report.get("pending_hours") or [],
+                        "daily_missing": bool(report.get("daily_missing")),
+                        "daily_pending": bool(report.get("daily_pending")),
+                    }
+                )
+            mpfm_banks.append({"bank": bank, "label": slot["label"], "days": day_list})
+
+        sep_status = _scan_sep_status_for_window(window_days)
+        sep_missing = sum(1 for meter in sep_status.get("meters", []) for d in meter["days"] if d["status"] == "missing")
+        sep_pending = sum(1 for meter in sep_status.get("meters", []) for d in meter["days"] if d["status"] == "pending")
+
+        email_pipeline = _scan_email_pipeline_status()
+
+        return {
+            "ok": True,
+            "generated_at": _now_local_iso(),
+            "window_days": days,
+            "days": window_days,
+            "mpfm_banks": mpfm_banks,
+            "sep": sep_status,
+            "email_pipeline": email_pipeline,
+            "summary": {
+                "mpfm_missing": total_missing,
+                "mpfm_pending": total_pending,
+                "sep_missing": sep_missing,
+                "sep_pending": sep_pending,
+                "zip_pending_count": email_pipeline.get("pending_zip_count", 0),
+            },
+        }
+
+    @app.get("/api/metering-engineer/daily-status")
+    def api_metering_engineer_daily_status(days: int = 3):
+        return _build_metering_engineer_daily_status(days)
+
+    from services import runtime_hooks
+
+    runtime_hooks.register("metering_engineer_daily_status", _build_metering_engineer_daily_status)
+    runtime_hooks.register("active_mpfm_monitor_folders", _active_mpfm_monitor_folders)
+    runtime_hooks.register("run_monitored_folder", _run_monitored_folder)
+    runtime_hooks.register("scan_month_source_coverage", _scan_month_source_coverage)
+    runtime_hooks.register("latest_day_ingestion_preview", _scan_latest_day_ingestion)
+    runtime_hooks.register("latest_day_ingestion_process", _process_latest_day_ingestion)
+    runtime_hooks.register("sep_daily_reports_root", _sep_daily_reports_root)
+
+    @app.post("/api/metering-engineer/collect-daily-data")
+    def api_metering_engineer_collect(body: dict | None = None):
+        """Função 2 do Engenheiro de Medição: roda as automações de e-mail e
+        de importação de rede já existentes (somente aditivo) e devolve um
+        relatório HTML/Excel do que foi coletado e do que ainda falta."""
+        from services.metering_engineer_collect import run_daily_collection
+
+        body = body or {}
+        try:
+            days = max(1, min(31, int(body.get("days") or 3)))
+        except Exception:
+            days = 3
+        try:
+            return run_daily_collection(
+                days,
+                gap_reply_mode=body.get("gap_reply_mode"),
+                conn_factory=db_conn,
+                gap_lookback_days=max(1, min(120, int(body.get("gap_lookback_days") or 14))),
+            )
+        except Exception as exc:
+            logger.exception("Falha na coleta diária para a janela de %s dia(s).", days)
+            raise HTTPException(500, f"Falha na coleta diária: {exc}") from exc
+
+    @app.post("/api/metering-engineer/collect-pi-vision")
+    def api_metering_engineer_collect_pi_vision(body: dict | None = None):
+        """Coleta PI Vision para um dia informado, sem acoplar à rotina de arquivos."""
+        from services.pi_vision_collection_service import collect_pi_vision
+
+        day = str((body or {}).get("day") or "").strip()
+        if not day:
+            raise HTTPException(422, "Informe o dia PI no formato AAAA-MM-DD.")
+        try:
+            return collect_pi_vision(day)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get("/api/metering-engineer/calibration-meters")
+    def api_metering_engineer_calibration_meters():
+        from services.mpfm_calibration import KNOWN_METERS
+
+        return {"meters": KNOWN_METERS}
+
+    @app.post("/api/metering-engineer/build-calibration")
+    def api_metering_engineer_build_calibration(body: dict):
+        """Função 3 do Engenheiro de Medição: preenche a planilha de
+        calibração MPFM com os dados horários (MPFM + separador) já
+        processados no banco, para a janela de 24h informada."""
+        from services.mpfm_calibration import build_calibration_workbook
+
+        body = body or {}
+        bank = str(body.get("bank") or "").strip()
+        tag = str(body.get("tag") or "").strip()
+        start_str = str(body.get("start_datetime") or "").strip()
+        if not bank or not tag or not start_str:
+            raise HTTPException(400, "Informe bank, tag e start_datetime.")
+        try:
+            start_dt = datetime.fromisoformat(start_str)
+        except Exception:
+            raise HTTPException(400, "start_datetime inválido. Use formato ISO (YYYY-MM-DDTHH:MM).")
+        try:
+            return build_calibration_workbook(db_conn, bank, tag, start_dt)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc))
+
+    @app.post("/api/metering-engineer/build-desempenho")
+    def api_metering_engineer_build_desempenho(body: dict):
+        """Função 4 do Engenheiro de Medição: preenche a planilha de
+        Avaliação de Desempenho/Monitoramento com os dados horários (MPFM +
+        separador) já processados no banco, para a janela de 24h informada.
+        Usa o mesmo medidor/janela da Função 3 (calibração) — os dados de
+        origem são os mesmos."""
+        from services.mpfm_desempenho import build_desempenho_workbook
+
+        body = body or {}
+        bank = str(body.get("bank") or "").strip()
+        tag = str(body.get("tag") or "").strip()
+        start_str = str(body.get("start_datetime") or "").strip()
+        if not bank or not tag or not start_str:
+            raise HTTPException(400, "Informe bank, tag e start_datetime.")
+        try:
+            start_dt = datetime.fromisoformat(start_str)
+        except Exception:
+            raise HTTPException(400, "start_datetime inválido. Use formato ISO (YYYY-MM-DDTHH:MM).")
+        try:
+            return build_desempenho_workbook(db_conn, bank, tag, start_dt)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc))
+        except FileNotFoundError as exc:
+            raise HTTPException(404, str(exc))
+
     @app.get("/api/monthly-gap-scan")
     def api_monthly_gap_scan(month: str = ""):
         target_month = str(month or "").strip() or datetime.now().strftime("%Y-%m")
@@ -1609,14 +2076,13 @@ def register_system_routes(app, ctx: dict) -> None:
         full_scan = bool(body.get("full_scan") or body.get("diagnostic") or body.get("scan_month"))
 
         monitor_results = []
-        if body.get("run_monitor", True) is not False:
+        monitor_requested = body.get("run_monitor", True) is not False
+        if monitor_requested:
             active_folders = _active_mpfm_monitor_folders()
             folders_to_run = active_folders if full_scan else [
                 folder for folder in active_folders
                 if "zip" in str(folder.get("id") or "").lower() or "zip" in str(folder.get("path") or "").lower()
             ]
-            if not folders_to_run:
-                folders_to_run = active_folders
             for folder in folders_to_run:
                 result = _run_monitored_folder(folder, trigger="manual-repair")
                 monitor_results.append(
@@ -1632,7 +2098,7 @@ def register_system_routes(app, ctx: dict) -> None:
 
         scan_before_import = None
         scan_after_import = None
-        import_result = {"processed": 0, "skipped": 0, "log": ["Nenhum arquivo pendente para importar."]}
+        import_result = {"processed": 0, "skipped": 0, "status": "empty", "log": ["Nenhum arquivo pendente para importar."]}
         remaining_pending = None
         remaining_source_gap = None
         if full_scan:
@@ -1660,11 +2126,26 @@ def register_system_routes(app, ctx: dict) -> None:
         conn.close()
         monitor_processed = sum(int(item.get("processed") or 0) for item in monitor_results)
         import_processed = int(import_result.get("processed") or 0)
+        if not monitor_requested:
+            monitor_message = "Varredura das pastas monitoradas desativada nesta chamada."
+        elif full_scan:
+            monitor_message = f"Varredura completa solicitada: {len(monitor_results)} pasta(s)."
+        elif monitor_results:
+            monitor_message = f"Ronda rápida limitada a {len(monitor_results)} pasta(s) Zip."
+        else:
+            monitor_message = "Nenhuma pasta Zip configurada; a varredura ampla não foi iniciada no modo rápido."
+        import_check = import_result.get("import_check") or {}
+        import_ok = not full_scan or (
+            import_result.get("status") in {"ok", "empty"}
+            and not (import_check.get("problem_files") or [])
+            and not (import_check.get("failed_files") or [])
+        )
         return {
-            "ok": True,
+            "ok": all(item.get("ok") is True for item in monitor_results) and import_ok,
             "mode": "full" if full_scan else "quick",
             "month": month,
             "monitor_results": monitor_results,
+            "monitor_message": monitor_message,
             "import_result": import_result,
             "scan_before_import": scan_before_import,
             "scan_after_import": scan_after_import,
@@ -1749,8 +2230,10 @@ def register_system_routes(app, ctx: dict) -> None:
                         "folder_id": folder["id"],
                         "label": folder.get("label") or Path(folder["path"]).name,
                         "processed": result.get("processed", 0),
+                        "candidate_count": result.get("candidate_count", 0),
                         "skipped": result.get("skipped", 0),
                         "found": result.get("found", 0),
+                        "status": result.get("status", "empty"),
                         "ok": result.get("ok", False),
                     }
                 )

@@ -1,0 +1,171 @@
+:root {
+  /* ---- Base ramps ---------------------------------------------------- */
+  /* Navy — derived from the Norwegian flag blue, the system's dominant role */
+  --nk-navy-50:  #eef2f8;
+  --nk-navy-100: #d8e0ee;
+  --nk-navy-200: #b0c0da;
+  --nk-navy-300: #7f95bd;
+  --nk-navy-400: #4f6a9e;
+  --nk-navy-500: #2a4880;
+  --nk-navy-600: #17316a;
+  --nk-navy-700: #0c2053;
+  --nk-navy-800: #061640;
+  --nk-navy-900: #03102e;
+
+  /* Red — taken from the supplied mark (#ff0f46), used as accent only.
+     500 is the mark's own red: reserve it for non-text emphasis. Filled
+     controls with white labels start at 600 (5.3:1); body-size red text uses
+     700 (7.5:1). */
+  --nk-red-50:  #fff0f4;
+  --nk-red-100: #ffd6e0;
+  --nk-red-200: #ffa8bd;
+  --nk-red-300: #ff7594;
+  --nk-red-400: #ff4570;
+  --nk-red-500: #ff0f46;
+  --nk-red-600: #d9003a;
+  --nk-red-700: #ad002e;
+  --nk-red-800: #820022;
+  --nk-red-900: #570017;
+
+  /* Neutrals — cool grey, tuned to sit under navy */
+  --nk-grey-0:   #ffffff;
+  --nk-grey-25:  #fafbfc;
+  --nk-grey-50:  #f4f6f8;
+  --nk-grey-100: #e8ecf0;
+  --nk-grey-200: #d4dae1;
+  --nk-grey-300: #b4bdc7;
+  --nk-grey-400: #8b96a3;
+  --nk-grey-500: #67727f;
+  --nk-grey-600: #4c5661;
+  --nk-grey-700: #363e47;
+  --nk-grey-800: #232930;
+  --nk-grey-900: #14181d;
+
+  /* Operational status hues */
+  --nk-green-50:  #e8f4ee;
+  --nk-green-500: #1f7a4d;
+  --nk-green-700: #145636;
+  --nk-amber-50:  #fdf3e3;
+  --nk-amber-500: #b8720a;
+  --nk-amber-700: #8a5407;
+  --nk-teal-50:   #e6f3f5;
+  --nk-teal-500:  #14707f;
+  --nk-teal-700:  #0d5059;
+
+  /* ---- Semantic aliases (light) --------------------------------------- */
+  --nk-surface-page:    var(--nk-grey-50);
+  --nk-surface-card:    var(--nk-grey-0);
+  --nk-surface-raised:  var(--nk-grey-0);
+  --nk-surface-sunken:  var(--nk-grey-100);
+  --nk-surface-inverse: var(--nk-navy-700);
+  --nk-surface-accent:  var(--nk-navy-50);
+
+  --nk-text-primary:   var(--nk-grey-900);
+  --nk-text-secondary: var(--nk-grey-600);
+  --nk-text-muted:     var(--nk-grey-500);
+  --nk-text-inverse:   var(--nk-grey-0);
+  --nk-text-accent:    var(--nk-navy-600);
+  --nk-text-danger:    var(--nk-red-700);
+  --nk-text-link:      var(--nk-navy-600);
+  --nk-text-link-hover:var(--nk-red-700);
+
+  --nk-border-subtle: var(--nk-grey-100);
+  --nk-border-default:var(--nk-grey-200);
+  --nk-border-strong: var(--nk-grey-400);
+  --nk-border-focus:  var(--nk-navy-500);
+  /* The 2px structural rule — the system's primary structuring device. */
+  --nk-rule-strong:   var(--nk-navy-700);
+
+  /* Chart series, in order. Themed: the base ramp steps that read on the light
+     ground disappear on the dark one. */
+  --nk-chart-1: var(--nk-navy-600);
+  --nk-chart-2: var(--nk-red-500);
+  --nk-chart-3: var(--nk-teal-500);
+  --nk-chart-4: var(--nk-amber-500);
+  --nk-chart-5: var(--nk-navy-300);
+
+  --nk-action-primary-bg:     var(--nk-navy-700);
+  --nk-action-primary-hover:  var(--nk-navy-600);
+  --nk-action-primary-active: var(--nk-navy-800);
+  --nk-action-primary-fg:     var(--nk-grey-0);
+
+  --nk-action-accent-bg:      var(--nk-red-600);
+  --nk-action-accent-hover:   var(--nk-red-700);
+  --nk-action-accent-active:  var(--nk-red-800);
+  --nk-action-accent-fg:      var(--nk-grey-0);
+
+  --nk-action-quiet-bg:       transparent;
+  --nk-action-quiet-hover:    var(--nk-navy-50);
+  --nk-action-quiet-active:   var(--nk-navy-100);
+  --nk-action-quiet-fg:       var(--nk-navy-700);
+
+  --nk-status-normal-fg: var(--nk-green-700);
+  --nk-status-normal-bg: var(--nk-green-50);
+  --nk-status-watch-fg:  var(--nk-amber-700);
+  --nk-status-watch-bg:  var(--nk-amber-50);
+  --nk-status-critical-fg: var(--nk-red-700);
+  --nk-status-critical-bg: var(--nk-red-50);
+  --nk-status-info-fg:   var(--nk-teal-700);
+  --nk-status-info-bg:   var(--nk-teal-50);
+  --nk-status-offline-fg:var(--nk-grey-600);
+  --nk-status-offline-bg:var(--nk-grey-100);
+
+  --nk-focus-ring: 0 0 0 3px color-mix(in srgb, var(--nk-navy-500) 35%, transparent);
+}
+
+[data-theme="dark"] {
+  --nk-surface-page:    var(--nk-navy-900);
+  --nk-surface-card:    #0a1730;
+  --nk-surface-raised:  #102043;
+  --nk-surface-sunken:  #060f22;
+  --nk-surface-inverse: var(--nk-grey-0);
+  --nk-surface-accent:  #12244a;
+
+  --nk-text-primary:   #eaeef5;
+  --nk-text-secondary: #a7b3c6;
+  --nk-text-muted:     #7c8aa0;
+  --nk-text-inverse:   var(--nk-navy-900);
+  --nk-text-accent:    var(--nk-navy-200);
+  --nk-text-danger:    var(--nk-red-300);
+  --nk-text-link:      var(--nk-navy-200);
+  --nk-text-link-hover:var(--nk-red-300);
+
+  --nk-border-subtle: #16264a;
+  --nk-border-default:#1e3059;
+  --nk-border-strong: #33456f;
+  --nk-border-focus:  var(--nk-navy-200);
+  --nk-rule-strong:   var(--nk-navy-300);
+
+  --nk-chart-1: var(--nk-navy-200);
+  --nk-chart-2: var(--nk-red-300);
+  --nk-chart-3: #5cb8c6;
+  --nk-chart-4: #e0a94b;
+  --nk-chart-5: var(--nk-navy-400);
+
+  --nk-action-primary-bg:     var(--nk-navy-200);
+  --nk-action-primary-hover:  var(--nk-navy-100);
+  --nk-action-primary-active: var(--nk-navy-300);
+  --nk-action-primary-fg:     var(--nk-navy-900);
+
+  --nk-action-accent-bg:      var(--nk-red-400);
+  --nk-action-accent-hover:   var(--nk-red-300);
+  --nk-action-accent-active:  var(--nk-red-500);
+  --nk-action-accent-fg:      var(--nk-navy-900);
+
+  --nk-action-quiet-hover:    #14254a;
+  --nk-action-quiet-active:   #1b2f5c;
+  --nk-action-quiet-fg:       var(--nk-navy-100);
+
+  --nk-status-normal-fg: #6cc79a;
+  --nk-status-normal-bg: #0e2b1f;
+  --nk-status-watch-fg:  #e0a94b;
+  --nk-status-watch-bg:  #33240a;
+  --nk-status-critical-fg: #f08ba0;
+  --nk-status-critical-bg: #3b0d18;
+  --nk-status-info-fg:   #5cb8c6;
+  --nk-status-info-bg:   #0b2a30;
+  --nk-status-offline-fg:#94a1b5;
+  --nk-status-offline-bg:#18243c;
+
+  --nk-focus-ring: 0 0 0 3px color-mix(in srgb, var(--nk-navy-200) 40%, transparent);
+}

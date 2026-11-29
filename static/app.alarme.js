@@ -572,13 +572,21 @@
       const latest = await j(`${API}/alarmes/latest-pdf-preview`).catch(() => null);
       if (latest?.preview) {
         workspace.preview = latest.preview;
-        workspace.currentSourceRef = latest.preview?.path || latest.file?.saved_path || '';
+        // Importante: NÃO fixar workspace.currentSourceRef aqui. Este preview é
+        // apenas informativo (mostra o último PDF que passou pela pasta de
+        // upload local) e seu caminho quase nunca bate com o source_ref
+        // persistido em alarm_records (que aponta para o caminho original de
+        // origem, ex. OneDrive, usado pelo pipeline de importação automática).
+        // Fixar o filtro aqui fazia a grade de ocorrências (item 4) e o
+        // resumo (KPIs) sempre voltarem vazios, mesmo com milhares de
+        // alarmes já persistidos no banco. currentSourceRef só é definido em
+        // uploadAlarmPdfs(), quando o usuário acabou de enviar um PDF agora.
         renderAlarmPreview(workspace.preview);
         const label = latest.files?.length > 1
           ? `${latest.files.length} PDFs carregados`
           : (latest.file?.name || 'Último PDF');
-        document.getElementById('alarmWorkbookMeta').textContent = `${label} · salvo em ${latest.file?.saved_path || '—'}`;
-        setAlarmStatusLine('Último upload de PDFs restaurado na tela.', 'success');
+        document.getElementById('alarmWorkbookMeta').textContent = `${label} · salvo em ${latest.file?.saved_path || '—'} (prévia informativa; a grade abaixo mostra todos os alarmes já salvos no banco)`;
+        setAlarmStatusLine('Prévia do último PDF de upload carregada. A grade abaixo mostra todos os alarmes do banco.', 'success');
       }
     }
     await loadAlarmCatalog();
@@ -594,6 +602,9 @@
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
+    // "Limpar filtros" também remove o vínculo com o último PDF analisado
+    // nesta sessão, voltando a mostrar todos os alarmes já salvos no banco.
+    workspace.currentSourceRef = '';
     loadAlarmRows({ reset: true });
   }
 

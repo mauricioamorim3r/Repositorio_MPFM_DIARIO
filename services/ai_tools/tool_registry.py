@@ -125,7 +125,7 @@ def _source_catalog_lines() -> list[str]:
         "Limites/PAM e configuração CV: use painel_operador_measurement_limits para limites aprovados, painel_operador_cv_config_snapshots para snapshots Parameters/Security por dia e painel_operador_cv_config_changes para diferenças de configuração entre dias.",
         "Apuração por dia de produção: cruzar arquivos catalogados, Fiscal/Radar, exports ANP, MPFM diário e pendências; não comparar m3 com t como delta final sem regra explícita de unidade/densidade.",
         "Acesso temporal: não há restrição automática por mês; as ferramentas consultam todos os períodos disponíveis salvo quando o usuário pedir explicitamente um período.",
-        "Ações da IA: por padrão a IA é read-only; escrita deve virar proposta em ai_action_requests, depender de aprovação humana e, se aprovada, valer somente para o item/escopo solicitado.",
+        "Ações da IA: leitura é sempre livre; escrita direta é permitida apenas via as ferramentas restritas create_or_update_deadline, create_or_update_monitoring_annotation, update_alarm_status e add_alarm_action (cada uma gera log em ai_write_audit_log); qualquer outra escrita vira proposta em ai_action_requests, depende de aprovação humana e, se aprovada, vale somente para o item/escopo solicitado. Nunca há exclusão.",
         "Integrações externas CMMS/regulatório/alocação: não há conector direto garantido; responder usando dados importados na aplicação ou informar que a integração externa ainda não está disponível.",
     ]
 
@@ -189,7 +189,7 @@ def _tool_app_overview(conn) -> list[str]:
             lines.append(f"{label}: {count:,}.".replace(",", "."))
         except Exception:
             continue
-    latest_day = _scalar(conn, "SELECT MAX(day_ref) FROM measurements_curated")
+    latest_day = _scalar(conn, "SELECT MAX(day_ref) FROM measurements_active")
     if latest_day:
         lines.append(f"Último dia com medição carregada: {latest_day}.")
     return lines
@@ -318,7 +318,7 @@ def _tool_painel_operador(conn, month: str = "") -> list[str]:
           UNION ALL
           SELECT 'mpfm_daily', day_ref, NULL, NULL,
                  CASE WHEN metric_name='MPFM corr HC (t)' THEN metric_value ELSE NULL END
-          FROM measurements_curated
+          FROM measurements_active
           WHERE row_kind='daily' AND COALESCE(is_official,1)=1
         )
         SELECT source, COUNT(*), COUNT(DISTINCT day), MIN(day), MAX(day),
@@ -405,7 +405,7 @@ def _tool_painel_operador_operational_blocks(conn, month: str = "") -> list[str]
               UNION
               SELECT reference_date AS day FROM painel_operador_anp_export_rows WHERE COALESCE(reference_date,'')<>''
               UNION
-              SELECT day_ref AS day FROM measurements_curated WHERE row_kind='daily' AND COALESCE(day_ref,'')<>''
+              SELECT day_ref AS day FROM measurements_active WHERE row_kind='daily' AND COALESCE(day_ref,'')<>''
             ),
             fiscal AS (
               SELECT comparison_date AS day, COUNT(*) AS rows_n, COUNT(DISTINCT tag) AS tags_n,
@@ -423,7 +423,7 @@ def _tool_painel_operador_operational_blocks(conn, month: str = "") -> list[str]
             mpfm AS (
               SELECT day_ref AS day, COUNT(*) AS rows_n, COUNT(DISTINCT tag) AS tags_n,
                      SUM(CASE WHEN metric_name='MPFM corr HC (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS mpfm_hc_t
-              FROM measurements_curated
+              FROM measurements_active
               WHERE row_kind='daily' AND COALESCE(is_official,1)=1
               GROUP BY day_ref
             ),
@@ -693,7 +693,7 @@ def _tool_production_summary(conn, month: str = "") -> list[str]:
     row = conn.execute(
         f"""
         SELECT COUNT(DISTINCT day_ref), COUNT(DISTINCT bank), COUNT(*)
-        FROM measurements_curated
+        FROM measurements_active
         WHERE is_official=1{period_where}
         """,
         period_params,
@@ -707,7 +707,7 @@ def _tool_production_summary(conn, month: str = "") -> list[str]:
              SUM(CASE WHEN row_kind='daily' AND (lower(metric_name) LIKE '%gas%' OR metric_name LIKE '%Gás%' OR metric_name LIKE 'MPFM corr G%') THEN metric_value ELSE 0 END) AS gas_t,
              SUM(CASE WHEN row_kind='daily' AND lower(metric_name) LIKE '%gua%' THEN metric_value ELSE 0 END) AS water_t,
              SUM(CASE WHEN row_kind='daily' AND metric_name LIKE '%HC%' THEN metric_value ELSE 0 END) AS hc_t
-        FROM measurements_curated
+        FROM measurements_active
            WHERE row_kind='daily' AND is_official=1 AND COALESCE(bank,'')<>''{period_where}
         GROUP BY bank
         ORDER BY bank
@@ -1043,8 +1043,11 @@ def _tool_import_traceability(conn, month: str = "") -> list[str]:
 
 def _tool_ai_action_capabilities(conn) -> list[str]:
     lines = ["\n[tool: ai_action_capabilities]"]
-    lines.append("Capacidade operacional atual: visualização read-only sem restrição automática de período e geração de propostas; alterações em alarmes, prazos, medições ou atividades exigem aprovação humana explícita na área do Assistente IA.")
-    lines.append("Uma aprovação autoriza somente o item, alvo e escopo descritos na proposta aprovada; qualquer outro item exige nova proposta e nova aprovação.")
+    lines.append("Capacidade operacional atual: leitura sem restrição automática de período; escrita direta permitida apenas via ferramentas restritas (create_or_update_deadline, create_or_update_monitoring_annotation, update_alarm_status, add_alarm_action), cada uma logada em ai_write_audit_log; demais alterações (cadastro/configuração, arquivos, aprovações) exigem proposta e aprovação humana explícita na área do Assistente IA.")
+    lines.append("Uma aprovação de proposta autoriza somente o item, alvo e escopo descritos nela; qualquer outro item exige nova proposta e nova aprovação. Nenhuma ferramenta de exclusão existe em nenhuma hipótese.")
+    if _table_exists(conn, "ai_write_audit_log"):
+        total_writes = _scalar(conn, "SELECT COUNT(*) FROM ai_write_audit_log")
+        lines.append(f"Escritas diretas já executadas pela IA (ai_write_audit_log): {total_writes or 0}.")
     if _table_exists(conn, "ai_action_requests"):
         rows = conn.execute(
             """
@@ -1059,6 +1062,92 @@ def _tool_ai_action_capabilities(conn) -> list[str]:
                 lines.append(f"Propostas IA status={row[0]} área={row[1]}: {row[2]}.")
         else:
             lines.append("Não há propostas de ação da IA registradas.")
+    return lines
+
+
+def _tool_metering_engineer_status(conn, question: str = "") -> list[str]:
+    """Consulta o status diário de coleta/ingestão do SGM-FM (PDFs MPFM, TXT do
+    separador e pipeline de e-mail/ZIP) chamando o endpoint de status interno
+    da própria aplicação. Janela padrão: 3 dias; aceita 'últimos N dias' no texto."""
+    lines = ["\n[tool: metering_engineer_status]"]
+    days = 3
+    match = re.search(r"últim[oa]s?\s+(\d{1,2})\s*dias?", str(question or ""), re.IGNORECASE)
+    if match:
+        try:
+            days = max(1, min(31, int(match.group(1))))
+        except Exception:
+            days = 3
+    try:
+        from services.runtime_hooks import get as _get_runtime_hook
+
+        fn = _get_runtime_hook("metering_engineer_daily_status")
+        if fn is None:
+            lines.append("Ferramenta de status diário do SGM-FM ainda não está disponível (servidor não inicializado).")
+            return lines
+        # A primeira varredura (sem cache) pode demorar por causa de pastas
+        # em rede/OneDrive; roda em thread separada com prazo curto para não
+        # travar a resposta do chat. O cálculo continua em segundo plano e
+        # fica em cache para a próxima pergunta ou para a tela dedicada.
+        import concurrent.futures
+
+        pool = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+        future = pool.submit(fn, days)
+        try:
+            data = future.result(timeout=20)
+        except concurrent.futures.TimeoutError:
+            lines.append(
+                "A varredura das pastas de rede está demorando mais que o normal (arquivos podem estar sincronizando via OneDrive/SharePoint). "
+                "Ela continua rodando em segundo plano; pergunte novamente em instantes ou consulte a tela 'Status Diário SGM-FM'."
+            )
+            return lines
+        finally:
+            pool.shutdown(wait=False)
+    except Exception as exc:
+        lines.append(f"Falha ao consultar o status diário do SGM-FM: {exc}")
+        return lines
+
+    window = data.get("days") or []
+    lines.append(f"Janela analisada: {', '.join(window) if window else f'últimos {days} dia(s)'}.")
+    summary = data.get("summary") or {}
+    lines.append(
+        f"Resumo: {summary.get('mpfm_missing', 0)} lacuna(s) MPFM sem dado nem na rede nem no banco; "
+        f"{summary.get('mpfm_pending', 0)} arquivo(s) MPFM na rede aguardando importação; "
+        f"{summary.get('sep_missing', 0)} lacuna(s) SEP; {summary.get('sep_pending', 0)} TXT(s) SEP aguardando importação; "
+        f"{summary.get('zip_pending_count', 0)} ZIP(s) de e-mail ainda não extraído(s) na pasta Zip."
+    )
+    for bank in data.get("mpfm_banks") or []:
+        issues = [d for d in bank.get("days") or [] if d.get("status") != "ok"]
+        if not issues:
+            continue
+        parts = []
+        for item in issues:
+            if item.get("status") == "error":
+                parts.append(f"{item['day']}=erro({_safe_text(item.get('error'), 60)})")
+            elif item.get("status") == "missing":
+                parts.append(f"{item['day']}=faltando(nem rede nem banco)")
+            else:
+                parts.append(f"{item['day']}=pendente(na rede, aguardando importação)")
+        lines.append(f"MPFM banco {bank.get('bank')} ({bank.get('label')}): {'; '.join(parts)}.")
+    sep = data.get("sep") or {}
+    if sep.get("error"):
+        lines.append(f"SEP: {sep['error']}")
+    for meter in sep.get("meters") or []:
+        issues = [d for d in meter.get("days") or [] if d.get("status") != "ok"]
+        if not issues:
+            continue
+        parts = [f"{item['day']}={'pendente(na rede)' if item['status']=='pending' else 'faltando'}" for item in issues]
+        lines.append(f"SEP {meter.get('label')} ({meter.get('meter_id')}): {'; '.join(parts)}.")
+    email = data.get("email_pipeline") or {}
+    lines.append(
+        f"Pasta Zip (download e-mail): {email.get('pending_zip_count', 0)} ZIP(s) parado(s) sem extrair "
+        f"em {_safe_text(email.get('zip_folder'), 100)}."
+    )
+    last_email_log = email.get("last_email_download_log") or {}
+    if last_email_log:
+        lines.append(f"Última execução do download de e-mail: {last_email_log.get('modified')} ({last_email_log.get('file')}).")
+    last_zip_log = email.get("last_zip_processing_log") or {}
+    if last_zip_log:
+        lines.append(f"Última execução do processamento de ZIPs: {last_zip_log.get('modified')} ({last_zip_log.get('file')}).")
     return lines
 
 
@@ -1214,6 +1303,10 @@ def build_tool_context(db_conn, question: str, app_context: dict[str, Any] | Non
     wants_files = _wants_any(words, {"arquivo", "arquivos", "importação", "importacao", "origem", "fonte", "hash", "run", "processamento", "rastreabilidade"})
     wants_action = _wants_any(words, {"escrever", "alterar", "atualizar", "fechar", "registrar", "ação", "acao", "permissão", "permissao", "aprovar"})
     wants_external = _wants_any(words, {"cmms", "manutenção", "manutencao", "anp", "regulatório", "regulatorio", "alocação", "alocacao", "externo", "integração", "integracao"})
+    wants_metering_status = (
+        _wants_any(words, {"sgmfm", "sgm-fm", "engenheiro", "coletar", "coleta", "coletados", "extraido", "extraído", "extraidos", "extraídos", "email", "e-mail", "emails", "e-mails", "zip", "zips", "chegou", "chegaram", "baixado", "baixados", "baixar", "faltando", "faltam", "pendente", "pendentes", "pendencia", "pendências", "status diario", "status diário"})
+        or page == "engenheiro-medicao"
+    )
     wants_overview = _wants_any(words, {"aplicacao", "aplicação", "tudo", "todos", "todas", "ver", "acessar", "acesso", "enxerga", "existe", "existem", "status", "fonte", "fontes", "guia", "mapa"})
     wants_painel_operational = _wants_any(words, {"checklist", "diario", "diário", "fechamento", "apuracao", "apuração", "limite", "limites", "pam", "faixa", "cv", "parameters", "security", "configuração", "configuracao", "mudança", "mudancas", "mudanças", "gas", "gás", "balanço", "balanco", "tank", "tanque", "offspec", "off", "spec", "fiscal-óleo", "fiscal-oleo"})
     wants_painel = (
@@ -1247,6 +1340,8 @@ def build_tool_context(db_conn, question: str, app_context: dict[str, Any] | Non
         selected_tools.append("ai_action_capabilities")
     if wants_external or wants_overview:
         selected_tools.append("external_integrations")
+    if wants_metering_status:
+        selected_tools.append("metering_engineer_status")
     if not selected_tools:
         selected_tools = ["source_catalog", "app_overview", "alarm_summary", "deadlines"]
     selected_tools = list(dict.fromkeys(selected_tools))
@@ -1255,6 +1350,7 @@ def build_tool_context(db_conn, question: str, app_context: dict[str, Any] | Non
         "=== Ferramentas internas executadas ===",
         "As informações abaixo foram consultadas diretamente no banco SQLite da aplicação, em modo somente leitura.",
         "Acesso de leitura operacional: todos os bancos, TAGs, pontos e períodos disponíveis; filtros são aplicados somente quando aparecem no pedido do usuário.",
+        "Lembrete de permissão (sempre válido): escrita direta só é permitida através das ferramentas restritas (prazos, anotações de monitoramento, status de alarme, ações de alarme), cada uma com log obrigatório em ai_write_audit_log; qualquer outra escrita vira proposta em ai_action_requests e só se aplica após aprovação humana; exclusão nunca é permitida em nenhuma hipótese.",
     ]
     lines.extend(_app_context_lines(app_context))
 
@@ -1299,6 +1395,8 @@ def build_tool_context(db_conn, question: str, app_context: dict[str, Any] | Non
             lines.extend(_tool_ai_action_capabilities(conn))
         if "external_integrations" in selected_tools:
             lines.extend(_tool_external_integrations(conn))
+        if "metering_engineer_status" in selected_tools:
+            lines.extend(_tool_metering_engineer_status(conn, question))
     finally:
         conn.close()
     return "\n".join(lines)

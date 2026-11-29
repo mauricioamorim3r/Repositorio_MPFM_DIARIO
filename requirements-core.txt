@@ -1,0 +1,13 @@
+# Local measurement ingestion and dashboard runtime. Optional AI/cloud providers
+# remain declared in requirements.txt and are not installed by the local launcher.
+fastapi>=0.110.0
+uvicorn>=0.29.0
+python-multipart>=0.0.9
+pypdf>=5.0.0,<7.0.0
+pdfplumber>=0.10.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+xlsxwriter>=3.2.0
+numpy>=1.26.0
+python-dotenv>=1.0.0
+apscheduler>=3.10.0,<4.0.0

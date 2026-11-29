@@ -31,16 +31,13 @@ CREATE TABLE IF NOT EXISTS files_imported (
     time_source TEXT,
     file_hash TEXT,
     processed_ok INTEGER DEFAULT 1,
+    publication_status TEXT DEFAULT 'legacy',
     message TEXT,
     created_at TEXT NOT NULL,
     FOREIGN KEY(run_id) REFERENCES processing_runs(id)
 );
 CREATE INDEX IF NOT EXISTS idx_files_imported_lookup
     ON files_imported(content_date, ext, file_type, meter_id);
-CREATE INDEX IF NOT EXISTS idx_files_imported_identity_ok
-    ON files_imported(identity_key, processed_ok, id);
-CREATE INDEX IF NOT EXISTS idx_files_imported_hash_ok
-    ON files_imported(file_hash, processed_ok, id);
 
 CREATE TABLE IF NOT EXISTS source_files_raw (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -108,6 +105,7 @@ CREATE TABLE IF NOT EXISTS measurements_curated (
     run_id INTEGER,
     source_file TEXT,
     source_record_id INTEGER,
+    source_file_raw_id INTEGER,
     excel_file TEXT,
     sheet_name TEXT,
     row_kind TEXT,
@@ -123,12 +121,11 @@ CREATE TABLE IF NOT EXISTS measurements_curated (
     metric_unit TEXT,
     is_official INTEGER DEFAULT 1,
     created_at TEXT NOT NULL,
-    FOREIGN KEY(run_id) REFERENCES processing_runs(id)
+    FOREIGN KEY(run_id) REFERENCES processing_runs(id),
+    FOREIGN KEY(source_file_raw_id) REFERENCES source_files_raw(id)
 );
 CREATE INDEX IF NOT EXISTS idx_measurements_curated_lookup
     ON measurements_curated(day_ref, row_kind, bank, tag, metric_name);
-CREATE INDEX IF NOT EXISTS idx_measurements_curated_source
-    ON measurements_curated(source_record_id, is_official);
 CREATE INDEX IF NOT EXISTS idx_measurements_curated_export
     ON measurements_curated(row_kind, day_ref, hour_ref, bank, tag, metric_name);
 CREATE INDEX IF NOT EXISTS idx_measurements_curated_metric_scan
@@ -487,6 +484,24 @@ CREATE TABLE IF NOT EXISTS methodology_flow_items (
 );
 CREATE INDEX IF NOT EXISTS idx_methodology_flow_items_lookup
     ON methodology_flow_items(active, run_id, item_type, status, item_key);
+-- Suporte aos agentes de monitoramento (docs/agents): eles não têm run_id de
+-- reconciliação, gravam achados com scope='agent:<codigo>' (ex. 'agent:A1')
+-- e item_key='<codigo>|<day_ref>|<banco>'. Este índice permite consultar por
+-- agente sem depender de recon_runs.
+CREATE INDEX IF NOT EXISTS idx_methodology_flow_items_scope
+    ON methodology_flow_items(active, scope, item_type, status, item_key);
+
+-- Liga/desliga cada agente de monitoramento individualmente, sem exigir
+-- reinício do servidor. Ausência de linha = agente habilitado (padrão).
+-- Só afeta o ciclo automático do agendador; execução manual via
+-- POST /api/agents/{codigo}/run-now continua funcionando mesmo pausado
+-- (útil para testar antes de reativar).
+CREATE TABLE IF NOT EXISTS agent_settings (
+    agent_code TEXT PRIMARY KEY,
+    enabled INTEGER DEFAULT 1,
+    updated_at TEXT DEFAULT '',
+    updated_by TEXT DEFAULT ''
+);
 
 CREATE TABLE IF NOT EXISTS daily_cards (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -595,6 +610,28 @@ CREATE TABLE IF NOT EXISTS ai_action_requests (
 );
 CREATE INDEX IF NOT EXISTS idx_ai_action_requests_status
     ON ai_action_requests(status, target_area, created_at);
+
+-- Auditoria de toda escrita (insert/update) feita diretamente pela IA via
+-- tool-calling. DELETE nunca é exposto como ferramenta da IA; este log é o
+-- rastro obrigatório de qualquer inserção/atualização autônoma.
+CREATE TABLE IF NOT EXISTS ai_write_audit_log (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    conversation_id INTEGER,
+    message_id INTEGER,
+    tool_name TEXT NOT NULL,
+    action TEXT NOT NULL,
+    target_table TEXT NOT NULL,
+    target_id TEXT DEFAULT '',
+    arguments_json TEXT DEFAULT '{}',
+    before_json TEXT DEFAULT '{}',
+    after_json TEXT DEFAULT '{}',
+    result_summary TEXT DEFAULT '',
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(conversation_id) REFERENCES ai_conversations(id),
+    FOREIGN KEY(message_id) REFERENCES ai_messages(id)
+);
+CREATE INDEX IF NOT EXISTS idx_ai_write_audit_log_lookup
+    ON ai_write_audit_log(target_table, target_id, created_at);
 
 CREATE TABLE IF NOT EXISTS mpfm_monitoring_daily (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1443,6 +1480,7 @@ CREATE TABLE IF NOT EXISTS pi_vision_readings (
     timestamp TEXT NOT NULL,
     day_ref TEXT NOT NULL DEFAULT '',
     value REAL,
+    value_text TEXT,
     quality TEXT DEFAULT 'Good',
     source TEXT DEFAULT 'pi_vision',
     source_file TEXT DEFAULT '',
@@ -1480,7 +1518,7 @@ import re as _re
 _TAG_SAFE_RE = _re.compile(r'^[A-Za-z0-9_\-]+$')
 
 
-def rebuild_active_view(conn, inactive_tags: list[str]) -> None:
+def rebuild_active_view(conn, inactive_tags: list[str], validity_rules: list[dict] | None = None) -> None:
     """Drop and recreate measurements_active VIEW based on current cadastro ativo flags.
 
     The view exposes all rows from measurements_curated except those whose
@@ -1494,16 +1532,46 @@ def rebuild_active_view(conn, inactive_tags: list[str]) -> None:
     # SQLite does not support parameters (?) in DDL statements, so string
     # interpolation is unavoidable here.  We mitigate injection risk by
     # whitelisting: only tags matching ^[A-Za-z0-9_\-]+$ are included.
-    safe_tags = [t for t in inactive_tags if _TAG_SAFE_RE.match(t)]
+    def sql_quote(value: str) -> str:
+        return "'" + value.replace("'", "''") + "'"
+
+    rules_by_tag: dict[str, list[dict]] = {}
+    for rule in validity_rules or []:
+        tag = str(rule.get("tag") or "")
+        if _TAG_SAFE_RE.match(tag):
+            rules_by_tag.setdefault(tag, []).append(rule)
+    temporal_tags = set(rules_by_tag)
+    safe_tags = [t for t in inactive_tags if _TAG_SAFE_RE.match(t) and t not in temporal_tags]
+    temporal_windows = []
+    for tag, rules in rules_by_tag.items():
+        windows = []
+        for rule in rules:
+            active = rule.get("active", True) is not False
+            start = str(rule.get("valid_from") or "")
+            end = str(rule.get("valid_to") or "")
+            # Legacy inactive entries without dates stay excluded. Once an end
+            # date exists, their historical measurements remain visible up to it.
+            if not active and not end:
+                continue
+            bounds = []
+            if start:
+                bounds.append(f"day_ref >= {sql_quote(start)}")
+            if end:
+                bounds.append(f"day_ref <= {sql_quote(end)}")
+            windows.append("(" + " AND ".join(bounds or ["1=1"]) + ")")
+        if windows:
+            temporal_windows.append(f"(tag = {sql_quote(tag)} AND ({' OR '.join(windows)}))")
+    view_sql = "CREATE VIEW measurements_active AS SELECT * FROM measurements_curated"
+    predicates = []
     if safe_tags:
-        placeholders = ",".join(f"'{t}'" for t in safe_tags)
-        view_sql = (
-            f"CREATE VIEW measurements_active AS "
-            f"SELECT * FROM measurements_curated "
-            f"WHERE tag NOT IN ({placeholders})"
+        predicates.append(f"tag NOT IN ({','.join(sql_quote(t) for t in safe_tags)})")
+    if temporal_tags:
+        allowed_temporal = " OR ".join(temporal_windows) or "0=1"
+        predicates.append(
+            f"(tag NOT IN ({','.join(sql_quote(t) for t in sorted(temporal_tags))}) OR {allowed_temporal})"
         )
-    else:
-        view_sql = "CREATE VIEW measurements_active AS SELECT * FROM measurements_curated"
+    if predicates:
+        view_sql += " WHERE " + " AND ".join(predicates)
     cur.execute(view_sql)
     conn.commit()
 
@@ -1536,16 +1604,13 @@ CREATE TABLE IF NOT EXISTS files_imported (
     time_source TEXT,
     file_hash TEXT,
     processed_ok INTEGER DEFAULT 1,
+    publication_status TEXT DEFAULT 'legacy',
     message TEXT,
     created_at TEXT NOT NULL,
     FOREIGN KEY(run_id) REFERENCES processing_runs(id)
 );
 CREATE INDEX IF NOT EXISTS idx_files_imported_lookup
     ON files_imported(content_date, ext, file_type, meter_id);
-CREATE INDEX IF NOT EXISTS idx_files_imported_hash
-    ON files_imported(file_hash);
-CREATE INDEX IF NOT EXISTS idx_files_imported_identity
-    ON files_imported(identity_key);
 """
         )
         cur.execute(
@@ -1553,11 +1618,11 @@ CREATE INDEX IF NOT EXISTS idx_files_imported_identity
             INSERT INTO files_imported(
                 id, run_id, filename, ext, file_type, unit_code, meter_id, location,
                 content_date, report_start, report_end, excel_month, identity_key, time_source,
-                file_hash, processed_ok, message, created_at
+                file_hash, processed_ok, publication_status, message, created_at
             )
             SELECT
                 id, run_id, filename, ext, file_type, unit_code, meter_id, location,
-                content_date, '', '', excel_month, '', '', '', processed_ok, message, created_at
+                content_date, '', '', excel_month, '', '', '', processed_ok, 'legacy', message, created_at
             FROM files_imported_legacy
             """
         )
@@ -1573,11 +1638,20 @@ CREATE INDEX IF NOT EXISTS idx_files_imported_identity
             cur.execute("ALTER TABLE files_imported ADD COLUMN identity_key TEXT")
         if "time_source" not in files_cols:
             cur.execute("ALTER TABLE files_imported ADD COLUMN time_source TEXT")
+        if "publication_status" not in files_cols:
+            cur.execute("ALTER TABLE files_imported ADD COLUMN publication_status TEXT DEFAULT 'legacy'")
+            cur.execute("UPDATE files_imported SET publication_status='legacy' WHERE publication_status IS NULL OR publication_status='' ")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_lookup ON files_imported(content_date, ext, file_type, meter_id)")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_hash ON files_imported(file_hash)")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_identity ON files_imported(identity_key)")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_hash_ok ON files_imported(file_hash, processed_ok, id)")
         cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_identity_ok ON files_imported(identity_key, processed_ok, id)")
+
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_hash ON files_imported(file_hash)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_identity ON files_imported(identity_key)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_hash_ok ON files_imported(file_hash, processed_ok, id)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_identity_ok ON files_imported(identity_key, processed_ok, id)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_publication ON files_imported(publication_status, identity_key, file_hash, id)")
 
     raw_cols = [r[1] for r in cur.execute("PRAGMA table_info(source_files_raw)").fetchall()]
     if "report_start" not in raw_cols:
@@ -1593,9 +1667,14 @@ CREATE INDEX IF NOT EXISTS idx_files_imported_identity
     cols = [r[1] for r in cur.execute("PRAGMA table_info(measurements_curated)").fetchall()]
     if "source_record_id" not in cols:
         cur.execute("ALTER TABLE measurements_curated ADD COLUMN source_record_id INTEGER")
+    if "source_file_raw_id" not in cols:
+        cur.execute("ALTER TABLE measurements_curated ADD COLUMN source_file_raw_id INTEGER")
     if "is_official" not in cols:
         cur.execute("ALTER TABLE measurements_curated ADD COLUMN is_official INTEGER DEFAULT 1")
     cur.execute("UPDATE measurements_curated SET is_official=1 WHERE is_official IS NULL")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_measurements_curated_source ON measurements_curated(source_record_id, is_official)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_files_imported_publication ON files_imported(publication_status, identity_key, file_hash, id)")
+    cur.execute("CREATE INDEX IF NOT EXISTS idx_measurements_curated_raw_source ON measurements_curated(source_file_raw_id)")
 
     try:
         cur.execute("DROP INDEX IF EXISTS idx_sep_alignments_unique_active")
@@ -1793,6 +1872,25 @@ CREATE INDEX IF NOT EXISTS idx_files_imported_identity
         );
         CREATE INDEX IF NOT EXISTS idx_ai_action_requests_status
             ON ai_action_requests(status, target_area, created_at);
+
+        CREATE TABLE IF NOT EXISTS ai_write_audit_log (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            conversation_id INTEGER,
+            message_id INTEGER,
+            tool_name TEXT NOT NULL,
+            action TEXT NOT NULL,
+            target_table TEXT NOT NULL,
+            target_id TEXT DEFAULT '',
+            arguments_json TEXT DEFAULT '{}',
+            before_json TEXT DEFAULT '{}',
+            after_json TEXT DEFAULT '{}',
+            result_summary TEXT DEFAULT '',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY(conversation_id) REFERENCES ai_conversations(id),
+            FOREIGN KEY(message_id) REFERENCES ai_messages(id)
+        );
+        CREATE INDEX IF NOT EXISTS idx_ai_write_audit_log_lookup
+            ON ai_write_audit_log(target_table, target_id, created_at);
         """
     )
 
@@ -1925,7 +2023,8 @@ CREATE INDEX IF NOT EXISTS idx_files_imported_identity
                 "DROP INDEX IF EXISTS idx_pi_vision_readings_tag_ts;\n"
                 "DROP INDEX IF EXISTS idx_pi_vision_readings_run;\n"
             )
-            # A tabela será recriada pelo SCHEMA_SQL na próxima chamada a apply_schema
+            cur.executescript(SCHEMA_SQL)
+            pi_cols = [r[1] for r in cur.execute("PRAGMA table_info(pi_vision_readings)").fetchall()]
         else:
             # Tabela tem dados, adiciona colunas individualmente
             for col, defval in [
@@ -1937,6 +2036,9 @@ CREATE INDEX IF NOT EXISTS idx_files_imported_identity
             ]:
                 if col not in pi_cols:
                     cur.execute(f"ALTER TABLE pi_vision_readings ADD COLUMN {col} TEXT DEFAULT {defval}")
+            pi_cols = [r[1] for r in cur.execute("PRAGMA table_info(pi_vision_readings)").fetchall()]
+    if pi_cols and "value_text" not in pi_cols:
+        cur.execute("ALTER TABLE pi_vision_readings ADD COLUMN value_text TEXT")
     cur.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS idx_pi_vision_readings_uq "
         "ON pi_vision_readings(tag, variable_name, channel, timestamp)"

@@ -24,7 +24,7 @@ def _get_months_available(cur) -> list[str]:
     # Single optimised query: use the index on day_ref directly, avoid substr
     # in the SELECT which prevents index-only scan on DISTINCT.
     rows = cur.execute(
-        "SELECT DISTINCT day_ref FROM measurements_curated "
+        "SELECT DISTINCT day_ref FROM measurements_active "
         "WHERE day_ref > '' ORDER BY day_ref"
     ).fetchall()
     months_curated = {r[0][:7] for r in rows if r[0] and len(r[0]) >= 7}
@@ -254,9 +254,11 @@ def list_monitoring_rows(
             MAX(CASE WHEN row_kind='daily' AND metric_name='PVT vol Óleo (m³)' THEN metric_value END) AS oil_sm3,
             MAX(CASE WHEN row_kind='daily' AND metric_name='PVT vol Gás (Sm³)' THEN metric_value END) AS gas_sm3,
             MAX(CASE WHEN row_kind='daily' AND metric_name='PVT vol Água (m³)' THEN metric_value END) AS water_sm3,
-            MAX(CASE WHEN row_kind='daily' AND metric_name='PVT mass Óleo (t)' THEN metric_value END) AS oil_t,
-            MAX(CASE WHEN row_kind='daily' AND metric_name='PVT mass Gás (t)' THEN metric_value END) AS gas_t,
-            MAX(CASE WHEN row_kind='daily' AND metric_name='PVT mass Água (t)' THEN metric_value END) AS water_t,
+            MAX(CASE WHEN row_kind='daily' AND metric_name='MPFM corr Óleo (t)' THEN metric_value END) AS oil_t,
+            MAX(CASE WHEN row_kind='daily' AND metric_name='MPFM corr Gás (t)' THEN metric_value END) AS gas_t,
+            MAX(CASE WHEN row_kind='daily' AND metric_name='MPFM corr Água (t)' THEN metric_value END) AS water_t,
+            MAX(CASE WHEN row_kind='daily' AND metric_name='MPFM corr HC (t)' THEN metric_value END) AS hc_t,
+            MAX(CASE WHEN row_kind='daily' AND metric_name='MPFM corr Total (t)' THEN metric_value END) AS total_t,
             COALESCE(
                 MAX(CASE WHEN row_kind='daily' AND metric_name='Pressão (barg)' THEN metric_value END),
                 AVG(CASE WHEN row_kind='hourly' AND metric_name='Pressão (barg)' THEN metric_value END)
@@ -335,8 +337,12 @@ def list_monitoring_rows(
         oil_t = row["oil_t"]
         gas_t = row["gas_t"]
         water_t = row["water_t"]
-        hc_t = None if oil_t is None and gas_t is None else (oil_t or 0) + (gas_t or 0)
-        total_t = None if hc_t is None and water_t is None else (hc_t or 0) + (water_t or 0)
+        hc_t = row["hc_t"]
+        if hc_t is None and (oil_t is not None or gas_t is not None):
+            hc_t = (oil_t or 0) + (gas_t or 0)
+        total_t = row["total_t"]
+        if total_t is None and (hc_t is not None or water_t is not None):
+            total_t = (hc_t or 0) + (water_t or 0)
         source_mode = "Medição"
         if note:
             source_mode = "Medição + anotação"

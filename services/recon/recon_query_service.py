@@ -13,7 +13,15 @@ def _metric(block: dict, *names):
     return None
 
 
+def _mpfm_hour_from_sep_hour(hour_ref):
+    """Map SEP's end-of-period labels 1..24 to MPFM period starts 1..23,0."""
+    hour = int(hour_ref)
+    return 0 if hour == 24 else hour
+
+
 def build_sep_horas_full(recon_repo, has_sep_alignment, bank: str, day_ref: str, analytical_snapshot: dict | None = None) -> list:
+    if not has_sep_alignment(bank, day_ref):
+        return []
     rows = recon_repo.list_sep_detail_hour_rows(day_ref)
     analytical_snapshot = analytical_snapshot or {}
     bsw_user_pct = analytical_snapshot.get("bsw_pct")
@@ -24,7 +32,7 @@ def build_sep_horas_full(recon_repo, has_sep_alignment, bank: str, day_ref: str,
         for hour_ref, tag, metric, value in legacy_rows:
             if hour_ref is None:
                 continue
-            hora_data[hour_ref][tag][metric] = value
+            hora_data[_mpfm_hour_from_sep_hour(hour_ref)][tag][metric] = value
         result = []
         for hour in sorted(hora_data.keys()):
             tags = hora_data[hour]
@@ -53,7 +61,7 @@ def build_sep_horas_full(recon_repo, has_sep_alignment, bank: str, day_ref: str,
     for row_kind, hour_ref, tag, metric, value in rows:
         if hour_ref is None:
             continue
-        hour = hour_ref
+        hour = _mpfm_hour_from_sep_hour(hour_ref)
         hora_data[hour][row_kind][tag][metric] = value
 
     result = []

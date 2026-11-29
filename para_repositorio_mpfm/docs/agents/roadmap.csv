@@ -1,0 +1,4 @@
+﻿Fase,Agentes,Racional
+Fase 1 - Fundação,"A1, A2, C1, C5, F1","Maior retorno, menor risco. Resolve os gaps já vividos: arquivo não chegou, dia não fechou, poço sem cadastro ANP, prazo perdido, ""existe gap?"""
+Fase 2 - Qualidade e Regulatório Amplo,"A3, B1, B2, B3, C2, C3, C4, D1","Adiciona envelope de medição, CV, cartas ANP, relatórios periódicos e reconciliação MPFM x SEP."
+Fase 3 - Operação Fina e Distribuição,"D2, D3, E1, E2, F2, F3, F0","Fecha o ciclo com balanço de tanque/gás, alarmes, checklist, backup e orquestração/distribuição automática."

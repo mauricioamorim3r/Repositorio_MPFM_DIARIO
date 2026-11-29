@@ -1,0 +1,5 @@
+﻿Pergunta regulatória central,Agentes responsáveis,Como fecha o gap
+Todo poço elegível está gerando o dado que a ANP espera (XML 042 tipo M)?,C1 + F1,C1 identifica candidato e cadastro faltante; F1 prova o gap se ninguém agir.
+"Toda obrigação de prazo (carta ANP, calibração, relatório) está sendo cumprida?","C5, alimentado por B3/C2/C4",C5 centraliza numa única agenda priorizada por risco e responsável.
+"Se algo falhar, existe um único lugar que avisa antes de virar não conformidade?",F1 + F0,F1 cruza todos os agentes; F0 consolida e escala exceções críticas no digest diário.
+Caso real validado nesta sessão,"PE_EO105 sem cadastro ANP por meses, produzindo normalmente","Com C1 + F1 ativos, o gap apareceria no primeiro dia, não meses depois."

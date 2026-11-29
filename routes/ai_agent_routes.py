@@ -10,7 +10,6 @@ Agentes de IA especializados para o MPFM App.
 from __future__ import annotations
 
 import logging
-import sqlite3
 from datetime import datetime, timedelta
 from typing import Any, Optional
 
@@ -31,9 +30,9 @@ router = APIRouter(prefix="/api/ai/agent", tags=["ai-agent"])
 
 def _ai_db_conn():
     import app_config
-    conn = sqlite3.connect(str(app_config.DB_PATH))
-    conn.row_factory = sqlite3.Row
-    return conn
+    from services.db_scope import open_db_connection
+
+    return open_db_connection(app_config.DB_PATH)
 
 
 def _now() -> str:
@@ -117,7 +116,7 @@ class AlarmAgentRequest(BaseModel):
     severity: Optional[str] = Field(None, description="Filtrar por severity_code")
     priority: Optional[str] = Field(None, description="Filtrar por priority_code")
     limit: int = Field(150, ge=1, le=500)
-    provider: Optional[str] = Field("kimi", description="Provider de IA")
+    provider: Optional[str] = Field("gemini", description="Provider de IA")
     model: Optional[str] = Field(None, description="Modelo específico")
 
 
@@ -199,8 +198,8 @@ async def ai_agent_alarms(req: AlarmAgentRequest):
     if not rows:
         return {
             "content": f"Não há alarmes FCS320 no período **{date_from}** a **{date_to}**.",
-            "provider": req.provider or "kimi",
-            "model": req.model or "moonshot-v1-8k",
+            "provider": req.provider or "gemini",
+            "model": req.model or "gemini-flash-lite-latest",
             "input_tokens": 0,
             "output_tokens": 0,
             "conversation_id": None,
@@ -256,7 +255,7 @@ Forneça:
     result = await _call_ai_agent(
         system=system,
         user=user_prompt,
-        provider=req.provider or "kimi",
+        provider=req.provider or "gemini",
         model=req.model,
         conversation_title=f"Análise alarmes {date_from} a {date_to}",
         source_page="alertas",
@@ -272,7 +271,7 @@ Forneça:
 
 class ClosingAgentRequest(BaseModel):
     date: Optional[str] = Field(None, description="Dia de referência (YYYY-MM-DD); padrão = ontem")
-    provider: Optional[str] = Field("kimi", description="Provider de IA")
+    provider: Optional[str] = Field("gemini", description="Provider de IA")
     model: Optional[str] = Field(None, description="Modelo específico")
 
 
@@ -291,7 +290,7 @@ async def ai_agent_fechamento(req: ClosingAgentRequest):
         mpfm_rows = conn.execute(
             """
             SELECT bank, tag, instrument, metric_name, metric_value
-            FROM measurements_curated
+            FROM measurements_active
             WHERE day_ref = ? AND row_kind = 'daily' AND is_official = 1
             ORDER BY bank, tag, metric_name
             """,
@@ -304,7 +303,7 @@ async def ai_agent_fechamento(req: ClosingAgentRequest):
             SELECT sa.bank, sa.mpfm_tag, sa.sep_tag, sa.sep_meter_id,
                    m.metric_name, m.metric_value
             FROM sep_alignments sa
-            LEFT JOIN measurements_curated m
+            LEFT JOIN measurements_active m
               ON m.day_ref = sa.production_date
              AND m.tag = sa.sep_tag
              AND m.row_kind = 'daily'
@@ -371,7 +370,7 @@ async def ai_agent_fechamento(req: ClosingAgentRequest):
         hour_rows = conn.execute(
             """
             SELECT hour_ref, COUNT(DISTINCT bank) AS banks, COUNT(*) AS points
-            FROM measurements_curated
+            FROM measurements_active
             WHERE day_ref = ? AND row_kind = 'hourly'
             GROUP BY hour_ref
             ORDER BY hour_ref
@@ -484,7 +483,7 @@ async def ai_agent_fechamento(req: ClosingAgentRequest):
     result = await _call_ai_agent(
         system=system,
         user=user_prompt,
-        provider=req.provider or "kimi",
+        provider=req.provider or "gemini",
         model=req.model,
         conversation_title=f"Fechamento {day}",
         source_page="painel-operador",

@@ -11,8 +11,8 @@ class SepRepository:
         conn = self._db_conn()
         cur = conn.cursor()
         value = (
-            cur.execute("SELECT MAX(day_ref) FROM measurements_curated WHERE row_kind='sep'").fetchone()[0]
-            or cur.execute("SELECT MAX(day_ref) FROM measurements_curated").fetchone()[0]
+            cur.execute("SELECT MAX(day_ref) FROM measurements_active WHERE row_kind='sep'").fetchone()[0]
+            or cur.execute("SELECT MAX(day_ref) FROM measurements_active").fetchone()[0]
             or ""
         )
         conn.close()
@@ -23,7 +23,7 @@ class SepRepository:
         cur = conn.cursor()
         sql = """
             SELECT id, day_ref, hour_ref, bank, tag, metric_name, metric_value, metric_unit, source_file, source_record_id, COALESCE(is_official,1) AS is_official, created_at
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind='sep' AND COALESCE(is_official,1)=1 AND day_ref BETWEEN ? AND ?
         """
         params = [date_from, date_to]
@@ -117,7 +117,7 @@ class SepRepository:
         rows = cur.execute(
             """
             SELECT row_kind, hour_ref, metric_name, metric_value
-            FROM measurements_curated
+            FROM measurements_active
             WHERE day_ref=?
               AND bank='SEP'
               AND row_kind IN ('sep_oleo_detail','sep_gas_detail','sep_agua_detail')
@@ -231,7 +231,7 @@ class SepRepository:
         conn = self._db_conn()
         cur = conn.cursor()
         value = cur.execute(
-            "SELECT MAX(day_ref) FROM measurements_curated WHERE row_kind=? AND COALESCE(is_official,1)=1",
+            "SELECT MAX(day_ref) FROM measurements_active WHERE row_kind=? AND COALESCE(is_official,1)=1",
             (row_kind,),
         ).fetchone()[0] or ""
         conn.close()
@@ -243,7 +243,7 @@ class SepRepository:
         rows = [
             dict(row)
             for row in cur.execute(
-                "SELECT day_ref, hour_ref, tag, instrument, metric_name, metric_value, source_file FROM measurements_curated WHERE row_kind=? AND COALESCE(is_official,1)=1 AND day_ref BETWEEN ? AND ? ORDER BY day_ref DESC, COALESCE(hour_ref,-1), tag, metric_name",
+                "SELECT day_ref, hour_ref, tag, instrument, metric_name, metric_value, source_file FROM measurements_active WHERE row_kind=? AND COALESCE(is_official,1)=1 AND day_ref BETWEEN ? AND ? ORDER BY day_ref DESC, COALESCE(hour_ref,-1), tag, metric_name",
                 (row_kind, date_from, date_to),
             ).fetchall()
         ]

@@ -1,0 +1,32 @@
+:root {
+  --nk-space-0: 0px;
+  --nk-space-1: 2px;
+  --nk-space-2: 4px;
+  --nk-space-3: 8px;
+  --nk-space-4: 12px;
+  --nk-space-5: 16px;
+  --nk-space-6: 20px;
+  --nk-space-7: 24px;
+  --nk-space-8: 32px;
+  --nk-space-9: 40px;
+  --nk-space-10: 48px;
+  --nk-space-11: 64px;
+  --nk-space-12: 80px;
+
+  --nk-radius-none: 0px;
+  --nk-radius-xs: 2px;
+  --nk-radius-sm: 3px;
+  --nk-radius-md: 4px;
+  --nk-radius-lg: 8px;
+  --nk-radius-pill: 999px;
+
+  --nk-control-height-sm: 28px;
+  --nk-control-height-md: 36px;
+  --nk-control-height-lg: 44px;
+
+  --nk-border-width: 1px;
+  --nk-border-width-strong: 2px;
+
+  --nk-container-max: 1320px;
+  --nk-grid-gutter: var(--nk-space-6);
+}

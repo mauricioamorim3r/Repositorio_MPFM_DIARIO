@@ -4,7 +4,7 @@
 """
 DPB FPSO Bacalhau - Download automático de ZIPs por e-mail.
 
-Critérios:
+Critérios (regra oficial MODEC):
 - Conta: mauam@equinor.com
 - Remetente: MeteringTech.BAC@modec.com
 - Assunto deve conter: Metering Daily Reports
@@ -13,6 +13,21 @@ Critérios:
 - Nome do anexo deve conter:
     1) configuration-
     2) FPSO-Bacalhau_Daily
+
+Critérios (regra fallback SharePoint/Power Automate):
+- Remetente: a própria conta (mauam@equinor.com, ou DPB_SHAREPOINT_FALLBACK_SENDER)
+- Assunto deve conter o marcador: [DPB-SHAREPOINT-SYNC]
+- Usada quando um arquivo já existe no SharePoint mas não sincronizou para o
+  OneDrive local; um fluxo do Power Automate monitora a pasta do SharePoint e
+  reenvia o arquivo por e-mail com esse marcador, contornando a sincronização.
+
+Critérios (regra Multiphase Reports — PDFs do MPFM):
+- Assunto deve conter: Multiphase Reports
+- E-mail deve ter anexo
+- Anexo deve ser .zip (sem exigência de nome específico, já que o padrão de
+  nomenclatura desses ZIPs pode variar)
+- Sem remetente obrigatório por padrão (qualquer remetente é aceito); pode
+  ser restringido via DPB_MPFM_REQUIRED_SENDER se necessário no futuro.
 
 Após baixar os ZIPs, opcionalmente executa o script principal:
 dpb_bacalhau_ultimo_zip.py
@@ -37,13 +52,34 @@ import win32com.client
 # CONFIGURAÇÕES
 # =============================================================================
 
-WORKSPACE_ROOT = Path(os.environ.get("DPB_WORKSPACE_ROOT", Path(__file__).resolve().parent.parent)).expanduser()
+WORKSPACE_ROOT = Path(__file__).resolve().parent.parent
 
-MAILBOX = os.environ.get("DPB_MAILBOX", "").strip()
+MAILBOX = "mauam@equinor.com"
 
-REQUIRED_SENDER = os.environ.get("DPB_REQUIRED_SENDER", "meteringtech.bac@modec.com").strip().lower()
+REQUIRED_SENDER = "meteringtech.bac@modec.com"
 
 REQUIRED_SUBJECT_TEXT = "Metering Daily Reports"
+
+# ------------------------------------------------------------------------------
+# Regra alternativa (fallback): arquivos presos no SharePoint que não
+# sincronizaram para o OneDrive local. Um fluxo do Power Automate monitora a
+# pasta do SharePoint e, ao detectar um arquivo novo, envia um e-mail para a
+# própria caixa do usuário (mauam@equinor.com) com o arquivo anexado e o
+# assunto marcado com FALLBACK_SUBJECT_TAG. Isso contorna o atraso/falha de
+# sincronização do OneDrive sem depender de login automatizado no SharePoint
+# (bloqueado pela política de Conditional Access da Equinor).
+FALLBACK_SENDER = os.environ.get("DPB_SHAREPOINT_FALLBACK_SENDER", MAILBOX).strip().lower()
+
+FALLBACK_SUBJECT_TAG = "[DPB-SHAREPOINT-SYNC]"
+
+# ------------------------------------------------------------------------------
+# Regra Multiphase Reports: e-mails com os PDFs do MPFM (relatórios enviados
+# com esse assunto, normalmente em um ZIP anexado). Diferente da regra oficial
+# MODEC acima, aqui não há remetente obrigatório por padrão — confirmado com
+# o usuário que o remetente pode variar. Ajustável via variáveis de ambiente
+# sem precisar alterar o código.
+MPFM_REQUIRED_SUBJECT_TEXT = os.environ.get("DPB_MPFM_REQUIRED_SUBJECT_TEXT", "Multiphase Reports").strip()
+MPFM_REQUIRED_SENDER = os.environ.get("DPB_MPFM_REQUIRED_SENDER", "").strip().lower()
 
 ZIP_NAME_PATTERNS = [
     "configuration-",
@@ -65,36 +101,45 @@ LOG_FILE = ZIP_DESTINATION_FOLDER / f"DPB_Email_Download_Log_{datetime.now().str
 LOOKBACK_DAYS = 3
 
 # Executar o script principal após baixar os ZIPs?
-RUN_MAIN_DPB_SCRIPT = os.environ.get("DPB_EMAIL_RUN_MAIN", "1").strip().lower() not in {"0", "false", "no", "n", "nao", "não"}
+RUN_MAIN_DPB_SCRIPT = True
 
-MAIN_DPB_SCRIPT = Path(__file__).with_name("dpb_bacalhau_todos_zips.py")
+MAIN_DPB_SCRIPT = Path(__file__).with_name("dpb_bacalhau_ultimo_zip.py")
 
-# Pasta destino para descompactação dos Daily Reports
-DAILY_REPORTS_DESTINATION = Path(os.environ.get("DPB_DAILY_REPORTS_DESTINATION", str(WORKSPACE_ROOT / "Daily Reports")))
+# Pasta destino para descompactação dos Daily Reports.
+# Usa a pasta pessoal do usuário atual (Path.home()) em vez de um caminho fixo
+# de um único usuário, para que a automação funcione em qualquer computador.
+# Pode ser sobrescrito com a variável de ambiente DPB_DAILY_REPORTS_DIR caso o
+# nome da pasta sincronizada do OneDrive seja diferente.
+DAILY_REPORTS_DESTINATION = Path(
+    os.environ.get(
+        "DPB_DAILY_REPORTS_DIR",
+        str(
+            Path.home()
+            / "OneDrive - Equinor"
+            / "DPB FPSO Bacalhau - Metering - 01 FPSO Bacalhau - Metering Management"
+            / "03 REPORTS"
+            / "00 - Daily Reports"
+        ),
+    )
+).expanduser()
 
 # Descompactar automaticamente os ZIPs de Daily Reports?
 AUTO_EXTRACT_DAILY_REPORTS = True
 
-# Pasta destino para descompactação dos FCVs Updated
-FCVS_DESTINATION = Path(os.environ.get("DPB_FCVS_DESTINATION", str(WORKSPACE_ROOT / "FCVs Updated")))
-
-
-def safe_extract_zip(zip_ref: zipfile.ZipFile, destination: Path) -> None:
-    """Bloqueia caminhos absolutos/ZipSlip antes da extração."""
-    destination.mkdir(parents=True, exist_ok=True)
-    root = destination.resolve()
-    members = zip_ref.infolist()
-    max_files = int(os.environ.get("DPB_ZIP_MAX_FILES", "20000"))
-    max_bytes = int(os.environ.get("DPB_ZIP_MAX_UNCOMPRESSED_BYTES", str(5 * 1024**3)))
-    if len(members) > max_files or sum(item.file_size for item in members) > max_bytes:
-        raise RuntimeError("ZIP excede os limites seguros configurados.")
-    for member in members:
-        target = (destination / member.filename).resolve()
-        try:
-            target.relative_to(root)
-        except ValueError as exc:
-            raise RuntimeError(f"Entrada suspeita no ZIP: {member.filename}") from exc
-    zip_ref.extractall(destination)
+# Pasta destino para descompactação dos FCVs Updated.
+# Pode ser sobrescrito com a variável de ambiente DPB_FCVS_DIR.
+FCVS_DESTINATION = Path(
+    os.environ.get(
+        "DPB_FCVS_DIR",
+        str(
+            Path.home()
+            / "OneDrive - Equinor"
+            / "DPB FPSO Bacalhau - Metering - 01 FPSO Bacalhau - Metering Management"
+            / "03 REPORTS"
+            / "FCVs Updated"
+        ),
+    )
+).expanduser()
 
 # Descompactar automaticamente os ZIPs de FCVs Updated?
 AUTO_EXTRACT_FCVS = True
@@ -127,6 +172,12 @@ def setup_logger() -> logging.Logger:
     fh.setFormatter(fmt)
     logger.addHandler(fh)
 
+    # Evita UnicodeEncodeError no console do Windows (cp1252) quando o log
+    # contém caracteres como "✓" que não existem nessa codificação.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, ValueError):
+        pass
     ch = logging.StreamHandler(sys.stdout)
     ch.setFormatter(fmt)
     logger.addHandler(ch)
@@ -169,13 +220,37 @@ def normalize_email(value: str) -> str:
     return value.strip().lower()
 
 
-def attachment_name_is_valid(filename: str) -> bool:
+def attachment_name_is_valid(filename: str, require_pattern: bool = True) -> bool:
+    """Valida um anexo. Quando `require_pattern` é True (regras oficial MODEC
+    e fallback SharePoint), o nome deve conter um dos ZIP_NAME_PATTERNS. Para
+    a regra Multiphase Reports (`require_pattern=False`), qualquer anexo .zip
+    é aceito, pois o nome de arquivo desses relatórios não segue um padrão
+    fixo conhecido."""
     name = filename or ""
 
     if not name.lower().endswith(".zip"):
         return False
 
+    if not require_pattern:
+        return True
+
     return any(pattern.lower() in name.lower() for pattern in ZIP_NAME_PATTERNS)
+
+
+def email_eligibility_rule(subject: str, sender_email: str) -> str:
+    """Retorna qual regra de elegibilidade o e-mail atende ('modec_official',
+    'sharepoint_fallback', 'mpfm_multiphase_reports') ou '' se nenhuma regra
+    bater."""
+    subject_lower = (subject or "").lower()
+    if REQUIRED_SUBJECT_TEXT.lower() in subject_lower and sender_email == REQUIRED_SENDER:
+        return "modec_official"
+    if FALLBACK_SUBJECT_TAG.lower() in subject_lower and sender_email == FALLBACK_SENDER:
+        return "sharepoint_fallback"
+    if MPFM_REQUIRED_SUBJECT_TEXT.lower() in subject_lower and (
+        not MPFM_REQUIRED_SENDER or sender_email == MPFM_REQUIRED_SENDER
+    ):
+        return "mpfm_multiphase_reports"
+    return ""
 
 
 def safe_filename(filename: str) -> str:
@@ -256,6 +331,11 @@ def message_identity(message, attachment_filename: str) -> str:
 # =============================================================================
 
 def get_inbox_folder(logger: logging.Logger):
+    # Usa o Outlook clássico (COM) já aberto/configurado na sessão do usuário
+    # que executa o script — não seleciona a conta MAILBOX explicitamente.
+    # Por isso a máquina precisa ter o Outlook clássico instalado e com o
+    # perfil de e-mail correto (mauam@equinor.com) configurado como padrão;
+    # caso contrário o Dispatch("Outlook.Application") falha com com_error.
     outlook = win32com.client.Dispatch("Outlook.Application")
     namespace = outlook.GetNamespace("MAPI")
 
@@ -280,8 +360,14 @@ def download_matching_attachments(logger: logging.Logger) -> list[Path]:
     since = datetime.now() - timedelta(days=LOOKBACK_DAYS)
 
     logger.info("Procurando e-mails recebidos desde: %s", since.strftime("%Y-%m-%d %H:%M:%S"))
-    logger.info("Remetente obrigatório: %s", REQUIRED_SENDER)
-    logger.info("Texto obrigatório no assunto: %s", REQUIRED_SUBJECT_TEXT)
+    logger.info("Remetente obrigatório (oficial MODEC): %s", REQUIRED_SENDER)
+    logger.info("Texto obrigatório no assunto (oficial MODEC): %s", REQUIRED_SUBJECT_TEXT)
+    logger.info("Remetente aceito (fallback SharePoint/Power Automate): %s", FALLBACK_SENDER)
+    logger.info("Marcador de assunto (fallback SharePoint/Power Automate): %s", FALLBACK_SUBJECT_TAG)
+    logger.info(
+        "Texto obrigatório no assunto (Multiphase Reports / PDFs MPFM): %s | remetente=%s",
+        MPFM_REQUIRED_SUBJECT_TEXT, MPFM_REQUIRED_SENDER or "(qualquer)",
+    )
     logger.info("Pasta destino de ZIPs: %s", ZIP_DESTINATION_FOLDER)
 
     checked = 0
@@ -305,14 +391,12 @@ def download_matching_attachments(logger: logging.Logger) -> list[Path]:
         except Exception:
             subject = ""
 
-        if REQUIRED_SUBJECT_TEXT.lower() not in subject.lower():
-            continue
-
         sender_email = get_sender_smtp_address(message)
+        eligibility_rule = email_eligibility_rule(subject, sender_email)
 
-        if sender_email != REQUIRED_SENDER:
+        if not eligibility_rule:
             logger.info(
-                "E-mail ignorado por remetente diferente. Remetente=%s | Assunto=%s",
+                "E-mail ignorado por não atender remetente/assunto de nenhuma regra. Remetente=%s | Assunto=%s",
                 sender_email,
                 subject,
             )
@@ -333,7 +417,8 @@ def download_matching_attachments(logger: logging.Logger) -> list[Path]:
         matched_messages += 1
 
         logger.info(
-            "E-mail elegível encontrado. Recebido=%s | Remetente=%s | Assunto=%s | Anexos=%s",
+            "E-mail elegível encontrado (regra=%s). Recebido=%s | Remetente=%s | Assunto=%s | Anexos=%s",
+            eligibility_rule,
             received_time.strftime("%Y-%m-%d %H:%M:%S"),
             sender_email,
             subject,
@@ -344,7 +429,9 @@ def download_matching_attachments(logger: logging.Logger) -> list[Path]:
             attachment = message.Attachments.Item(i)
             original_filename = attachment.FileName
 
-            if not attachment_name_is_valid(original_filename):
+            if not attachment_name_is_valid(
+                original_filename, require_pattern=(eligibility_rule != "mpfm_multiphase_reports")
+            ):
                 logger.info(
                     "Anexo ignorado por não atender critérios de nome/formato: %s",
                     original_filename,
@@ -372,11 +459,12 @@ def download_matching_attachments(logger: logging.Logger) -> list[Path]:
                 "subject": subject,
                 "attachment_name": original_filename,
                 "saved_path": str(destination),
+                "source_rule": eligibility_rule,
             }
 
             downloaded_files.append(destination)
 
-            logger.info("ZIP salvo com sucesso: %s", destination)
+            logger.info("ZIP salvo com sucesso (regra=%s): %s", eligibility_rule, destination)
 
     save_processed_db(processed)
 
@@ -556,7 +644,7 @@ def extract_daily_reports(downloaded_files: list[Path], logger: logging.Logger) 
 
             # Descompactar
             with zipfile.ZipFile(zip_file, "r") as zip_ref:
-                safe_extract_zip(zip_ref, destination)
+                zip_ref.extractall(destination)
 
             logger.info("ZIP descompactado com sucesso: %s", zip_file.name)
 
@@ -801,7 +889,7 @@ def extract_fcvs_updated(downloaded_files: list[Path], logger: logging.Logger) -
 
             # Descompactar
             with zipfile.ZipFile(zip_file, "r") as zip_ref:
-                safe_extract_zip(zip_ref, destination)
+                zip_ref.extractall(destination)
 
             logger.info("ZIP descompactado com sucesso: %s", zip_file.name)
             logger.info("Data extraída: %s/%s/%s", day, month, year)
@@ -1015,7 +1103,6 @@ def run_main_script(logger: logging.Logger) -> int:
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=max(60, int(os.environ.get("DPB_SUBPROCESS_TIMEOUT_SECONDS", "900"))),
     )
 
     if result.stdout:
@@ -1098,16 +1185,15 @@ def main() -> int:
                 if extract_result != 0:
                     logger.warning("Descompactação de FCVs Updated concluída com erros.")
 
-            # Executar script principal de processamento antes de mover os ZIPs.
-            # Assim o organizador ainda encontra os anexos na pasta Zip.
-            if RUN_MAIN_DPB_SCRIPT:
-                dpb_script_result = run_main_script(logger)
-
             # Mover arquivos processados para pasta de registros
             if AUTO_MOVE_PROCESSED and all_processed_files:
                 move_result = move_processed_files(all_processed_files, logger)
                 if move_result != 0:
                     logger.warning("Movimentação de arquivos concluída com erros.")
+
+            # Executar script principal de processamento
+            if RUN_MAIN_DPB_SCRIPT:
+                dpb_script_result = run_main_script(logger)
         else:
             logger.info("Nenhum ZIP novo baixado nesta execução.")
 

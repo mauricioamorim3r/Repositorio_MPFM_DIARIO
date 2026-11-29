@@ -4,6 +4,13 @@ function uploadEscape(value) {
   return String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
+// Popula o histórico selecionável dos campos de caminho de pasta desta página
+// (o histórico em si é carregado em state.prefs por loadPrefs(), em app.shared.js).
+if (typeof renderRecentFolderPathOptions === 'function') {
+  renderRecentFolderPathOptions('folderPath');
+  renderRecentFolderPathOptions('sepFolderRoot');
+}
+
 // Helper para traduzir mensagens com substituição de placeholders
 function t(key, replacements = {}) {
   if (typeof window.i18n === 'undefined' || typeof window.i18n.t !== 'function') {
@@ -558,6 +565,7 @@ document.getElementById('processFolderBtn').onclick = async () => {
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({folder}),
     });
+    if (typeof rememberRecentFolderPath === 'function') await rememberRecentFolderPath('folderPath', folder);
     const dups = chk.duplicates || [];
     if (!dups.length) {
       await startFolderProcessing(folder, null);
@@ -730,6 +738,7 @@ document.getElementById('sepPreviewBtn')?.addEventListener('click', async () => 
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify(payload),
     });
+    if (typeof rememberRecentFolderPath === 'function') await rememberRecentFolderPath('sepFolderRoot', payload.folder);
     state.sepFolderPreview = res.preview || null;
     renderSepFolderPreview(state.sepFolderPreview);
   } catch (error) {
@@ -761,6 +770,7 @@ document.getElementById('sepImportBtn')?.addEventListener('click', async () => {
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify(payload),
     });
+    if (typeof rememberRecentFolderPath === 'function') await rememberRecentFolderPath('sepFolderRoot', payload.folder);
     document.getElementById('processLog').textContent = (res.log || []).join('\n') || 'Importação SEP concluída.';
     state.sepFolderPreview = res.preview || null;
     renderSepFolderPreview(state.sepFolderPreview);

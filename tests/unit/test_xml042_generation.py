@@ -87,6 +87,7 @@ def test_xml042_candidates_prefer_pvt_volume_at_20c():
         )
         """
     )
+    conn.execute("CREATE VIEW measurements_active AS SELECT * FROM measurements_curated")
     base = {
         "day_ref": "2026-08-27",
         "bank": "B10",

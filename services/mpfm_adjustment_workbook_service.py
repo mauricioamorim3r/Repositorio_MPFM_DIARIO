@@ -346,7 +346,7 @@ def _current_value(conn, row_kind: str, day_ref: str, hour_ref: int | None, bank
         params = [row_kind, day_ref, hour_ref, bank, tag, metric_name]
     sql = f"""
         SELECT id, metric_value
-        FROM measurements_curated
+        FROM measurements_active
         WHERE row_kind=? AND day_ref=? AND {hour_filter}
           AND COALESCE(bank,'')=? AND COALESCE(tag,'')=? AND metric_name=?
           AND COALESCE(is_official,1)=1

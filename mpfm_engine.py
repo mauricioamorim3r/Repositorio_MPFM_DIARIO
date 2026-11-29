@@ -14,7 +14,7 @@ from pypdf import PdfReader
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-PARSER_VERSION = "2026.09.01.1"
+PARSER_VERSION = "2026.09.15.1"
 
 # ── Formatação BR ─────────────────────────────────────────────────────────────
 _DATE_PAT     = re.compile(r'^\d{4}-\d{2}-\d{2}$')
@@ -205,10 +205,17 @@ def parse_pdf(pdf_path, report_type='daily'):
     unit_type  = 'Subsea' if 'Subsea' in text[:300] else 'Topside'
 
     if report_type == 'daily':
-        dm = re.search(r'Daily Report from\s+([\d.]+)\s+[\d:]+\s+to\s+([\d.]+)', text)
+        dm = re.search(
+            r'Daily Report from\s+([\d.]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)\s+'
+            r'to\s+([\d.]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)',
+            text,
+            re.IGNORECASE,
+        )
         date_from = dm.group(1).replace('.', '-') if dm else None
-        date_to   = dm.group(2).replace('.', '-') if dm else None
-        hour = None; dt_from = dt_to = None
+        date_to   = dm.group(3).replace('.', '-') if dm else None
+        dt_from   = f"{date_from} {dm.group(2)}" if dm else None
+        dt_to     = f"{date_to} {dm.group(4)}" if dm else None
+        hour = None
     else:
         hm = re.search(r'Hourly Report from\s+([\d.]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)\s+to\s+([\d.]+)\s+(\d{1,2}:\d{2}(?::\d{2})?)', text)
         dt_from   = f"{hm.group(1).replace('.', '-')} {hm.group(2)}" if hm else None

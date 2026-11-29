@@ -9,7 +9,9 @@ from services.monthly_reports import (
     DEFAULT_MONTHLY_REPORT_GROUPS,
     build_monthly_report_payload,
     render_monthly_report_html,
+    resolve_report_period,
 )
+from services.monthly_reports.monthly_reports_pi_service import prepare_pi_collection
 
 
 def register_monthly_reports_routes(app, ctx: dict) -> None:
@@ -92,6 +94,14 @@ def register_monthly_reports_routes(app, ctx: dict) -> None:
             {
                 "summary": payload.get("summary") or {},
                 "meta": payload.get("meta") or {},
+                "envelope": {
+                    "error": (payload.get("envelope") or {}).get("error") or "",
+                    "pi_days": (payload.get("envelope") or {}).get("pi_days", 0),
+                    "points": [
+                        {k: p.get(k) for k in ("tag", "role", "days_with_data", "days_out_of_range", "days_incomplete", "days_pi_collected")}
+                        for p in (payload.get("envelope") or {}).get("points") or []
+                    ],
+                },
                 "groups": [
                     {
                         "key": item.get("key"),
@@ -104,6 +114,25 @@ def register_monthly_reports_routes(app, ctx: dict) -> None:
                 "print_url": f"/api/monthly-reports/html?{qs}&print=1",
             }
         )
+
+    @app.post("/api/monthly-reports/prepare")
+    def api_monthly_reports_prepare(body: dict | None = None):
+        """Antes de abrir o relatório: coleta no PI Vision os dias do período sem leituras.
+
+        Devolve os dias faltantes e o job de coleta (acompanhável em
+        GET /api/ops/boundary-conditions/collect/{id}); sem faltantes, needs_collection=false.
+        """
+        body = body or {}
+        mode = str(body.get("mode") or "default")
+        try:
+            date_from, date_to = resolve_report_period(
+                str(body.get("month") or ""),
+                mode,
+                {"date_from": body.get("date_from") or "", "date_to": body.get("date_to") or ""},
+            )
+            return prepare_pi_collection(db_conn, date_from, date_to)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc))
 
     @app.get("/api/monthly-reports/html")
     def api_monthly_reports_html(

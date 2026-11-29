@@ -853,6 +853,7 @@ document.getElementById('btnSaveAutoFolderEntry').onclick = async () => {
     renderAutoFolderMonitorLog('Informe o caminho da pasta monitorada.');
     return;
   }
+  if (typeof rememberRecentFolderPath === 'function') await rememberRecentFolderPath('autoFolderPath', path);
   const entry = {
     id: state.autoFolderMonitorEditingId || `folder-${Date.now()}`,
     path,

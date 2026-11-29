@@ -3,7 +3,7 @@ import os
 import sys
 import shutil
 import tempfile
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from fastapi import HTTPException
@@ -23,6 +23,29 @@ def register_automacao_routes(app, ctx: dict) -> None:
 
     if str(automacao_dir) not in sys.path:
         sys.path.insert(0, str(automacao_dir))
+
+    def _resolve_master_path() -> Path:
+        master_path = automacao_dir / "EXCEL_GERADOS" / "BASE_UNICA_TOTAL.xlsx"
+        if not master_path.exists():
+            master_path = automacao_dir / "BASE_UNICA_TOTAL.xlsx"
+        if not master_path.exists():
+            raise HTTPException(status_code=500, detail=f"Consolidado não encontrado: {master_path}")
+        return master_path
+
+    def _master_mtime_iso(master_path: Path) -> str:
+        return datetime.fromtimestamp(master_path.stat().st_mtime).replace(microsecond=0).isoformat(sep=" ")
+
+    days_cache: dict = {}
+
+    def _master_days(master_path: Path, gb) -> list[str]:
+        # A leitura do consolidado leva segundos; reaproveita enquanto o arquivo não mudar.
+        stat = master_path.stat()
+        key = (str(master_path), stat.st_mtime_ns, stat.st_size)
+        if days_cache.get("key") != key:
+            df = gb.read_master_base_unica(master_path)
+            days = sorted({str(d) for d in df["ProductionDate"] if str(d).strip()}) if not df.empty else []
+            days_cache.update(key=key, days=days)
+        return days_cache["days"]
 
     @app.post("/api/automacao/gerar-petec")
     def gerar_petec(req: PetecRequest):
@@ -70,6 +93,25 @@ def register_automacao_routes(app, ctx: dict) -> None:
             background=BackgroundTask(os.unlink, tmp.name),
         )
 
+    @app.get("/api/automacao/relatorio-base-unica/disponibilidade")
+    def relatorio_base_unica_disponibilidade(date_from: str = "", date_to: str = ""):
+        """Informa os dias cobertos pelo consolidado sem gerar o relatório (consulta leve)."""
+        import gerar_base_unica_standalone as gb
+
+        master_path = _resolve_master_path()
+        all_days = _master_days(master_path, gb)
+        in_range = [d for d in all_days if date_from <= d <= date_to] if (date_from and date_to) else all_days[-gb.DAYS_COUNT:]
+        return {
+            "master": master_path.name,
+            "master_updated_at": _master_mtime_iso(master_path),
+            "total_days": len(all_days),
+            "first_day": all_days[0] if all_days else "",
+            "last_day": all_days[-1] if all_days else "",
+            "days_in_range": len(in_range),
+            "date_from": date_from,
+            "date_to": date_to,
+        }
+
     @app.get("/api/automacao/relatorio-base-unica")
     def relatorio_base_unica(date_from: str = "", date_to: str = ""):
         # Gera o relatório exatamente como a automação (gerar_base_unica_standalone.py):
@@ -77,11 +119,7 @@ def register_automacao_routes(app, ctx: dict) -> None:
         # PDFs/TXTs e sem alterar o consolidado (apenas leitura).
         import gerar_base_unica_standalone as gb
 
-        master_path = automacao_dir / "EXCEL_GERADOS" / "BASE_UNICA_TOTAL.xlsx"
-        if not master_path.exists():
-            master_path = automacao_dir / "BASE_UNICA_TOTAL.xlsx"
-        if not master_path.exists():
-            raise HTTPException(status_code=500, detail=f"Consolidado não encontrado: {master_path}")
+        master_path = _resolve_master_path()
 
         master_df = gb.read_master_base_unica(master_path)
         if master_df.empty:
@@ -93,7 +131,14 @@ def register_automacao_routes(app, ctx: dict) -> None:
         else:
             selected_days = all_days[-gb.DAYS_COUNT:]
         if not selected_days:
-            raise HTTPException(status_code=422, detail="Nenhum dia com dados no intervalo informado.")
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    f"Nenhum dia com dados no intervalo informado ({date_from or '-'} a {date_to or '-'}). "
+                    f"O consolidado {master_path.name} cobre {all_days[0]} a {all_days[-1]} "
+                    f"(atualizado em {_master_mtime_iso(master_path)}). Atualize-o pela automação Base_Única."
+                ),
+            )
 
         master_window = master_df[master_df["ProductionDate"].astype(str).isin(set(selected_days))].copy()
         try:

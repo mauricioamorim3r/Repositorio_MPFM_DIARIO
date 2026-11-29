@@ -6,6 +6,7 @@ function cadEscape(value) {
 
 // ── CADASTRO ─────────────────────────────────────────────────────────────────
 let cadData = { subsea:[], topside:[] };
+let cadastroExtra = {};
 const CAD_FIELDS = ['Bank','Loop','Tipo','TAG','Instrumento','Ativo'];
 
 // Cadastro field mapping: cadastro.json keys → display labels
@@ -21,6 +22,7 @@ async function loadCadastro() {
   setLoading('page-cadastro', true);
   try {
     const d = await j(`${API}/cadastro`).catch(() => ({}));
+    cadastroExtra = { ...d };
     cadData = {
       subsea:  (d.banks_subsea  || d.subsea  || []),
       topside: (d.banks_topside || d.topside || [])
@@ -84,7 +86,7 @@ function renderCad(type) {
   const fields = type === 'subsea' ? CAD_SUBSEA_FIELDS : CAD_TOPSIDE_FIELDS;
   document.getElementById(`c${prefix}Table`).innerHTML = rows.length ? `
     <table class="table" style="min-width:600px">
-      <thead><tr>${fields.map(f=>`<th>${cadEscape(CAD_FIELD_MAP[f]||f)}</th>`).join('')}<th>Status</th><th>ANP</th><th></th></tr></thead>
+      <thead><tr>${fields.map(f=>`<th>${cadEscape(CAD_FIELD_MAP[f]||f)}</th>`).join('')}<th>Vigente desde</th><th>Vigente até</th><th>Status</th><th>ANP</th><th></th></tr></thead>
       <tbody>${rows.map((r,i) => {
         const ativo = r.ativo !== false;
         const anp   = r.aprovado_anp === true;
@@ -101,6 +103,8 @@ function renderCad(type) {
         const rowStyle = ativo ? '' : 'opacity:0.45;';
         return `<tr style="${rowStyle}">
           ${fields.map(f => `<td style="font-size:12px;min-width:70px">${cadEscape(r[f]||'—')}</td>`).join('')}
+          <td><input type="date" aria-label="Início da vigência" value="${cadEscape(r.valid_from||'')}" onchange="editCad('${type}',${i},'valid_from',this.value)" style="max-width:135px"></td>
+          <td><input type="date" aria-label="Fim da vigência" value="${cadEscape(r.valid_to||'')}" onchange="editCad('${type}',${i},'valid_to',this.value)" style="max-width:135px"></td>
           <td>${statusBadge}</td>
           <td>${anpBadge}</td>
           <td style="white-space:nowrap">${btnAtivo}&nbsp;${btnAnp}</td>
@@ -135,7 +139,15 @@ window.addCadRow = type => {
 };
 window.delCadRow = (type, i) => { cadData[type].splice(i,1); renderCad(type); };
 async function saveCadastro() {
-  await j(`${API}/cadastro`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(cadData)});
+  const payload = {
+    ...cadastroExtra,
+    banks_subsea: cadData.subsea,
+    banks_topside: cadData.topside
+  };
+  delete payload.subsea;
+  delete payload.topside;
+  await j(`${API}/cadastro`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
+  cadastroExtra = payload;
   alert('Cadastro salvo com sucesso!');
 }
 

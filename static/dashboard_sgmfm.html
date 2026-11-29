@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Status Diário SGM-FM · Engenheiro de Medição</title>
+<style>
+  :root{
+    --bg:#0b1420; --panel:#111c2d; --panel2:#0c1623; --border:rgba(255,255,255,.08);
+    --text:#e7edf5; --muted:#8ea3ba; --accent:#26a0ff;
+    --green:#23c16b; --amber:#f3b33d; --red:#ef5a5a; --violet:#8b5cf6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,#132338 0%,var(--bg) 55%);color:var(--text);
+       font-family:'Segoe UI',system-ui,-apple-system,sans-serif;min-height:100vh}
+  header{position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);background:rgba(11,20,32,.85);
+         border-bottom:1px solid var(--border);padding:16px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.02em}
+  h1 small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:3px}
+  .spacer{flex:1}
+  .ctl{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+  .ctl input[type=number]{width:56px;background:var(--panel2);border:1px solid var(--border);color:var(--text);
+       border-radius:8px;padding:6px 8px;font-size:13px}
+  select,button{background:var(--panel2);border:1px solid var(--border);color:var(--text);border-radius:8px;
+       padding:7px 12px;font-size:12.5px;cursor:pointer;font-weight:600}
+  button.primary{background:linear-gradient(180deg,var(--accent),#1c86dd);border:none;color:#fff}
+  button:hover{filter:brightness(1.12)}
+  .ring{width:30px;height:30px;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring circle{fill:none;stroke-width:3}
+  .ring .bg{stroke:rgba(255,255,255,.1)}
+  .ring .fg{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+  main{padding:22px 26px 60px;max-width:1400px;margin:0 auto}
+  .meta{font-size:12px;color:var(--muted);margin:2px 0 18px}
+  .meta .live{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:700}
+  .live .dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.4)}}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:22px}
+  .kpi{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:14px;
+       padding:16px 18px;transition:box-shadow .25s,transform .25s}
+  .kpi.flash{animation:flash 1.1s ease-out}
+  @keyframes flash{0%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+  .kpi .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+  .kpi .value{font-size:30px;font-weight:800;margin-top:8px;font-family:'Consolas','Space Mono',monospace}
+  .kpi .sub{font-size:11.5px;color:var(--muted);margin-top:4px}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--border);
+         border-radius:14px;padding:18px 20px;margin-bottom:20px}
+  .panel h2{font-size:14.5px;margin:0 0 4px;font-weight:800}
+  .panel .desc{font-size:12px;color:var(--muted);margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--border)}
+  th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+  td strong{font-size:13px}
+  .rowlabel .sub{font-size:11px;color:var(--muted);margin-top:2px}
+  .badge{display:inline-flex;align-items:center;justify-content:center;padding:4px 10px;border-radius:999px;
+         font-size:11px;font-weight:700;min-width:70px}
+  .badge.ok{background:rgba(35,193,107,.16);color:var(--green)}
+  .badge.pending{background:rgba(243,179,61,.16);color:var(--amber)}
+  .badge.missing{background:rgba(239,90,90,.16);color:var(--red)}
+  .badge.error{background:rgba(142,163,186,.16);color:var(--muted)}
+  .zip-item{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px}
+  details{margin-top:10px}
+  summary{cursor:pointer;font-size:12px;color:var(--accent);font-weight:700;margin-bottom:8px}
+  pre{white-space:pre-wrap;font-size:11.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--border);
+      border-radius:10px;padding:12px;max-height:280px;overflow:auto}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:16px}
+  .path{font-family:monospace;font-size:11px;color:var(--muted);word-break:break-all}
+  .empty{color:var(--muted);font-size:12.5px;padding:10px 0}
+  .err-text{color:var(--red);font-size:12px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Status Diário SGM-FM<small>Engenheiro de Medição · rede × banco de dados × pipeline de e-mail</small></h1>
+  <div class="spacer"></div>
+  <div class="ctl">
+    <span>Janela</span>
+    <input type="number" id="windowDays" value="3" min="1" max="31">
+    <span>dias</span>
+  </div>
+  <div class="ctl">
+    <span>Auto-atualizar</span>
+    <select id="autoInterval">
+      <option value="0">Desligado</option>
+      <option value="30">30s</option>
+      <option value="60" selected>1 min</option>
+      <option value="120">2 min</option>
+      <option value="300">5 min</option>
+    </select>
+  </div>
+  <div class="ctl">
+    <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+      <input type="checkbox" id="onlyExceptions"> Mostrar somente exceções
+    </label>
+  </div>
+  <div class="ring" title="Próxima atualização">
+    <svg width="30" height="30"><circle class="bg" cx="15" cy="15" r="12"></circle><circle class="fg" id="ringFg" cx="15" cy="15" r="12" stroke-dasharray="75.4" stroke-dashoffset="0"></circle></svg>
+  </div>
+  <button class="primary" id="btnRefresh" type="button">↻ Atualizar agora</button>
+  <button class="primary" id="btnCollect" type="button" style="background:linear-gradient(180deg,var(--green),#189e57)">▶ Coletar dados agora</button>
+</header>
+<main>
+  <div class="meta" id="metaLine">Carregando status inicial...</div>
+
+  <div class="panel" id="collectPanel" style="display:none">
+    <h2>Coleta diária de dados (Função 2)</h2>
+    <div class="desc">Executa o download de e-mail (Outlook, incluindo o fallback SharePoint/Power Automate), organiza os ZIPs e importa os PDFs/TXT novos encontrados na rede para o banco de dados. Nunca exclui ou sobrescreve arquivos existentes.</div>
+    <div id="collectStatus" class="desc"></div>
+    <pre id="collectLog" style="display:none"></pre>
+    <div id="collectReportLinks"></div>
+  </div>
+
+  <div class="cards" id="summaryCards"></div>
+
+  <div class="panel">
+    <h2>MPFM (PDF Daily/Hourly) — rede × banco de dados</h2>
+    <div class="desc">Para cada banco monitorado: 🟢 OK (diário + 24h completos e importados) · 🟡 Pendente (achado na rede, aguardando importação) · 🔴 Faltando (nem na rede, nem no banco).</div>
+    <div id="mpfmCount" class="desc" style="margin-top:-6px"></div>
+    <div style="overflow:auto"><table id="mpfmTable"><thead><tr id="mpfmHead"><th>Banco</th></tr></thead><tbody id="mpfmBody"></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Separador (TXT Run_24Hours) — rede × banco de dados</h2>
+    <div class="desc" id="sepDesc">Compara os TXTs FC13/FC14/FC17 encontrados nos Daily Reports com o que já está em sep_source_files.</div>
+    <div id="sepCount" class="desc" style="margin-top:-6px"></div>
+    <div id="sepError" class="err-text"></div>
+    <div style="overflow:auto"><table id="sepTable"><thead><tr id="sepHead"><th>Ponto</th></tr></thead><tbody id="sepBody"></tbody></table></div>
+  </div>
+
+  <div class="panel">
+    <h2>Pipeline de e-mail (pasta Zip)</h2>
+    <div id="emailSummary" class="desc"></div>
+    <div class="grid2">
+      <details open><summary>ZIPs parados (ainda não extraídos)</summary><div id="pendingZips" class="empty">—</div></details>
+      <details><summary>Último log de download de e-mail</summary><pre id="emailLog"></pre></details>
+      <details><summary>Último log de processamento de ZIPs</summary><pre id="zipLog"></pre></details>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Calibração MPFM — preencher planilha (Função 3)</h2>
+    <div class="desc">Escolha o medidor e o início da janela de 24h de monitoramento. A automação busca os dados horários de MPFM e separador já processados no banco e preenche uma cópia nova da planilha de calibração (BASE_UNICA_MES + abas do separador + janela em 1-Registro_Principal). O restante da planilha (fórmulas, "2.x Metering Input", simulação PETEC, totalizações e comparação MPFM×Separador) não é alterado.</div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;margin-top:10px">
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Medidor</div>
+        <select id="calMeter" style="min-width:260px"></select>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Início da janela (24h)</div>
+        <input type="datetime-local" id="calStart">
+      </div>
+      <button class="primary" id="btnBuildCalibration" type="button">📐 Gerar planilha de calibração</button>
+      <button class="primary" id="btnBuildDesempenho" type="button">📊 Gerar planilha de Avaliação de Desempenho</button>
+    </div>
+    <div id="calStatus" class="desc" style="margin-top:12px"></div>
+    <div id="desStatus" class="desc" style="margin-top:12px"></div>
+  </div>
+</main>
+
+<script>
+'use strict';
+const API_BASE = window.location.origin + '/api';
+let _timer = null;
+let _countdownTimer = null;
+let _prevSummary = null;
+let _lastStatusData = null;
+
+function esc(v){ return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function dayLabel(iso){ if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}`; }
+
+function statusBadge(status, title){
+  const map = { ok:['ok','OK'], pending:['pending','Pendente'], missing:['missing','Faltando'], error:['error','Erro'] };
+  const [cls,label] = map[status] || map.error;
+  return `<span class="badge ${cls}" title="${esc(title||'')}">${label}</span>`;
+}
+
+function mpfmDayTitle(day){
+  if (day.status === 'error') return day.error || 'Erro ao consultar pasta monitorada';
+  if (day.status === 'ok') return 'Diário e 24 horas completos na rede e no banco';
+  const parts = [];
+  if (day.daily_missing) parts.push('diário ausente (nem rede nem banco)');
+  else if (day.daily_pending) parts.push('diário na rede, aguardando importação');
+  if ((day.missing_hours||[]).length) parts.push(`${day.missing_hours.length}h ausente(s)`);
+  if ((day.pending_hours||[]).length) parts.push(`${day.pending_hours.length}h na rede aguardando importação`);
+  return parts.join('; ');
+}
+
+function renderSummary(summary){
+  const host = document.getElementById('summaryCards');
+  const items = [
+    ['MPFM faltando', summary.mpfm_missing||0, 'Nem na rede, nem no banco'],
+    ['MPFM pendente', summary.mpfm_pending||0, 'Na rede, aguardando importação'],
+    ['SEP faltando', summary.sep_missing||0, 'Nem na rede, nem no banco'],
+    ['SEP pendente', summary.sep_pending||0, 'Na rede, aguardando importação'],
+    ['ZIPs não extraídos', summary.zip_pending_count||0, 'Parados na pasta Zip (e-mail)'],
+  ];
+  host.innerHTML = items.map(([label,value,sub],i) => {
+    const key = ['mpfm_missing','mpfm_pending','sep_missing','sep_pending','zip_pending_count'][i];
+    const changed = _prevSummary && _prevSummary[key] !== summary[key];
+    return `<div class="kpi ${changed ? 'flash' : ''}">
+      <div class="label">${esc(label)}</div>
+      <div class="value" style="color:${value>0?'var(--red)':'var(--green)'}">${value}</div>
+      <div class="sub">${esc(sub)}</div>
+    </div>`;
+  }).join('');
+  _prevSummary = summary;
+}
+
+function renderMpfmTable(days, banks){
+  document.getElementById('mpfmHead').innerHTML = '<th>Banco</th>' + days.map(d => `<th>${dayLabel(d)}</th>`).join('');
+  const body = document.getElementById('mpfmBody');
+  const countHost = document.getElementById('mpfmCount');
+  if (!banks.length){ body.innerHTML = '<tr><td class="empty">Nenhum banco monitorado configurado.</td></tr>'; if (countHost) countHost.textContent = ''; return; }
+  const onlyExceptions = document.getElementById('onlyExceptions')?.checked;
+  const hasIssue = (bank) => (bank.days||[]).some(d => d.status !== 'ok');
+  const visible = onlyExceptions ? banks.filter(hasIssue) : banks;
+  if (countHost) countHost.textContent = onlyExceptions ? `Exibindo ${visible.length} de ${banks.length} banco(s) com exceção` : `Exibindo ${banks.length} banco(s)`;
+  if (!visible.length){ body.innerHTML = '<tr><td class="empty">Nenhuma exceção — todos os bancos OK na janela analisada.</td></tr>'; return; }
+  body.innerHTML = visible.map(bank => {
+    const cells = (bank.days||[]).map(d => `<td>${statusBadge(d.status, mpfmDayTitle(d))}</td>`).join('');
+    return `<tr><td class="rowlabel"><strong>${esc(bank.bank)}</strong><div class="sub">${esc(bank.label||'')}</div></td>${cells}</tr>`;
+  }).join('');
+}
+
+function renderSepTable(days, sep){
+  document.getElementById('sepHead').innerHTML = '<th>Ponto</th>' + days.map(d => `<th>${dayLabel(d)}</th>`).join('');
+  document.getElementById('sepError').textContent = sep.error || '';
+  const body = document.getElementById('sepBody');
+  const countHost = document.getElementById('sepCount');
+  const meters = sep.meters || [];
+  if (!meters.length){
+    body.innerHTML = `<tr><td class="empty">${sep.enabled ? 'Nenhum ponto de separador encontrado.' : 'Pasta de Daily Reports (separador) não localizada.'}</td></tr>`;
+    if (countHost) countHost.textContent = '';
+    return;
+  }
+  const onlyExceptions = document.getElementById('onlyExceptions')?.checked;
+  const hasIssue = (meter) => (meter.days||[]).some(d => d.status !== 'ok');
+  const visible = onlyExceptions ? meters.filter(hasIssue) : meters;
+  if (countHost) countHost.textContent = onlyExceptions ? `Exibindo ${visible.length} de ${meters.length} ponto(s) com exceção` : `Exibindo ${meters.length} ponto(s)`;
+  if (!visible.length){ body.innerHTML = '<tr><td class="empty">Nenhuma exceção — todos os pontos OK na janela analisada.</td></tr>'; return; }
+  body.innerHTML = visible.map(meter => {
+    const cells = (meter.days||[]).map(d => {
+      const title = d.status === 'ok' ? 'TXT na rede e importado no banco' : d.status === 'pending' ? 'TXT na rede, aguardando importação' : 'TXT não encontrado na rede';
+      return `<td>${statusBadge(d.status, title)}</td>`;
+    }).join('');
+    return `<tr><td class="rowlabel"><strong>${esc(meter.label)}</strong><div class="sub">${esc(meter.meter_id)}</div></td>${cells}</tr>`;
+  }).join('');
+}
+
+function renderEmailPipeline(email){
+  const summaryHost = document.getElementById('emailSummary');
+  summaryHost.innerHTML = `Pasta: <span class="path">${esc(email.zip_folder||'')}</span>`;
+  const pendingHost = document.getElementById('pendingZips');
+  const pending = email.pending_zip_files || [];
+  if (!email.exists){
+    pendingHost.innerHTML = '<div class="err-text">Pasta não encontrada.</div>';
+  } else if (!pending.length){
+    pendingHost.innerHTML = '<div class="badge ok">Nenhum ZIP parado — pipeline em dia</div>';
+  } else {
+    pendingHost.innerHTML = pending.map(f => `<div class="zip-item"><span>${esc(f.name)}</span><span>${esc(f.modified)} · ${f.size_kb} KB</span></div>`).join('');
+  }
+  const emailLog = email.last_email_download_log;
+  document.getElementById('emailLog').textContent = emailLog ? `${emailLog.file} (${emailLog.modified})\n\n${emailLog.tail}` : 'Sem log encontrado.';
+  const zipLog = email.last_zip_processing_log;
+  document.getElementById('zipLog').textContent = zipLog ? `${zipLog.file} (${zipLog.modified})\n\n${zipLog.tail}` : 'Sem log encontrado.';
+}
+
+async function loadStatus(){
+  const days = Math.max(1, Math.min(31, parseInt(document.getElementById('windowDays').value, 10) || 3));
+  const meta = document.getElementById('metaLine');
+  try {
+    const resp = await fetch(`${API_BASE}/metering-engineer/daily-status?days=${days}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    _lastStatusData = data;
+    renderSummary(data.summary || {});
+    renderMpfmTable(data.days || [], data.mpfm_banks || []);
+    renderSepTable(data.days || [], data.sep || {});
+    renderEmailPipeline(data.email_pipeline || {});
+    const generated = new Date(data.generated_at).toLocaleString('pt-BR');
+    const period = (data.days || []).length
+      ? `${dayLabel(data.days[0])} a ${dayLabel(data.days[data.days.length - 1])} (${data.days.length} dia(s))`
+      : '—';
+    meta.innerHTML = `Período analisado: <strong>${period}</strong> &nbsp;·&nbsp; ` +
+      `<span class="live"><span class="dot"></span>Consulta gerada em ${generated}</span>`;
+  } catch (err) {
+    meta.textContent = `Erro ao carregar status: ${err.message}`;
+  }
+}
+
+document.getElementById('onlyExceptions').addEventListener('change', () => {
+  if (!_lastStatusData) return;
+  renderMpfmTable(_lastStatusData.days || [], _lastStatusData.mpfm_banks || []);
+  renderSepTable(_lastStatusData.days || [], _lastStatusData.sep || {});
+});
+
+function scheduleAutoRefresh(){
+  if (_timer) clearInterval(_timer);
+  if (_countdownTimer) clearInterval(_countdownTimer);
+  const seconds = parseInt(document.getElementById('autoInterval').value, 10) || 0;
+  const ring = document.getElementById('ringFg');
+  const circumference = 75.4;
+  if (!seconds){ ring.style.strokeDashoffset = circumference; return; }
+  let remaining = seconds;
+  ring.style.strokeDashoffset = 0;
+  _countdownTimer = setInterval(() => {
+    remaining -= 1;
+    if (remaining < 0) remaining = seconds;
+    ring.style.strokeDashoffset = String(circumference * (1 - remaining / seconds));
+  }, 1000);
+  _timer = setInterval(loadStatus, seconds * 1000);
+}
+
+document.getElementById('btnRefresh').addEventListener('click', loadStatus);
+document.getElementById('autoInterval').addEventListener('change', scheduleAutoRefresh);
+document.getElementById('windowDays').addEventListener('change', loadStatus);
+
+async function runCollection(){
+  const btn = document.getElementById('btnCollect');
+  const panel = document.getElementById('collectPanel');
+  const statusHost = document.getElementById('collectStatus');
+  const logHost = document.getElementById('collectLog');
+  const linksHost = document.getElementById('collectReportLinks');
+  const days = Math.max(1, Math.min(31, parseInt(document.getElementById('windowDays').value, 10) || 3));
+  panel.style.display = 'block';
+  btn.disabled = true;
+  btn.textContent = '⏳ Coletando... (pode levar alguns minutos)';
+  statusHost.textContent = 'Executando: download de e-mail → organização de ZIPs → importação de rede...';
+  logHost.style.display = 'none';
+  linksHost.innerHTML = '';
+  // Pausa o auto-refresh enquanto a coleta roda: evita que duas varreduras
+  // concorrentes disputem o mesmo banco/pastas de rede ao mesmo tempo.
+  if (_timer) clearInterval(_timer);
+  if (_countdownTimer) clearInterval(_countdownTimer);
+  try {
+    const resp = await fetch(`${API_BASE}/metering-engineer/collect-daily-data`, {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({days})
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const before = (data.status_before||{}).summary || {};
+    const after = (data.status_after||{}).summary || {};
+    statusHost.innerHTML = `Concluído em ${data.finished_at}. MPFM faltando: ${before.mpfm_missing??'?'} → ${after.mpfm_missing??'?'} · ` +
+      `SEP faltando: ${before.sep_missing??'?'} → ${after.sep_missing??'?'} · ` +
+      `Importados nesta execução: ${data.total_imported||0} arquivo(s) (MPFM + SEP).`;
+    logHost.textContent = (data.log||[]).join('\n');
+    logHost.style.display = 'block';
+    const links = [];
+    if (data.report_files?.html) links.push(`<a href="/api/download/${encodeURIComponent(data.report_files.html)}" target="_blank">📄 Relatório HTML</a>`);
+    if (data.report_files?.xlsx) links.push(`<a href="/api/download/${encodeURIComponent(data.report_files.xlsx)}" target="_blank">📊 Relatório Excel</a>`);
+    linksHost.innerHTML = links.length ? `<div style="margin-top:10px;display:flex;gap:16px">${links.join('')}</div>` : '';
+    await loadStatus();
+  } catch (err) {
+    statusHost.textContent = `Erro na coleta: ${err.message}`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '▶ Coletar dados agora';
+    scheduleAutoRefresh();
+  }
+}
+document.getElementById('btnCollect').addEventListener('click', runCollection);
+
+async function loadCalibrationMeters(){
+  const sel = document.getElementById('calMeter');
+  try {
+    const data = await fetch(`${API_BASE}/metering-engineer/calibration-meters`).then(r => r.json());
+    sel.innerHTML = (data.meters || []).map(m => `<option value="${m.bank}|${m.tag}">${m.label} — ${m.tag} (${m.instrument})</option>`).join('');
+  } catch (err) {
+    sel.innerHTML = '<option value="">Erro ao carregar medidores</option>';
+  }
+}
+
+function defaultCalibrationStart(){
+  const now = new Date();
+  now.setMinutes(0, 0, 0);
+  now.setHours(0);
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}T00:00`;
+}
+
+async function runBuildCalibration(){
+  const btn = document.getElementById('btnBuildCalibration');
+  const statusHost = document.getElementById('calStatus');
+  const [bank, tag] = (document.getElementById('calMeter').value || '').split('|');
+  const startVal = document.getElementById('calStart').value;
+  if (!bank || !tag) { statusHost.textContent = 'Selecione um medidor.'; return; }
+  if (!startVal) { statusHost.textContent = 'Informe o início da janela de 24h.'; return; }
+  btn.disabled = true;
+  btn.textContent = '⏳ Gerando...';
+  statusHost.textContent = 'Buscando dados de MPFM e separador e preenchendo a planilha...';
+  try {
+    const resp = await fetch(`${API_BASE}/metering-engineer/build-calibration`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ bank, tag, start_datetime: startVal }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+    let html = `<div class="badge ok">Planilha gerada</div>` +
+      `<div style="margin-top:8px">Medidor: <strong>${data.meter.label}</strong> (${data.meter.tag} / ${data.meter.instrument}) · ` +
+      `Janela: ${data.window_start} → ${data.window_end} · MPFM: ${data.mpfm_hours_found}/24 hora(s) encontrada(s)</div>` +
+      `<div class="path" style="margin-top:8px">${data.file_path}</div>`;
+    if ((data.warnings || []).length) {
+      html += `<div style="margin-top:10px;color:var(--amber)">⚠ ${data.warnings.join('<br>⚠ ')}</div>`;
+    }
+    statusHost.innerHTML = html;
+  } catch (err) {
+    statusHost.innerHTML = `<div class="badge missing">Erro</div><div style="margin-top:8px">${err.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📐 Gerar planilha de calibração';
+  }
+}
+document.getElementById('btnBuildCalibration').addEventListener('click', runBuildCalibration);
+
+async function runBuildDesempenho(){
+  const btn = document.getElementById('btnBuildDesempenho');
+  const statusHost = document.getElementById('desStatus');
+  const [bank, tag] = (document.getElementById('calMeter').value || '').split('|');
+  const startVal = document.getElementById('calStart').value;
+  if (!bank || !tag) { statusHost.textContent = 'Selecione um medidor.'; return; }
+  if (!startVal) { statusHost.textContent = 'Informe o início da janela de 24h.'; return; }
+  btn.disabled = true;
+  btn.textContent = '⏳ Gerando...';
+  statusHost.textContent = 'Buscando dados de MPFM e separador e preenchendo a planilha de Avaliação de Desempenho...';
+  try {
+    const resp = await fetch(`${API_BASE}/metering-engineer/build-desempenho`, {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ bank, tag, start_datetime: startVal }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+    let html = `<div class="badge ok">Planilha gerada</div>` +
+      `<div style="margin-top:8px">Medidor: <strong>${data.meter.label}</strong> (${data.meter.tag} / ${data.meter.instrument}) · ` +
+      `Janela: ${data.window_start} → ${data.window_end} · MPFM: ${data.mpfm_hours_found}/24 hora(s) encontrada(s)</div>` +
+      `<div class="path" style="margin-top:8px">${data.file_path}</div>`;
+    if ((data.warnings || []).length) {
+      html += `<div style="margin-top:10px;color:var(--amber)">⚠ ${data.warnings.join('<br>⚠ ')}</div>`;
+    }
+    statusHost.innerHTML = html;
+  } catch (err) {
+    statusHost.innerHTML = `<div class="badge missing">Erro</div><div style="margin-top:8px">${err.message}</div>`;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '📊 Gerar planilha de Avaliação de Desempenho';
+  }
+}
+document.getElementById('btnBuildDesempenho').addEventListener('click', runBuildDesempenho);
+
+document.getElementById('calStart').value = defaultCalibrationStart();
+loadCalibrationMeters();
+
+loadStatus();
+scheduleAutoRefresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "stage_db": "C:\\MPFM\\app_mpfm_end-main\\data\\staging_reload_2026_08_09\\mpfm_local.db",
+  "preview_stats": {
+    "search_root_count": 12,
+    "txt_seen": 1362,
+    "txt_ignored_by_name": 1322,
+    "txt_ignored_by_meter": 28,
+    "txt_ignored_by_date": 0,
+    "classification_errors": 0,
+    "candidate_count": 12,
+    "selected_count": 12,
+    "day_count": 4
+  },
+  "preview_days": [
+    {
+      "date": "2026-09-01",
+      "phases": [
+        "Agua",
+        "Gas",
+        "Oleo"
+      ],
+      "files": 3
+    },
+    {
+      "date": "2026-09-02",
+      "phases": [
+        "Agua",
+        "Gas",
+        "Oleo"
+      ],
+      "files": 3
+    },
+    {
+      "date": "2026-09-03",
+      "phases": [
+        "Agua",
+        "Gas",
+        "Oleo"
+      ],
+      "files": 3
+    },
+    {
+      "date": "2026-09-04",
+      "phases": [
+        "Agua",
+        "Gas",
+        "Oleo"
+      ],
+      "files": 3
+    }
+  ],
+  "import": {
+    "ok": null,
+    "status": "ok",
+    "run_id": 980,
+    "last_date": null,
+    "import_check": {
+      "checked_files": 12,
+      "validated_files": 12,
+      "problem_files": [],
+      "failed_files": []
+    },
+    "log": [
+      "♻️  Run_24Hours1-1.20260902000000.txt  →  sep_agua [SEP] 20FT0251 sobrescreve janela existente",
+      "♻️  Run_24Hours2-1.20260902000000.txt  →  sep_gas [SEP] 20FT0244 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260902000000.txt  →  sep_oleo [SEP] 20FT0247 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260903000000.txt  →  sep_agua [SEP] 20FT0251 sobrescreve janela existente",
+      "♻️  Run_24Hours2-1.20260903000000.txt  →  sep_gas [SEP] 20FT0244 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260903000000.txt  →  sep_oleo [SEP] 20FT0247 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260904000000.txt  →  sep_agua [SEP] 20FT0251 sobrescreve janela existente",
+      "♻️  Run_24Hours2-1.20260904000000.txt  →  sep_gas [SEP] 20FT0244 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260904000000.txt  →  sep_oleo [SEP] 20FT0247 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260905000000.txt  →  sep_agua [SEP] 20FT0251 sobrescreve janela existente",
+      "♻️  Run_24Hours2-1.20260905000000.txt  →  sep_gas [SEP] 20FT0244 sobrescreve janela existente",
+      "♻️  Run_24Hours1-1.20260905000000.txt  →  sep_oleo [SEP] 20FT0247 sobrescreve janela existente",
+      "\n📅 Meses: SET/2026",
+      "\n━━━ SET/2026 ━━━",
+      "  ℹ️  SEP SEP/sep_oleo: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_gas: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_agua: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ✅ Separador extraído: 24h",
+      "  ℹ️  SEP SEP/sep_oleo: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_gas: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_agua: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ✅ Separador extraído: 24h",
+      "  ℹ️  SEP SEP/sep_oleo: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_gas: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_agua: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ✅ Separador extraído: 24h",
+      "  ℹ️  SEP SEP/sep_oleo: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_gas: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ℹ️  SEP SEP/sep_agua: conteudo identico ja registrado; reconstruindo dados derivados",
+      "  ✅ Separador extraído: 24h",
+      "  ℹ️  Reconciliação e Excel em atualização assíncrona",
+      "\n✅ Pós-checagem: 12 arquivo(s) validados após a carga."
+    ]
+  },
+  "curated_sep_days": [
+    {
+      "day_ref": "2026-09-01",
+      "row_count": 1070,
+      "tag_count": 4,
+      "source_count": 3
+    },
+    {
+      "day_ref": "2026-09-02",
+      "row_count": 1070,
+      "tag_count": 4,
+      "source_count": 3
+    },
+    {
+      "day_ref": "2026-09-03",
+      "row_count": 1070,
+      "tag_count": 4,
+      "source_count": 3
+    },
+    {
+      "day_ref": "2026-09-04",
+      "row_count": 1070,
+      "tag_count": 4,
+      "source_count": 3
+    }
+  ],
+  "sep_source_files": [
+    {
+      "production_date": "2026-09-01",
+      "fluid_kind": "sep_agua",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-01",
+      "fluid_kind": "sep_gas",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-01",
+      "fluid_kind": "sep_oleo",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-02",
+      "fluid_kind": "sep_agua",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-02",
+      "fluid_kind": "sep_gas",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-02",
+      "fluid_kind": "sep_oleo",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-03",
+      "fluid_kind": "sep_agua",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-03",
+      "fluid_kind": "sep_gas",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-03",
+      "fluid_kind": "sep_oleo",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-04",
+      "fluid_kind": "sep_agua",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-04",
+      "fluid_kind": "sep_gas",
+      "file_count": 1
+    },
+    {
+      "production_date": "2026-09-04",
+      "fluid_kind": "sep_oleo",
+      "file_count": 1
+    }
+  ],
+  "run_issue_count": 0,
+  "quick_check": "ok"
+}

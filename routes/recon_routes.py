@@ -247,7 +247,7 @@ def register_recon_routes(app, ctx: dict) -> None:
         rows = cur.execute(
             """
             SELECT DISTINCT source_file
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind='daily'
               AND day_ref=?
               AND bank=?
@@ -588,6 +588,15 @@ def register_recon_routes(app, ctx: dict) -> None:
             raise HTTPException(400, "Campos obrigatórios: pvt_params_id, bank, tag, day_ref")
 
         pvt = _load_pvt_params(int(pvt_id))
+        if pvt.bank != bank or pvt.tag != tag:
+            raise HTTPException(
+                400,
+                f"Parâmetros PVT incompatíveis: cadastro={pvt.bank}/{pvt.tag}, cálculo={bank}/{tag}",
+            )
+        if pvt.valid_from and day_ref < pvt.valid_from:
+            raise HTTPException(400, f"Parâmetros PVT ainda não vigentes em {day_ref}")
+        if pvt.valid_to and day_ref > pvt.valid_to:
+            raise HTTPException(400, f"Parâmetros PVT expirados em {day_ref}")
         campaign_phase = body.get("campaign_phase") or "baseline"
         campaign_id = body.get("campaign_id")
         analytical_snapshot = _build_analytical_snapshot(body, pvt)

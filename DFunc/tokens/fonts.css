@@ -1,0 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
+
+:root {
+  --nk-font-display: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --nk-font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --nk-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}

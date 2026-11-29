@@ -1,0 +1,86 @@
+{
+  "theme_mode": "light",
+  "auto_folder_monitor": {
+    "enabled": false,
+    "stability_seconds": 20,
+    "schedule_enabled": false,
+    "schedule_times": [
+      "09:00",
+      "12:00",
+      "18:00"
+    ],
+    "interval_enabled": true,
+    "folders": []
+  },
+  "xml042_cnpj8": "04028583",
+  "sep_selected_metrics": [
+    "gas_t",
+    "hc_t",
+    "oil_m3",
+    "oil_t",
+    "pressure_barg",
+    "temp",
+    "total_t",
+    "water_t"
+  ],
+  "selected_metrics": [
+    "MPFM uncorr Gás (t)",
+    "MPFM uncorr Óleo (t)",
+    "MPFM uncorr HC (t)",
+    "MPFM uncorr Água (t)",
+    "MPFM uncorr Total (t)",
+    "MPFM corr Gás (t)",
+    "MPFM corr Óleo (t)",
+    "MPFM corr HC (t)",
+    "MPFM corr Água (t)",
+    "MPFM corr Total (t)",
+    "PVT mass Gás (t)",
+    "PVT mass Óleo (t)",
+    "PVT mass Água (t)",
+    "PVT vol Gás (Sm³)",
+    "PVT vol Óleo (m³)",
+    "PVT vol Água (m³)",
+    "PVT @20 mass Gás (t)",
+    "PVT @20 mass Óleo (t)",
+    "PVT @20 mass Água (t)",
+    "PVT @20 vol Gás (Sm³)",
+    "PVT @20 vol Óleo (m³)",
+    "PVT @20 vol Água (m³)",
+    "Pressão (barg)",
+    "Temperatura (°C)",
+    "Dens. Gás (kg/m³)",
+    "Dens. Óleo (kg/m³)",
+    "Dens. Água (kg/m³)",
+    "Daily Gás (t)",
+    "Daily Óleo (t)",
+    "Daily HC (t)",
+    "Daily Água (t)",
+    "Soma h. Gás (t)",
+    "Soma h. Óleo (t)",
+    "Soma h. HC (t)",
+    "Soma h. Água (t)",
+    "Δ Gás (t)",
+    "Δ Óleo (t)",
+    "Δ HC (t)",
+    "Δ Água (t)",
+    "Horas",
+    "Cobertura"
+  ],
+  "summary_layout": {
+    "cards": true,
+    "bank": true,
+    "tag": true,
+    "daily": true
+  },
+  "summary_daily_chart": {
+    "visibleSeries": [
+      "mpfm_oil",
+      "mpfm_gas",
+      "mpfm_water",
+      "mpfm_hc",
+      "mpfm_total"
+    ]
+  },
+  "app_title": "Metering MPFM BRA",
+  "app_subtitle": "Local · editável"
+}

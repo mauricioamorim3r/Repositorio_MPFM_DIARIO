@@ -212,8 +212,16 @@ def q_pi_vision(cur):
     pi_count = cur.execute("SELECT COUNT(*) FROM pi_vision_readings").fetchone()[0]
     pi_rows = []
     if pi_count > 0:
+        pi_columns = {
+            row[1] for row in cur.execute("PRAGMA table_info(pi_vision_readings)")
+        }
+        value_expression = (
+            "COALESCE(NULLIF(value_text, ''), CAST(value AS TEXT))"
+            if "value_text" in pi_columns
+            else "value"
+        )
         pi_rows = [dict(r) for r in cur.execute(
-            "SELECT tag, timestamp, value, quality, source, created_at "
+            f"SELECT tag, timestamp, {value_expression} AS value, quality, source, created_at "
             "FROM pi_vision_readings ORDER BY timestamp DESC LIMIT 500"
         ).fetchall()]
 
@@ -574,7 +582,7 @@ def section_pi(d):
         pi_section = """
         <div class="warn-box">
           <b>Tabela pi_vision_readings criada mas ainda sem dados.</b><br>
-          Aguardando integração do parser PI para persistir os valores extraídos (tag, timestamp, value, quality).
+          Aguardando uma coleta PI Vision válida para persistir valores, período e qualidade.
         </div>"""
 
     events_table = make_table(d["events"], table_id="piTable")

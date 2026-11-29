@@ -135,7 +135,7 @@
       "poco_equinor": "",
       "chega_riser": "",
       "ativo": true,
-      "aprovado_anp": false
+      "aprovado_anp": true
     },
     {
       "bank": "Bank05",

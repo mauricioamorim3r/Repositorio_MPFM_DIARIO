@@ -148,7 +148,7 @@ def register_methodology_flow_routes(app, ctx: dict) -> None:
         rows = cur.execute(
             """
             SELECT metric_name, metric_value, metric_unit, source_file
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind='daily'
               AND day_ref=?
               AND bank=?

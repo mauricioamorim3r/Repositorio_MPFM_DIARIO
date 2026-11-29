@@ -46,6 +46,7 @@ const i18n = {
     'resumo.btn.collapse': { pt: 'Recolher tudo', en: 'Collapse all' },
     'resumo.btn.hide-cards': { pt: 'Ocultar cards', en: 'Hide cards' },
     'resumo.btn.report': { pt: 'Relatório HTML do Mês', en: 'Monthly HTML Report' },
+    'resumo.btn.report-full': { pt: 'Relatório completo (lento)', en: 'Full report (slow)' },
 
     // ═══ PROCESSAR ARQUIVOS ═══
     'upload.title': { pt: 'Processar Arquivos', en: 'Process Files' },
@@ -142,7 +143,8 @@ const i18n = {
     // ═══ TOOLTIPS ═══
     'tooltip.month-ref': { pt: 'Mês de referência', en: 'Reference month' },
     'tooltip.toggle-theme': { pt: 'Alternar modo de cores', en: 'Toggle color mode' },
-    'tooltip.html-report': { pt: 'Abre o relatório HTML consolidado do mês vigente, considerando apenas os dias com dados disponíveis', en: 'Opens the consolidated HTML report for the current month, considering only days with available data' },
+    'tooltip.html-report': { pt: 'Abre o relatório mensal rápido (fechamento, XML 042, reconciliação e envelope operacional) gerado do banco da aplicação. Se houver dias do mês sem coleta do PI Vision, a aplicação coleta esses dias antes de abrir (pode levar vários minutos).', en: 'Opens the fast monthly report (closing, XML 042, reconciliation and operational envelope) built from the application database. If any day of the month has no PI Vision collection, the application collects those days first (may take several minutes).' },
+    'tooltip.html-report-full': { pt: 'Abre o relatório completo de monitoramento a partir do consolidado BASE_UNICA_TOTAL.xlsx (leva alguns minutos e só cobre dias já consolidados)', en: 'Opens the full monitoring report from the BASE_UNICA_TOTAL.xlsx consolidated file (takes a few minutes and only covers consolidated days)' },
     'tooltip.click-day': { pt: 'Clique em qualquer dia para ver a auditoria completa', en: 'Click any day to see the complete audit' },
     'tooltip.printable-page': { pt: 'Abrir uma página HTML com o gráfico atual e a tabela dos dados plotados', en: 'Open an HTML page with the current chart and plotted data table' },
     'tooltip.query-table': { pt: 'Consultar tabela diária', en: 'Query daily table' },

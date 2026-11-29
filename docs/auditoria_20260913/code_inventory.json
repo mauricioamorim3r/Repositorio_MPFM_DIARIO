@@ -1,0 +1,2014 @@
+{
+  "files": [
+    {
+      "path": "server.py",
+      "lines": 2607
+    },
+    {
+      "path": "db_schema.py",
+      "lines": 1947
+    },
+    {
+      "path": "mpfm_engine.py",
+      "lines": 1256
+    },
+    {
+      "path": "recon_engine.py",
+      "lines": 532
+    },
+    {
+      "path": "routes\\admin_routes.py",
+      "lines": 171
+    },
+    {
+      "path": "routes\\ai_agent_routes.py",
+      "lines": 494
+    },
+    {
+      "path": "routes\\ai_routes.py",
+      "lines": 1080
+    },
+    {
+      "path": "routes\\alarme_routes.py",
+      "lines": 278
+    },
+    {
+      "path": "routes\\automacao_routes.py",
+      "lines": 178
+    },
+    {
+      "path": "routes\\cards_routes.py",
+      "lines": 117
+    },
+    {
+      "path": "routes\\date_utils.py",
+      "lines": 38
+    },
+    {
+      "path": "routes\\export_routes.py",
+      "lines": 1511
+    },
+    {
+      "path": "routes\\methodology_flow_routes.py",
+      "lines": 834
+    },
+    {
+      "path": "routes\\monthly_reports_routes.py",
+      "lines": 126
+    },
+    {
+      "path": "routes\\mpfm_adjustment_routes.py",
+      "lines": 84
+    },
+    {
+      "path": "routes\\ops_routes.py",
+      "lines": 3705
+    },
+    {
+      "path": "routes\\painel_operador_routes.py",
+      "lines": 995
+    },
+    {
+      "path": "routes\\recon_routes.py",
+      "lines": 804
+    },
+    {
+      "path": "routes\\sep_routes.py",
+      "lines": 347
+    },
+    {
+      "path": "routes\\sgmfm_routes.py",
+      "lines": 181
+    },
+    {
+      "path": "routes\\system_routes.py",
+      "lines": 1838
+    },
+    {
+      "path": "routes\\xml042_routes.py",
+      "lines": 460
+    },
+    {
+      "path": "routes\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "services\\ai_assistant.py",
+      "lines": 338
+    },
+    {
+      "path": "services\\base_unica_performance_patch.py",
+      "lines": 205
+    },
+    {
+      "path": "services\\db_scope.py",
+      "lines": 101
+    },
+    {
+      "path": "services\\deadline_excel_import.py",
+      "lines": 329
+    },
+    {
+      "path": "services\\excel_template_service.py",
+      "lines": 157
+    },
+    {
+      "path": "services\\measurement_dimensions.py",
+      "lines": 64
+    },
+    {
+      "path": "services\\mpfm_adjustment_workbook_service.py",
+      "lines": 547
+    },
+    {
+      "path": "services\\pdf_cache_service.py",
+      "lines": 223
+    },
+    {
+      "path": "services\\streaming_export.py",
+      "lines": 36
+    },
+    {
+      "path": "services\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "services\\ai_tools\\tool_registry.py",
+      "lines": 1304
+    },
+    {
+      "path": "services\\ai_tools\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "services\\alarme\\alarm_import_service.py",
+      "lines": 3
+    },
+    {
+      "path": "services\\alarme\\alarm_service.py",
+      "lines": 397
+    },
+    {
+      "path": "services\\alarme\\__init__.py",
+      "lines": 19
+    },
+    {
+      "path": "services\\cards\\cards_service.py",
+      "lines": 214
+    },
+    {
+      "path": "services\\cards\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "services\\importing\\base_unica_import_service.py",
+      "lines": 781
+    },
+    {
+      "path": "services\\importing\\choke_history_import_service.py",
+      "lines": 160
+    },
+    {
+      "path": "services\\importing\\import_pipeline_service.py",
+      "lines": 587
+    },
+    {
+      "path": "services\\importing\\import_state_service.py",
+      "lines": 27
+    },
+    {
+      "path": "services\\importing\\import_validation_service.py",
+      "lines": 131
+    },
+    {
+      "path": "services\\importing\\input_classification_service.py",
+      "lines": 159
+    },
+    {
+      "path": "services\\importing\\monthly_mpfm_service.py",
+      "lines": 137
+    },
+    {
+      "path": "services\\importing\\monthly_sep_service.py",
+      "lines": 158
+    },
+    {
+      "path": "services\\importing\\monthly_workbook_service.py",
+      "lines": 829
+    },
+    {
+      "path": "services\\importing\\pi_vision_import_service.py",
+      "lines": 206
+    },
+    {
+      "path": "services\\importing\\sep_folder_scan_service.py",
+      "lines": 301
+    },
+    {
+      "path": "services\\importing\\__init__.py",
+      "lines": 6
+    },
+    {
+      "path": "services\\monthly_reports\\monthly_reports_render_service.py",
+      "lines": 370
+    },
+    {
+      "path": "services\\monthly_reports\\monthly_reports_service.py",
+      "lines": 524
+    },
+    {
+      "path": "services\\monthly_reports\\__init__.py",
+      "lines": 8
+    },
+    {
+      "path": "services\\ops\\dashboard_service.py",
+      "lines": 89
+    },
+    {
+      "path": "services\\ops\\monitoring_service.py",
+      "lines": 856
+    },
+    {
+      "path": "services\\ops\\__init__.py",
+      "lines": 11
+    },
+    {
+      "path": "services\\painel_operador\\daily_checklist_service.py",
+      "lines": 1949
+    },
+    {
+      "path": "services\\painel_operador\\staging_service.py",
+      "lines": 4862
+    },
+    {
+      "path": "services\\painel_operador\\__init__.py",
+      "lines": 3
+    },
+    {
+      "path": "services\\recon\\recon_query_service.py",
+      "lines": 124
+    },
+    {
+      "path": "services\\recon\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "services\\sep\\sep_detail_service.py",
+      "lines": 358
+    },
+    {
+      "path": "services\\sep\\sep_view_service.py",
+      "lines": 67
+    },
+    {
+      "path": "services\\sep\\__init__.py",
+      "lines": 8
+    },
+    {
+      "path": "services\\sgmfm\\sgmfm_render_service.py",
+      "lines": 134
+    },
+    {
+      "path": "services\\sgmfm\\sgmfm_service.py",
+      "lines": 956
+    },
+    {
+      "path": "services\\sgmfm\\__init__.py",
+      "lines": 17
+    },
+    {
+      "path": "services\\xml042\\xml042_service.py",
+      "lines": 519
+    },
+    {
+      "path": "services\\xml042\\__init__.py",
+      "lines": 11
+    },
+    {
+      "path": "repositories\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "repositories\\alarme\\alarm_repository.py",
+      "lines": 279
+    },
+    {
+      "path": "repositories\\alarme\\__init__.py",
+      "lines": 3
+    },
+    {
+      "path": "repositories\\cards\\cards_repository.py",
+      "lines": 411
+    },
+    {
+      "path": "repositories\\cards\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "repositories\\importing\\import_repository.py",
+      "lines": 575
+    },
+    {
+      "path": "repositories\\importing\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "repositories\\recon\\recon_repository.py",
+      "lines": 514
+    },
+    {
+      "path": "repositories\\recon\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "repositories\\sep\\sep_repository.py",
+      "lines": 312
+    },
+    {
+      "path": "repositories\\sep\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "repositories\\sgmfm\\sgmfm_repository.py",
+      "lines": 249
+    },
+    {
+      "path": "repositories\\sgmfm\\__init__.py",
+      "lines": 3
+    },
+    {
+      "path": "repositories\\xml042\\xml042_repository.py",
+      "lines": 529
+    },
+    {
+      "path": "repositories\\xml042\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "etl\\ranp44_pe4.py",
+      "lines": 312
+    },
+    {
+      "path": "etl\\__init__.py",
+      "lines": 3
+    },
+    {
+      "path": "etl\\export\\excel_writer.py",
+      "lines": 259
+    },
+    {
+      "path": "etl\\export\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "etl\\sources\\drive_excel.py",
+      "lines": 228
+    },
+    {
+      "path": "etl\\sources\\__init__.py",
+      "lines": 1
+    },
+    {
+      "path": "etl\\validate\\ranp44_rules.py",
+      "lines": 249
+    },
+    {
+      "path": "etl\\validate\\__init__.py",
+      "lines": 1
+    }
+  ],
+  "routes": [
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 20,
+      "method": "get",
+      "path": "/api/cadastro",
+      "async": false
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 24,
+      "method": "post",
+      "path": "/api/cadastro",
+      "async": true
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 30,
+      "method": "post",
+      "path": "/api/cadastro/toggle-ativo",
+      "async": true
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 50,
+      "method": "post",
+      "path": "/api/cadastro/toggle-anp",
+      "async": true
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 65,
+      "method": "post",
+      "path": "/api/edit/{filename}/{sheet}",
+      "async": true
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 104,
+      "method": "get",
+      "path": "/api/chartdata/{filename}/{sheet}",
+      "async": false
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 155,
+      "method": "get",
+      "path": "/api/user-prefs",
+      "async": false
+    },
+    {
+      "file": "routes\\admin_routes.py",
+      "line": 160,
+      "method": "post",
+      "path": "/api/user-prefs",
+      "async": true
+    },
+    {
+      "file": "routes\\ai_agent_routes.py",
+      "line": 125,
+      "method": "post",
+      "path": "/alarms",
+      "async": true
+    },
+    {
+      "file": "routes\\ai_agent_routes.py",
+      "line": 280,
+      "method": "post",
+      "path": "/fechamento",
+      "async": true
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 127,
+      "method": "get",
+      "path": "/status",
+      "async": true
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 138,
+      "method": "post",
+      "path": "/ask",
+      "async": true
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 756,
+      "method": "get",
+      "path": "/keys",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 784,
+      "method": "post",
+      "path": "/keys",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 817,
+      "method": "get",
+      "path": "/logs",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 837,
+      "method": "get",
+      "path": "/notes",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 856,
+      "method": "post",
+      "path": "/notes",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 896,
+      "method": "get",
+      "path": "/actions",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 915,
+      "method": "post",
+      "path": "/actions",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 956,
+      "method": "post",
+      "path": "/actions/{request_id}/approve",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 999,
+      "method": "post",
+      "path": "/actions/{request_id}/archive",
+      "async": false
+    },
+    {
+      "file": "routes\\ai_routes.py",
+      "line": 1013,
+      "method": "post",
+      "path": "/analyze/report",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 49,
+      "method": "get",
+      "path": "/api/alarmes/reference",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 53,
+      "method": "get",
+      "path": "/api/alarmes/summary",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 57,
+      "method": "get",
+      "path": "/api/alarmes",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 101,
+      "method": "get",
+      "path": "/api/alarmes/workbook-inspect",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 110,
+      "method": "get",
+      "path": "/api/alarmes/workbook-preview",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 119,
+      "method": "get",
+      "path": "/api/alarmes/latest-workbook-preview",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 136,
+      "method": "post",
+      "path": "/api/alarmes/import-workbook",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 149,
+      "method": "post",
+      "path": "/api/alarmes/upload-workbook",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 177,
+      "method": "post",
+      "path": "/api/alarmes/upload-pdfs",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 207,
+      "method": "get",
+      "path": "/api/alarmes/latest-pdf-preview",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 222,
+      "method": "get",
+      "path": "/api/alarmes/{alarm_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 233,
+      "method": "post",
+      "path": "/api/alarmes",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 242,
+      "method": "post",
+      "path": "/api/alarmes/{alarm_id}/acknowledge",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 256,
+      "method": "post",
+      "path": "/api/alarmes/{alarm_id}/close",
+      "async": true
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 265,
+      "method": "get",
+      "path": "/api/alarmes/{alarm_id}/actions",
+      "async": false
+    },
+    {
+      "file": "routes\\alarme_routes.py",
+      "line": 271,
+      "method": "post",
+      "path": "/api/alarmes/{alarm_id}/actions",
+      "async": true
+    },
+    {
+      "file": "routes\\automacao_routes.py",
+      "line": 28,
+      "method": "post",
+      "path": "/api/automacao/gerar-petec",
+      "async": false
+    },
+    {
+      "file": "routes\\automacao_routes.py",
+      "line": 74,
+      "method": "get",
+      "path": "/api/automacao/relatorio-base-unica",
+      "async": false
+    },
+    {
+      "file": "routes\\automacao_routes.py",
+      "line": 126,
+      "method": "get",
+      "path": "/api/automacao/exportar-base-unica-excel",
+      "async": false
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 18,
+      "method": "get",
+      "path": "/api/cards/daily",
+      "async": false
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 30,
+      "method": "post",
+      "path": "/api/cards/upsert",
+      "async": true
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 36,
+      "method": "post",
+      "path": "/api/cards/manual",
+      "async": true
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 43,
+      "method": "get",
+      "path": "/api/duplicates/cards",
+      "async": false
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 52,
+      "method": "post",
+      "path": "/api/duplicates/cards/resolve",
+      "async": true
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 78,
+      "method": "delete",
+      "path": "/api/cards/{card_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 90,
+      "method": "get",
+      "path": "/api/deadlines",
+      "async": false
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 96,
+      "method": "post",
+      "path": "/api/deadlines",
+      "async": true
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 102,
+      "method": "post",
+      "path": "/api/deadlines/import-excel",
+      "async": true
+    },
+    {
+      "file": "routes\\cards_routes.py",
+      "line": 115,
+      "method": "delete",
+      "path": "/api/deadlines/{item_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 52,
+      "method": "get",
+      "path": "/api/export-sep-excel",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 378,
+      "method": "get",
+      "path": "/api/export-sep-csv",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 480,
+      "method": "get",
+      "path": "/api/cards/export-pdf",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 671,
+      "method": "get",
+      "path": "/api/export-producao-excel",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 955,
+      "method": "get",
+      "path": "/api/export-excel",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 1064,
+      "method": "get",
+      "path": "/api/export-csv",
+      "async": false
+    },
+    {
+      "file": "routes\\export_routes.py",
+      "line": 1129,
+      "method": "get",
+      "path": "/api/recon/export-excel/{run_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\methodology_flow_routes.py",
+      "line": 692,
+      "method": "get",
+      "path": "/api/methodology-flow/context",
+      "async": false
+    },
+    {
+      "file": "routes\\methodology_flow_routes.py",
+      "line": 706,
+      "method": "get",
+      "path": "/api/methodology-flow/items",
+      "async": false
+    },
+    {
+      "file": "routes\\methodology_flow_routes.py",
+      "line": 715,
+      "method": "post",
+      "path": "/api/methodology-flow/items",
+      "async": true
+    },
+    {
+      "file": "routes\\methodology_flow_routes.py",
+      "line": 757,
+      "method": "put",
+      "path": "/api/methodology-flow/items/{item_id}",
+      "async": true
+    },
+    {
+      "file": "routes\\methodology_flow_routes.py",
+      "line": 803,
+      "method": "delete",
+      "path": "/api/methodology-flow/items/{item_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\methodology_flow_routes.py",
+      "line": 820,
+      "method": "get",
+      "path": "/api/twin/synoptic",
+      "async": false
+    },
+    {
+      "file": "routes\\monthly_reports_routes.py",
+      "line": 54,
+      "method": "get",
+      "path": "/api/monthly-reports/context",
+      "async": false
+    },
+    {
+      "file": "routes\\monthly_reports_routes.py",
+      "line": 64,
+      "method": "get",
+      "path": "/api/monthly-reports/preview",
+      "async": false
+    },
+    {
+      "file": "routes\\monthly_reports_routes.py",
+      "line": 109,
+      "method": "get",
+      "path": "/api/monthly-reports/html",
+      "async": false
+    },
+    {
+      "file": "routes\\mpfm_adjustment_routes.py",
+      "line": 42,
+      "method": "get",
+      "path": "/api/mpfm-adjustments/export",
+      "async": false
+    },
+    {
+      "file": "routes\\mpfm_adjustment_routes.py",
+      "line": 57,
+      "method": "post",
+      "path": "/api/mpfm-adjustments/import/preview",
+      "async": true
+    },
+    {
+      "file": "routes\\mpfm_adjustment_routes.py",
+      "line": 67,
+      "method": "post",
+      "path": "/api/mpfm-adjustments/import/apply",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 899,
+      "method": "get",
+      "path": "/api/dashboard",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 904,
+      "method": "get",
+      "path": "/api/ops/summary",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 1018,
+      "method": "get",
+      "path": "/api/ops/month-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 1965,
+      "method": "get",
+      "path": "/api/ops/poco-riser-diario",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 1969,
+      "method": "get",
+      "path": "/api/ops/poco-riser-diario/export-excel",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2066,
+      "method": "get",
+      "path": "/api/ops/desvio-mensal",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2133,
+      "method": "get",
+      "path": "/api/ops/processing-history",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2196,
+      "method": "get",
+      "path": "/api/ops/mpfm-monitoring",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2223,
+      "method": "get",
+      "path": "/api/ops/mpfm-monitoring/daily-alerts",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2238,
+      "method": "post",
+      "path": "/api/ops/mpfm-monitoring",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2253,
+      "method": "delete",
+      "path": "/api/ops/mpfm-monitoring/{item_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2260,
+      "method": "get",
+      "path": "/api/ops/mpfm-data",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2378,
+      "method": "get",
+      "path": "/api/ops/sep-data",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2515,
+      "method": "get",
+      "path": "/api/ops/alerts",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2607,
+      "method": "get",
+      "path": "/api/ops/chart-meta",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2837,
+      "method": "get",
+      "path": "/api/ops/chart-presets-meta",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 2932,
+      "method": "get",
+      "path": "/api/ops/chart-preset-series",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3162,
+      "method": "get",
+      "path": "/api/ops/chart-series",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3239,
+      "method": "get",
+      "path": "/api/monitoring-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3274,
+      "method": "post",
+      "path": "/api/admin/clear-data",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3283,
+      "method": "post",
+      "path": "/api/admin/restart-db",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3292,
+      "method": "post",
+      "path": "/api/admin/backup-and-clear",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3302,
+      "method": "post",
+      "path": "/api/admin/backup-only",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3312,
+      "method": "get",
+      "path": "/api/admin/cache/stats",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3316,
+      "method": "post",
+      "path": "/api/admin/cache/invalidate",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3321,
+      "method": "get",
+      "path": "/api/admin/recovery/diagnostics",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3420,
+      "method": "post",
+      "path": "/api/admin/recovery/test-db",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3447,
+      "method": "post",
+      "path": "/api/admin/recovery/rebuild-month",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3463,
+      "method": "post",
+      "path": "/api/admin/recovery/recompute-month",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3547,
+      "method": "post",
+      "path": "/api/admin/recovery/sync-sep-month",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3559,
+      "method": "post",
+      "path": "/api/admin/recovery/sanitize-import-history",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3567,
+      "method": "post",
+      "path": "/api/admin/recovery/delete-day",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3578,
+      "method": "post",
+      "path": "/api/admin/recovery/base-unica-import/preview",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3598,
+      "method": "post",
+      "path": "/api/admin/recovery/base-unica-import/apply",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3627,
+      "method": "post",
+      "path": "/api/admin/recovery/backup-zip/restore",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3642,
+      "method": "post",
+      "path": "/api/admin/pi-vision/import",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3663,
+      "method": "get",
+      "path": "/api/admin/pi-vision/summary",
+      "async": false
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3673,
+      "method": "post",
+      "path": "/api/admin/choke-history/import-excel",
+      "async": true
+    },
+    {
+      "file": "routes\\ops_routes.py",
+      "line": 3698,
+      "method": "get",
+      "path": "/api/admin/choke-history/summary",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 22,
+      "method": "get",
+      "path": "/api/painel-operador/mpfm-xml042",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 77,
+      "method": "get",
+      "path": "/api/painel-operador/status",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 82,
+      "method": "get",
+      "path": "/api/painel-operador/overview",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 95,
+      "method": "get",
+      "path": "/api/painel-operador/contract",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 104,
+      "method": "get",
+      "path": "/api/painel-operador/data",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 113,
+      "method": "get",
+      "path": "/api/painel-operador/ihm-reports",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 136,
+      "method": "get",
+      "path": "/api/painel-operador/gas-balance-ihm",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 145,
+      "method": "get",
+      "path": "/api/painel-operador/database-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 149,
+      "method": "get",
+      "path": "/api/painel-operador/data-sources",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 156,
+      "method": "post",
+      "path": "/api/painel-operador/data-sources/validate",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 163,
+      "method": "post",
+      "path": "/api/painel-operador/data-sources/{source_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 172,
+      "method": "get",
+      "path": "/api/painel-operador/staging-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 179,
+      "method": "get",
+      "path": "/api/painel-operador/calibration-control",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 196,
+      "method": "get",
+      "path": "/api/painel-operador/cartas-anp",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 213,
+      "method": "get",
+      "path": "/api/painel-operador/operating-ranges",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 228,
+      "method": "get",
+      "path": "/api/painel-operador/open-nfsms",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 246,
+      "method": "get",
+      "path": "/api/painel-operador/file-index-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 255,
+      "method": "get",
+      "path": "/api/painel-operador/anp-exports-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 264,
+      "method": "get",
+      "path": "/api/painel-operador/daily-checklist-summary",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 271,
+      "method": "get",
+      "path": "/api/painel-operador/daily-checklist/inspect",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 282,
+      "method": "post",
+      "path": "/api/painel-operador/daily-checklist/import",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 295,
+      "method": "get",
+      "path": "/api/painel-operador/daily-checklist",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 319,
+      "method": "get",
+      "path": "/api/painel-operador/tank-balance",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 341,
+      "method": "get",
+      "path": "/api/painel-operador/offspec-tank",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 363,
+      "method": "get",
+      "path": "/api/painel-operador/quality-samples",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 385,
+      "method": "get",
+      "path": "/api/painel-operador/mpfm-fiscal-oil",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 407,
+      "method": "get",
+      "path": "/api/painel-operador/gas-balance",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 429,
+      "method": "post",
+      "path": "/api/painel-operador/file-index/scan",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 436,
+      "method": "post",
+      "path": "/api/painel-operador/anp-exports/import",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 445,
+      "method": "get",
+      "path": "/api/painel-operador/file-index",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 490,
+      "method": "get",
+      "path": "/api/painel-operador/anp-exports",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 529,
+      "method": "get",
+      "path": "/api/painel-operador/xml-validation",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 559,
+      "method": "get",
+      "path": "/api/painel-operador/anp-comparison",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 587,
+      "method": "get",
+      "path": "/api/painel-operador/measured-data",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 613,
+      "method": "get",
+      "path": "/api/painel-operador/measurement-point-dossiers",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 635,
+      "method": "get",
+      "path": "/api/painel-operador/production-days",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 659,
+      "method": "get",
+      "path": "/api/painel-operador/technical-monitor",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 681,
+      "method": "post",
+      "path": "/api/painel-operador/technical-monitor/process",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 690,
+      "method": "post",
+      "path": "/api/painel-operador/measurement-limits",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 699,
+      "method": "post",
+      "path": "/api/painel-operador/sync",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 708,
+      "method": "post",
+      "path": "/api/painel-operador/calendar-pendencies/{pendency_id}/decision",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 717,
+      "method": "post",
+      "path": "/api/painel-operador/proposals/{proposal_id}/decision",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 726,
+      "method": "get",
+      "path": "/api/painel-operador/staging/{record_type}",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 787,
+      "method": "get",
+      "path": "/api/painel-operador/nfsm-abertas-excel",
+      "async": false
+    },
+    {
+      "file": "routes\\painel_operador_routes.py",
+      "line": 859,
+      "method": "get",
+      "path": "/api/painel-operador/dashboard-principal",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 503,
+      "method": "get",
+      "path": "/api/pvt-params",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 507,
+      "method": "get",
+      "path": "/api/recon/mpfm-tags",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 513,
+      "method": "post",
+      "path": "/api/pvt-params",
+      "async": true
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 523,
+      "method": "put",
+      "path": "/api/pvt-params/{pvt_id}",
+      "async": true
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 532,
+      "method": "delete",
+      "path": "/api/pvt-params/{pvt_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 543,
+      "method": "get",
+      "path": "/api/recon/data-check",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 580,
+      "method": "post",
+      "path": "/api/recon/calcular",
+      "async": true
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 771,
+      "method": "get",
+      "path": "/api/recon/runs",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 775,
+      "method": "get",
+      "path": "/api/recon/campaigns",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 779,
+      "method": "get",
+      "path": "/api/recon/campaigns/{campaign_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 786,
+      "method": "get",
+      "path": "/api/recon/runs/{run_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\recon_routes.py",
+      "line": 800,
+      "method": "get",
+      "path": "/api/recon/runs/{run_id}/memorial",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 29,
+      "method": "get",
+      "path": "/api/sep-alignments",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 51,
+      "method": "post",
+      "path": "/api/sep-alignments",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 74,
+      "method": "delete",
+      "path": "/api/sep-alignments/{alignment_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 91,
+      "method": "get",
+      "path": "/api/duplicates/alignments",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 126,
+      "method": "post",
+      "path": "/api/duplicates/alignments/resolve",
+      "async": true
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 169,
+      "method": "get",
+      "path": "/api/duplicates/sep",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 210,
+      "method": "post",
+      "path": "/api/duplicates/sep/resolve",
+      "async": true
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 258,
+      "method": "get",
+      "path": "/api/sep/data",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 270,
+      "method": "get",
+      "path": "/api/sep/fluid-data",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 292,
+      "method": "post",
+      "path": "/api/sep/fluid-row",
+      "async": true
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 308,
+      "method": "delete",
+      "path": "/api/sep/fluid-row",
+      "async": true
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 325,
+      "method": "put",
+      "path": "/api/measurements/{rec_id}",
+      "async": true
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 335,
+      "method": "delete",
+      "path": "/api/measurements/{rec_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\sep_routes.py",
+      "line": 340,
+      "method": "post",
+      "path": "/api/measurements",
+      "async": true
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 38,
+      "method": "get",
+      "path": "/api/sgmfm/summary",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 45,
+      "method": "get",
+      "path": "/api/sgmfm/schema",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 51,
+      "method": "get",
+      "path": "/api/sgmfm/visibility/{record_type}",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 56,
+      "method": "post",
+      "path": "/api/sgmfm/visibility/{record_type}",
+      "async": true
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 63,
+      "method": "get",
+      "path": "/api/sgmfm/{record_type}",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 70,
+      "method": "get",
+      "path": "/api/sgmfm/{record_type}/prefill",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 86,
+      "method": "get",
+      "path": "/api/sgmfm/template/{record_type}",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 101,
+      "method": "get",
+      "path": "/api/sgmfm/{record_type}/{record_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 109,
+      "method": "post",
+      "path": "/api/sgmfm/{record_type}",
+      "async": true
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 136,
+      "method": "delete",
+      "path": "/api/sgmfm/{record_type}/{record_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 142,
+      "method": "post",
+      "path": "/api/sgmfm/{record_type}/{record_id}/duplicate",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 152,
+      "method": "post",
+      "path": "/api/sgmfm/{record_type}/{record_id}/generate-html",
+      "async": false
+    },
+    {
+      "file": "routes\\sgmfm_routes.py",
+      "line": 172,
+      "method": "get",
+      "path": "/api/sgmfm/{record_type}/{record_id}/html",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1271,
+      "method": "get",
+      "path": "/static/{filename:path}",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1279,
+      "method": "get",
+      "path": "/twin/{filename:path}",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1289,
+      "method": "get",
+      "path": "/",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1294,
+      "method": "post",
+      "path": "/api/admin/repair-banks",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1387,
+      "method": "get",
+      "path": "/api/health",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1426,
+      "method": "post",
+      "path": "/api/check-duplicates",
+      "async": true
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1438,
+      "method": "get",
+      "path": "/api/browse-folder",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1455,
+      "method": "post",
+      "path": "/api/check-folder-duplicates",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1473,
+      "method": "post",
+      "path": "/api/process-files",
+      "async": true
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1517,
+      "method": "post",
+      "path": "/api/process-folder",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1563,
+      "method": "post",
+      "path": "/api/latest-day-ingestion/preview",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1567,
+      "method": "post",
+      "path": "/api/latest-day-ingestion/process",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1571,
+      "method": "get",
+      "path": "/api/monthly-gap-scan",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1576,
+      "method": "post",
+      "path": "/api/monthly-gap-scan/import",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1604,
+      "method": "post",
+      "path": "/api/calendar-repair/run",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1685,
+      "method": "post",
+      "path": "/api/sep-folder/preview",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1690,
+      "method": "post",
+      "path": "/api/sep-folder/import",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1710,
+      "method": "get",
+      "path": "/api/auto-folder-monitor",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1714,
+      "method": "post",
+      "path": "/api/auto-folder-monitor",
+      "async": true
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1723,
+      "method": "post",
+      "path": "/api/auto-folder-monitor/run-now",
+      "async": true
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1767,
+      "method": "get",
+      "path": "/api/list-outputs",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1786,
+      "method": "get",
+      "path": "/api/download/{filename}",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1796,
+      "method": "delete",
+      "path": "/api/outputs/{filename}",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1803,
+      "method": "get",
+      "path": "/api/sheets/{filename}",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1815,
+      "method": "get",
+      "path": "/api/view/{filename}",
+      "async": false
+    },
+    {
+      "file": "routes\\system_routes.py",
+      "line": 1819,
+      "method": "get",
+      "path": "/api/view/{filename}/{sheet}",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 54,
+      "method": "get",
+      "path": "/api/xml042/catalog",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 58,
+      "method": "post",
+      "path": "/api/xml042/catalog",
+      "async": true
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 67,
+      "method": "delete",
+      "path": "/api/xml042/catalog/{item_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 72,
+      "method": "get",
+      "path": "/api/xml042/candidates",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 84,
+      "method": "post",
+      "path": "/api/xml042/approve",
+      "async": true
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 129,
+      "method": "post",
+      "path": "/api/xml042/generate",
+      "async": true
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 170,
+      "method": "post",
+      "path": "/api/xml042/batch-process",
+      "async": true
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 271,
+      "method": "get",
+      "path": "/api/xml042/download-batch-zip",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 312,
+      "method": "get",
+      "path": "/api/xml042/documents",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 316,
+      "method": "post",
+      "path": "/api/xml042/import",
+      "async": true
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 394,
+      "method": "get",
+      "path": "/api/xml042/imported",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 404,
+      "method": "get",
+      "path": "/api/xml042/imported-export",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 416,
+      "method": "get",
+      "path": "/api/xml042/preview-document/{item_id}",
+      "async": false
+    },
+    {
+      "file": "routes\\xml042_routes.py",
+      "line": 441,
+      "method": "get",
+      "path": "/api/xml042/download/{item_id}",
+      "async": false
+    }
+  ],
+  "syntax_errors": []
+}

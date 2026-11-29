@@ -1,0 +1,277 @@
+{
+  "duplicate_examples": [
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM corr Gás (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM corr HC (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM corr Total (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM corr Água (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM corr Óleo (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM uncorr Gás (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM uncorr HC (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM uncorr Total (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM uncorr Água (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    },
+    {
+      "day_ref": "2026-07-20",
+      "hour_ref": null,
+      "bank": "B15",
+      "tag": "PE_1",
+      "instrument": "18FT0706",
+      "metric_name": "MPFM uncorr Óleo (t)",
+      "n": 2,
+      "minimum": 0.0,
+      "maximum": 0.0,
+      "runs": "748,775"
+    }
+  ],
+  "sep_hour_ranges": [
+    {
+      "row_kind": "sep",
+      "min_hour": 0,
+      "max_hour": 24,
+      "hours": 25
+    },
+    {
+      "row_kind": "sep_agua_detail",
+      "min_hour": 1,
+      "max_hour": 24,
+      "hours": 24
+    },
+    {
+      "row_kind": "sep_gas_detail",
+      "min_hour": 1,
+      "max_hour": 24,
+      "hours": 24
+    },
+    {
+      "row_kind": "sep_oleo_detail",
+      "min_hour": 1,
+      "max_hour": 24,
+      "hours": 24
+    }
+  ],
+  "last_run_notes": [
+    {
+      "id": 978,
+      "notes_json": "{\"excels\": [\"MPFM_SET_2026.xlsx\"], \"log_lines\": 170, \"import_check\": {\"checked_files\": 8, \"validated_files\": 8, \"problem_files\": [], \"failed_files\": [{\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"sep_oleo\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '20FT0345A' não está no escopo da aplicação para a fase 'sep_oleo' (ponto de medição esperado: '20FT0247'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"sep_agua\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '20FT0346A' não está no escopo da aplicação para a fase 'sep_agua' (ponto de medição esperado: '20FT0251'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '45FT0555' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '45FT0360' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '45FT0627' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '20FT0347' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '20FT0517' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '26FT1501' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tag '26FT1502' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260911000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-10\", \"report_start\": \"2026-09-10 00:00:00\", \"report_end\": \"2026-09-11 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"sep_oleo\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '20FT0345A' não está no escopo da aplicação para a fase 'sep_oleo' (ponto de medição esperado: '20FT0247'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"sep_agua\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '20FT0346A' não está no escopo da aplicação para a fase 'sep_agua' (ponto de medição esperado: '20FT0251'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '45FT0555' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '45FT0360' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '45FT0627' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '20FT0347' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '20FT0517' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '26FT1501' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"sep_gas\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tag '26FT1502' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado.\"}, {\"filename\": \"Run_24Hours1-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}, {\"filename\": \"Run_24Hours2-1.20260910000000.txt\", \"file_type\": \"unknown\", \"content_date\": \"2026-09-09\", \"report_start\": \"2026-09-09 00:00:00\", \"report_end\": \"2026-09-10 00:00:00\", \"message\": \"Tipo do TXT não reconhecido para o separador de teste.\"}]}}"
+    }
+  ],
+  "latest_issues": [
+    {
+      "run_id": 978,
+      "issue_type": "sep_duplicate_candidate",
+      "severity": "info",
+      "day_ref": "2026-09-09",
+      "details": "2 arquivos candidatos para sep_oleo. Um ficou oficial e os demais pendentes para rastreabilidade."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "sep_duplicate_candidate",
+      "severity": "info",
+      "day_ref": "2026-09-10",
+      "details": "2 arquivos candidatos para sep_oleo. Um ficou oficial e os demais pendentes para rastreabilidade."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tipo do TXT não reconhecido para o separador de teste."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tipo do TXT não reconhecido para o separador de teste."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '26FT1502' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '26FT1501' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '20FT0517' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '20FT0347' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '45FT0627' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '45FT0360' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tag '45FT0555' não está no escopo da aplicação para a fase 'sep_gas' (ponto de medição esperado: '20FT0244'). Arquivo não pode ser carregado."
+    },
+    {
+      "run_id": 978,
+      "issue_type": "txt_rule_validation_failed",
+      "severity": "error",
+      "day_ref": "2026-09-09",
+      "details": "Tipo do TXT não reconhecido para o separador de teste."
+    }
+  ],
+  "monthly_plan": [
+    {
+      "id": 7,
+      "parent": 0,
+      "notused": 49,
+      "detail": "SEARCH measurements_curated USING INDEX idx_measurements_curated_export (row_kind=? AND day_ref>? AND day_ref<?)"
+    },
+    {
+      "id": 64,
+      "parent": 0,
+      "notused": 0,
+      "detail": "USE TEMP B-TREE FOR GROUP BY"
+    }
+  ],
+  "active_view": [
+    {
+      "sql": "CREATE VIEW measurements_active AS SELECT * FROM measurements_curated WHERE tag NOT IN ('PE_8','PE_9','PI_2','PI_1','PE_1','PE_EO4','PE_EO10','Riser_P1','Riser_P3','Riser_P6')"
+    }
+  ],
+  "unclosed_runs": [
+    {
+      "id": 902,
+      "started_at": "2026-08-31T12:02:45",
+      "files_count": 630,
+      "source_type": "latest-day",
+      "status": "running"
+    },
+    {
+      "id": 913,
+      "started_at": "2026-09-01T05:38:03",
+      "files_count": 755,
+      "source_type": "folder",
+      "status": "running"
+    }
+  ]
+}

@@ -1,0 +1,764 @@
+{
+  "window": {
+    "start_inclusive": "2026-08-01",
+    "end_exclusive": "2026-10-01"
+  },
+  "measurements_by_month_kind_bank": [
+    {
+      "month": "2026-08",
+      "row_kind": "daily",
+      "bank": "B03",
+      "metric_rows": 1614,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "daily",
+      "bank": "B05",
+      "metric_rows": 2971,
+      "days": 31,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "daily",
+      "bank": "B08",
+      "metric_rows": 1507,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "daily",
+      "bank": "B10",
+      "metric_rows": 2183,
+      "days": 31,
+      "tags": 3,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "daily",
+      "bank": "B13",
+      "metric_rows": 1639,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "daily",
+      "bank": "B15",
+      "metric_rows": 2836,
+      "days": 31,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "hourly",
+      "bank": "B03",
+      "metric_rows": 37802,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "hourly",
+      "bank": "B05",
+      "metric_rows": 69312,
+      "days": 31,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "hourly",
+      "bank": "B08",
+      "metric_rows": 35977,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "hourly",
+      "bank": "B10",
+      "metric_rows": 51254,
+      "days": 31,
+      "tags": 3,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "hourly",
+      "bank": "B13",
+      "metric_rows": 38861,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "hourly",
+      "bank": "B15",
+      "metric_rows": 66271,
+      "days": 31,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "recon",
+      "bank": "B03",
+      "metric_rows": 1116,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "recon",
+      "bank": "B05",
+      "metric_rows": 2232,
+      "days": 31,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "recon",
+      "bank": "B08",
+      "metric_rows": 1116,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "recon",
+      "bank": "B10",
+      "metric_rows": 1674,
+      "days": 31,
+      "tags": 3,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "recon",
+      "bank": "B13",
+      "metric_rows": 1116,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "recon",
+      "bank": "B15",
+      "metric_rows": 2232,
+      "days": 31,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "sep",
+      "bank": "SEP",
+      "metric_rows": 7400,
+      "days": 31,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 6200,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "sep_agua_detail",
+      "bank": "SEP",
+      "metric_rows": 9300,
+      "days": 31,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 9300,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "sep_gas_detail",
+      "bank": "SEP",
+      "metric_rows": 7595,
+      "days": 31,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 7595,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-08",
+      "row_kind": "sep_oleo_detail",
+      "bank": "SEP",
+      "metric_rows": 10036,
+      "days": 31,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 10036,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-08-01",
+      "last_day": "2026-08-31"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "daily",
+      "bank": "B03",
+      "metric_rows": 476,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "daily",
+      "bank": "B05",
+      "metric_rows": 862,
+      "days": 9,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "daily",
+      "bank": "B08",
+      "metric_rows": 441,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "daily",
+      "bank": "B10",
+      "metric_rows": 639,
+      "days": 9,
+      "tags": 3,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "daily",
+      "bank": "B13",
+      "metric_rows": 486,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "daily",
+      "bank": "B15",
+      "metric_rows": 837,
+      "days": 9,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "hourly",
+      "bank": "B03",
+      "metric_rows": 10577,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "hourly",
+      "bank": "B05",
+      "metric_rows": 19921,
+      "days": 9,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "hourly",
+      "bank": "B08",
+      "metric_rows": 10415,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "hourly",
+      "bank": "B10",
+      "metric_rows": 14912,
+      "days": 9,
+      "tags": 3,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "hourly",
+      "bank": "B13",
+      "metric_rows": 11530,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "hourly",
+      "bank": "B15",
+      "metric_rows": 19493,
+      "days": 9,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "recon",
+      "bank": "B03",
+      "metric_rows": 324,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "recon",
+      "bank": "B05",
+      "metric_rows": 576,
+      "days": 8,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "recon",
+      "bank": "B08",
+      "metric_rows": 324,
+      "days": 9,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "recon",
+      "bank": "B10",
+      "metric_rows": 486,
+      "days": 9,
+      "tags": 3,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "recon",
+      "bank": "B13",
+      "metric_rows": 288,
+      "days": 8,
+      "tags": 2,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "recon",
+      "bank": "B15",
+      "metric_rows": 648,
+      "days": 9,
+      "tags": 4,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 0,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-09"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "sep",
+      "bank": "SEP",
+      "metric_rows": 2000,
+      "days": 10,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 2000,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-10"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "sep_agua_detail",
+      "bank": "SEP",
+      "metric_rows": 3000,
+      "days": 10,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 3000,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-10"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "sep_gas_detail",
+      "bank": "SEP",
+      "metric_rows": 2450,
+      "days": 10,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 2450,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-10"
+    },
+    {
+      "month": "2026-09",
+      "row_kind": "sep_oleo_detail",
+      "bank": "SEP",
+      "metric_rows": 4225,
+      "days": 10,
+      "tags": 1,
+      "rows_without_run": 0,
+      "rows_with_sep_source": 4225,
+      "rows_with_raw_file": 0,
+      "first_day": "2026-09-01",
+      "last_day": "2026-09-10"
+    }
+  ],
+  "imports_by_month_type_status": [
+    {
+      "month": "2026-08",
+      "file_type": "daily",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 823
+    },
+    {
+      "month": "2026-08",
+      "file_type": "hourly",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 23367
+    },
+    {
+      "month": "2026-08",
+      "file_type": "sep_agua",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 18
+    },
+    {
+      "month": "2026-08",
+      "file_type": "sep_agua",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 84
+    },
+    {
+      "month": "2026-08",
+      "file_type": "sep_gas",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 18
+    },
+    {
+      "month": "2026-08",
+      "file_type": "sep_gas",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 84
+    },
+    {
+      "month": "2026-08",
+      "file_type": "sep_oleo",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 18
+    },
+    {
+      "month": "2026-08",
+      "file_type": "sep_oleo",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 84
+    },
+    {
+      "month": "2026-09",
+      "file_type": "daily",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 113
+    },
+    {
+      "month": "2026-09",
+      "file_type": "hourly",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 3007
+    },
+    {
+      "month": "2026-09",
+      "file_type": "sep_agua",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 3
+    },
+    {
+      "month": "2026-09",
+      "file_type": "sep_agua",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 42
+    },
+    {
+      "month": "2026-09",
+      "file_type": "sep_gas",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 21
+    },
+    {
+      "month": "2026-09",
+      "file_type": "sep_gas",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 42
+    },
+    {
+      "month": "2026-09",
+      "file_type": "sep_oleo",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 3
+    },
+    {
+      "month": "2026-09",
+      "file_type": "sep_oleo",
+      "publication_status": "legacy",
+      "processed_ok": 1,
+      "files": 45
+    },
+    {
+      "month": "2026-09",
+      "file_type": "unknown",
+      "publication_status": "legacy",
+      "processed_ok": 0,
+      "files": 90
+    }
+  ],
+  "validation_issues_by_month": [
+    {
+      "month": "2026-08",
+      "issue_type": "daily_recovered_from_folder",
+      "issues": 30
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "measurement_overwritten",
+      "issues": 930
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "missing_tag",
+      "issues": 42
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "postcheck_missing_output",
+      "issues": 524
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "recon_rebuild_error",
+      "issues": 1
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "sep_parser_recovered_token",
+      "issues": 3
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "txt_rule_validation_failed",
+      "issues": 54
+    },
+    {
+      "month": "2026-08",
+      "issue_type": "unknown_tag",
+      "issues": 72
+    },
+    {
+      "month": "2026-09",
+      "issue_type": "measurement_overwritten",
+      "issues": 125
+    },
+    {
+      "month": "2026-09",
+      "issue_type": "recon_rebuild_error",
+      "issues": 3
+    },
+    {
+      "month": "2026-09",
+      "issue_type": "sep_duplicate_candidate",
+      "issues": 3
+    },
+    {
+      "month": "2026-09",
+      "issue_type": "txt_rule_validation_failed",
+      "issues": 117
+    }
+  ],
+  "official_duplicate_groups_by_month": []
+}

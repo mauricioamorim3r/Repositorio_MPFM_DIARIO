@@ -1,0 +1,24 @@
+:root {
+  --nk-duration-instant: 90ms;
+  --nk-duration-fast: 140ms;
+  --nk-duration-base: 200ms;
+  --nk-duration-slow: 320ms;
+
+  --nk-ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --nk-ease-out: cubic-bezier(0, 0, .2, 1);
+  --nk-ease-in: cubic-bezier(.4, 0, 1, 1);
+
+  --nk-transition-control: background-color var(--nk-duration-fast) var(--nk-ease-standard),
+                           border-color var(--nk-duration-fast) var(--nk-ease-standard),
+                           color var(--nk-duration-fast) var(--nk-ease-standard),
+                           box-shadow var(--nk-duration-fast) var(--nk-ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --nk-duration-instant: 0ms;
+    --nk-duration-fast: 0ms;
+    --nk-duration-base: 0ms;
+    --nk-duration-slow: 0ms;
+  }
+}

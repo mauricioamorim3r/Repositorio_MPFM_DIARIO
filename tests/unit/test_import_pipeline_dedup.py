@@ -15,7 +15,9 @@ def test_duplicate_pdf_hash_in_same_batch_skips_parse(tmp_path):
         return {
             "date_from": "2026-07-23",
             "date_to": "2026-07-24",
-            "tags": {"Riser_P5": {"instrument": "13FT0367"}},
+            "dt_from": "2026-07-23 00:00:00",
+            "dt_to": "2026-07-24 00:00:00",
+            "tags": {"Riser_P5": {"instrument": "13FT0367", "metrics": {"HC Total (t)": 1.0}}},
         }
 
     result = prepare_ingestion_batches(

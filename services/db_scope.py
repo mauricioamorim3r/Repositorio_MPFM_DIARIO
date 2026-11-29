@@ -36,10 +36,11 @@ def get_scoped_db_conn() -> Callable | None:
     return _db_conn_fn.get()
 
 
-def _default_db_conn(db_path: Path) -> sqlite3.Connection:
+def open_db_connection(db_path: Path) -> sqlite3.Connection:
     conn = sqlite3.connect(str(db_path), timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA busy_timeout = 30000")
+    conn.execute("PRAGMA foreign_keys = ON")
     try:
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA synchronous=NORMAL")
@@ -47,6 +48,9 @@ def _default_db_conn(db_path: Path) -> sqlite3.Connection:
     except Exception:
         pass
     return conn
+
+
+_default_db_conn = open_db_connection
 
 
 def shared_db(db_path: Path, db_conn_factory: Callable | None = None):

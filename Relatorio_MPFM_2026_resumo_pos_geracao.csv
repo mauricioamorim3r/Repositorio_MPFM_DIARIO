@@ -1,0 +1,13 @@
+﻿Mes;Poco;Codigo_ANP;Dias_esperados;Dias_com_XML_origem;XMLs_origem_total;Dias_gerados_agora;Dias_reemitidos_agora;Dias_com_XML_apos_geracao;Dias_sem_XML_apos_geracao;Dias_com_dado_elegivel_app;Dias_sem_candidato_app;Dias_com_multiplos_XML_origem
+08. Agosto;PE_2;86316029925;31;28;29;0;3;31;0;31;0;1
+08. Agosto;PE_4;86316030256;31;30;31;0;1;31;0;31;0;1
+08. Agosto;PE_EO105;86316030028;31;31;31;0;0;31;0;31;0;0
+08. Agosto;PW-104DA;86316030246;31;29;30;0;2;31;0;31;0;1
+09. Setembro;PE_2;86316029925;30;27;50;3;0;30;0;30;0;10
+09. Setembro;PE_4;86316030256;30;29;58;0;1;30;0;30;0;11
+09. Setembro;PE_EO105;86316030028;30;30;46;0;0;30;0;30;0;16
+09. Setembro;PW-104DA;86316030246;30;27;57;3;0;30;0;30;0;14
+10. Outubro;PE_2;86316029925;31;0;0;0;0;0;31;0;31;0
+10. Outubro;PE_4;86316030256;31;0;0;0;0;0;31;0;31;0
+10. Outubro;PE_EO105;86316030028;31;0;0;0;0;0;31;0;31;0
+10. Outubro;PW-104DA;86316030246;31;0;0;0;0;0;31;0;31;0

@@ -3289,3 +3289,13 @@ function bindPainelOperadorEvents() {
 }
 
 bindPainelOperadorEvents();
+
+// Zoom genérico (app.shared.js) para os gráficos de tendência do Painel do Operador
+if (typeof createChartZoomBinding === 'function') {
+  createChartZoomBinding(() => painelOperadorState.tankBalanceChart, { in: 'poTankBalanceChartZoomIn', out: 'poTankBalanceChartZoomOut', reset: 'poTankBalanceChartZoomReset' });
+  createChartZoomBinding(() => painelOperadorState.offspecTankChart, { in: 'poOffspecTankChartZoomIn', out: 'poOffspecTankChartZoomOut', reset: 'poOffspecTankChartZoomReset' });
+  createChartZoomBinding(() => painelOperadorState.qualityChart, { in: 'poQualityChartZoomIn', out: 'poQualityChartZoomOut', reset: 'poQualityChartZoomReset' });
+  createChartZoomBinding(() => painelOperadorState.mpfmFiscalOilChart, { in: 'poMpfmFiscalOilChartZoomIn', out: 'poMpfmFiscalOilChartZoomOut', reset: 'poMpfmFiscalOilChartZoomReset' });
+  createChartZoomBinding(() => painelOperadorState.gasBalanceChart, { in: 'poGasBalanceChartZoomIn', out: 'poGasBalanceChartZoomOut', reset: 'poGasBalanceChartZoomReset' });
+  createChartZoomBinding(() => painelOperadorState.technicalChart, { in: 'poTechnicalTrendChartZoomIn', out: 'poTechnicalTrendChartZoomOut', reset: 'poTechnicalTrendChartZoomReset' });
+}

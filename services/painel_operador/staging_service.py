@@ -8,6 +8,7 @@ import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
@@ -34,7 +35,58 @@ class PainelOperadorStagingService:
         "Gás Diferencial.xlsx": {"family": "a003", "export_name": "Gás Diferencial", "record_kind": "differential_gas"},
         "Falha de Medição.xlsx": {"family": "a039", "export_name": "Falha de Medição", "record_kind": "measurement_failure"},
         "BSW em Linha.xlsx": {"family": "a040", "export_name": "BSW em Linha", "record_kind": "inline_bsw"},
+        "BSW.xlsx": {"family": "a039", "export_name": "BSW", "record_kind": "bsw_failure"},
+        "NFSM Complemento.xlsx": {
+            "family": "a039",
+            "export_name": "NFSM Complemento",
+            "record_kind": "measurement_failure_complement",
+        },
+        "Teste de Poço.xlsx": {"family": "well_test", "export_name": "Teste de Poço", "record_kind": "well_test"},
     }
+    ANP_EXPORT_HEADER_ALIASES = (
+        "Início Período Medição",
+        "Inicio Período Medição",
+        "Fim Período Medição",
+        "Data & Hora Medição",
+        "Data & Hora da Ocorrência",
+        "Data & Hora Falha",
+        "Data e Hora do Teste",
+        "Data & Hora da Detecção",
+        "Data & Hora do Retorno",
+        "Data e Hora da Coleta",
+        "Data e Hora da Aplicação",
+        "Data de Carga do Arquivo",
+        "Tag do Ponto Medição",
+        "Tag do ponto",
+        "Tag do Ponto",
+        "POÇO OPERADOR",
+        "NOME POÇO ANP",
+        "Código do Poço",
+        "Tag do Elemento de Medição",
+        "Código da Falha",
+        "Instalação",
+        "NOME CAMPO",
+        "Código da Instalação",
+        "Código Instalação",
+        "Nº de Série",
+        "No de Série",
+        "N de Série",
+        "Volume Bruto Corrigido (m3)",
+        "Volume Bruto (m3)",
+        "Volume Liquido (m3)",
+        "Volume Líquido (m3)",
+        "% BSW",
+        "BSW (%)",
+        "% Máximo BSW",
+        "BSW Máximo (%)",
+        "Pressão Estática (kPa)",
+        "Pressão Estatica (kPa)",
+        "Temperatura Fluido  (°C)",
+        "Temperatura (°C)",
+        "Tipo de Notificação",
+        "Tipo de Falha",
+        "Arquivo Recebido",
+    )
     TAG_RE = re.compile(r"\b(?:\d{2}[A-Z]{2}\d{4}[A-Z]?|[A-Z]{2}_?\d{1,3}[A-Z]?|PW_?\d{2,3}[A-Z]?|PE_?\d{1,3})\b", re.IGNORECASE)
     ISO_DATE_RE = re.compile(r"\b(20\d{2})[-_\.](\d{2})[-_\.](\d{2})\b")
     COMPACT_DATE_RE = re.compile(r"\b(20\d{2})(\d{2})(\d{2})(?:\d{6})?\b")
@@ -944,19 +996,31 @@ class PainelOperadorStagingService:
                 workbook = load_workbook(path, read_only=True, data_only=True)
                 try:
                     sheet = workbook["Export"] if "Export" in workbook.sheetnames else workbook.worksheets[0]
+                    sheet.reset_dimensions()
                     rows_iter = sheet.iter_rows(values_only=True)
                     headers = next(rows_iter, None)
                     if not headers:
                         source_count["status"] = "empty"
                         continue
                     header_map = {self._normalize_header(value): idx for idx, value in enumerate(headers)}
+                    self._resolve_anp_header_aliases(header_map)
                     for row_number, row in enumerate(rows_iter, start=2):
                         if not any(value not in (None, "") for value in row):
                             continue
+                        populated = [value for value in row if value not in (None, "")]
+                        if len(populated) == 1 and str(populated[0]).strip().lower().startswith("filtros aplicados:"):
+                            continue
                         parsed = self._parse_anp_export_row(filename, meta, path, sheet.title, row_number, row, header_map)
+                        if not any(
+                            parsed[field]
+                            for field in ("tag", "reference_date", "failure_code", "received_file")
+                        ):
+                            continue
                         self._insert_anp_export_row(cur, import_run_id, parsed)
                         source_count["rows"] += 1
                         total_rows += 1
+                    if source_count["rows"] == 0:
+                        source_count["status"] = "empty"
                 finally:
                     workbook.close()
 
@@ -2548,7 +2612,7 @@ class PainelOperadorStagingService:
             mpfm_union = """
                 UNION ALL
                 SELECT tag, '' AS family, tipo AS family_name, MAX(day_ref) AS latest_date, 'mpfm' AS source
-                FROM measurements_curated
+                FROM measurements_active
                 WHERE COALESCE(tag,'')<>'' AND row_kind='daily' AND COALESCE(is_official,1)=1
                   AND (tag=? OR instrument=?)
                 GROUP BY tag, tipo
@@ -2755,7 +2819,7 @@ class PainelOperadorStagingService:
                    SUM(CASE WHEN metric_name='MPFM corr Óleo (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS oil_t,
                    SUM(CASE WHEN metric_name='MPFM corr Gás (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS gas_t,
                    SUM(CASE WHEN metric_name='MPFM corr Água (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS water_t
-            FROM measurements_curated
+            FROM measurements_active
             WHERE {' AND '.join(where)}
             """,
             params,
@@ -2764,7 +2828,7 @@ class PainelOperadorStagingService:
             f"""
             SELECT day_ref, bank, tipo, tag, instrument, metric_name, metric_value,
                    metric_unit, COALESCE(source_file, excel_file, '') AS source_path
-            FROM measurements_curated
+            FROM measurements_active
             WHERE {' AND '.join(where)}
             ORDER BY day_ref DESC, bank ASC, metric_name ASC
             LIMIT 8
@@ -2910,7 +2974,7 @@ class PainelOperadorStagingService:
             mpfm_where.append("(tag=? OR instrument=?)")
             params.extend([filters["tag"], filters["tag"]])
         if not filters.get("category"):
-            subqueries.append(f"SELECT day_ref AS production_date FROM measurements_curated WHERE {' AND '.join(mpfm_where)}")
+            subqueries.append(f"SELECT day_ref AS production_date FROM measurements_active WHERE {' AND '.join(mpfm_where)}")
 
         if not filters.get("family") and not filters.get("tag") and not filters.get("category"):
             subqueries.append("SELECT calendar_date AS production_date FROM painel_operador_calendar_days WHERE calendar_date<>''")
@@ -3070,7 +3134,7 @@ class PainelOperadorStagingService:
                     SUM(CASE WHEN metric_name='MPFM corr Óleo (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS mpfm_oil_t,
                     SUM(CASE WHEN metric_name='MPFM corr Gás (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS mpfm_gas_t,
                     SUM(CASE WHEN metric_name='MPFM corr Água (t)' THEN COALESCE(metric_value,0) ELSE 0 END) AS mpfm_water_t
-                FROM measurements_curated
+                FROM measurements_active
                 WHERE {' AND '.join(where)}
                 GROUP BY day_ref
                 """,
@@ -3165,7 +3229,7 @@ class PainelOperadorStagingService:
                     NULL AS anp_volume_m3,
                     CASE WHEN metric_name = 'MPFM corr HC (t)' THEN metric_value ELSE NULL END AS mpfm_corr_hc_t,
                     '' AS status
-                FROM measurements_curated
+                FROM measurements_active
                 WHERE row_kind='daily' AND COALESCE(is_official,1)=1
             )
             SELECT
@@ -3288,7 +3352,7 @@ class PainelOperadorStagingService:
                     metric_unit,
                     '' AS status,
                     COALESCE(source_file, excel_file, '') AS source_path
-                FROM measurements_curated
+                FROM measurements_active
                 WHERE row_kind='daily' AND COALESCE(is_official,1)=1
             )
             SELECT * FROM measured
@@ -4481,7 +4545,7 @@ class PainelOperadorStagingService:
                 COUNT(DISTINCT tag) AS points_count,
                 COUNT(*) AS row_count,
                 GROUP_CONCAT(DISTINCT bank) AS banks
-            FROM measurements_curated
+            FROM measurements_active
             WHERE day_ref <> ''
               AND row_kind IN ('daily', 'hourly', 'recon', 'sep')
               AND COALESCE(is_official, 1)=1
@@ -4561,13 +4625,29 @@ class PainelOperadorStagingService:
 
         period_start = self._date_text(get("Início Período Medição", "Inicio Período Medição"))
         period_end = self._date_text(get("Fim Período Medição"))
-        event_at = self._date_text(get("Data & Hora Medição", "Data & Hora da Ocorrência"))
+        event_at = self._date_text(
+            get(
+                "Data & Hora Medição",
+                "Data & Hora da Ocorrência",
+                "Data & Hora Falha",
+                "Data e Hora do Teste",
+            )
+        )
         detected_at = self._date_text(get("Data & Hora da Detecção"))
         returned_at = self._date_text(get("Data & Hora do Retorno"))
-        collection_at = self._date_text(get("Data e Hora da Coleta"))
+        collection_at = self._date_text(get("Data e Hora da Coleta", "Data e Hora da Aplicação"))
         file_loaded_at = self._date_text(get("Data de Carga do Arquivo"))
         reference_date = period_start or event_at or detected_at or returned_at or file_loaded_at
-        tag = self._text_value(get("Tag do Ponto Medição", "Tag do ponto", "Tag do Ponto"))
+        tag = self._text_value(
+            get(
+                "Tag do Ponto Medição",
+                "Tag do ponto",
+                "Tag do Ponto",
+                "POÇO OPERADOR",
+                "NOME POÇO ANP",
+                "Código do Poço",
+            )
+        )
         element_tag = self._text_value(get("Tag do Elemento de Medição"))
 
         payload = {
@@ -4596,7 +4676,7 @@ class PainelOperadorStagingService:
             "family": meta["family"],
             "export_name": meta["export_name"],
             "record_kind": meta["record_kind"],
-            "installation": self._text_value(get("Instalação")),
+            "installation": self._text_value(get("Instalação", "NOME CAMPO")),
             "installation_code": self._text_value(get("Código da Instalação", "Código Instalação", "Instalação")),
             "tag": tag,
             "element_tag": element_tag,
@@ -4612,8 +4692,8 @@ class PainelOperadorStagingService:
             "volume_corrigido": self._float_or_none(get("Volume Bruto Corrigido (m3)")),
             "volume_bruto": self._float_or_none(get("Volume Bruto (m3)")),
             "volume_liquido": self._float_or_none(get("Volume Liquido (m3)", "Volume Líquido (m3)")),
-            "bsw_percent": self._float_or_none(get("% BSW")),
-            "bsw_max_percent": self._float_or_none(get("% Máximo BSW")),
+            "bsw_percent": self._float_or_none(get("% BSW", "BSW (%)")),
+            "bsw_max_percent": self._float_or_none(get("% Máximo BSW", "BSW Máximo (%)")),
             "pressure_kpa": self._float_or_none(get("Pressão Estática (kPa)", "Pressão Estatica (kPa)")),
             "temperature_c": self._float_or_none(get("Temperatura Fluido  (°C)", "Temperatura (°C)")),
             "failure_code": self._text_value(get("Código da Falha")),
@@ -4827,6 +4907,20 @@ class PainelOperadorStagingService:
         text = "".join(char for char in text if not unicodedata.combining(char))
         text = re.sub(r"[^a-zA-Z0-9]+", "_", text.lower()).strip("_")
         return text
+
+    def _resolve_anp_header_aliases(self, header_map: dict[str, int]) -> None:
+        source_headers = tuple(header_map.items())
+        for alias in self.ANP_EXPORT_HEADER_ALIASES:
+            normalized_alias = self._normalize_header(alias)
+            if normalized_alias in header_map:
+                continue
+            best_header, best_idx = max(
+                source_headers,
+                key=lambda item: SequenceMatcher(None, normalized_alias, item[0]).ratio(),
+                default=("", -1),
+            )
+            if best_idx >= 0 and SequenceMatcher(None, normalized_alias, best_header).ratio() >= 0.82:
+                header_map[normalized_alias] = best_idx
 
     def _jsonable_cell(self, value: Any) -> Any:
         if isinstance(value, datetime):

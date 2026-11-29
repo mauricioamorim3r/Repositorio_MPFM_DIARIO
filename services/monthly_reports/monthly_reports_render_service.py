@@ -44,6 +44,8 @@ def _summary_cards(summary: dict) -> str:
         ("Dias com XML", summary.get("days_with_xml"), "XML 042 gerado/importado"),
         ("XMLs gerados", summary.get("xml_generated_count"), "pela aplicação"),
         ("XMLs importados", summary.get("xml_imported_count"), "histórico do mês"),
+        ("Dias com PI Vision", summary.get("pi_days"), "envelope coletado"),
+        ("Pontos-dia fora do envelope", summary.get("envelope_days_out_of_range"), "fora da faixa calibrada"),
     ]
     return "".join(
         f"""
@@ -186,6 +188,169 @@ def _group_section(group: dict) -> str:
     """
 
 
+def _range_bar(observed_min, observed_max, limit_min, limit_max) -> str:
+    """Barra SVG: faixa calibrada (cinza) e faixa observada no mês (azul/vermelho se fora)."""
+    if observed_min is None or observed_max is None or limit_min is None or limit_max is None or limit_max <= limit_min:
+        return ""
+    width, height = 120, 10
+
+    def pos(value: float) -> float:
+        return max(0.0, min(1.0, (float(value) - limit_min) / (limit_max - limit_min))) * width
+
+    left, right = pos(observed_min), pos(observed_max)
+    outside = observed_min < limit_min or observed_max > limit_max
+    color = "#c8252a" if outside else "#0b74de"
+    return (
+        f"<svg class='mr-bar' width='{width}' height='{height}' viewBox='0 0 {width} {height}' role='img' "
+        f"aria-label='Faixa observada {_esc(_fmt_num(observed_min))} a {_esc(_fmt_num(observed_max))} dentro de {_esc(_fmt_num(limit_min))} a {_esc(_fmt_num(limit_max))}'>"
+        f"<rect x='0' y='3' width='{width}' height='4' rx='2' fill='#d3dde9'/>"
+        f"<rect x='{left:.1f}' y='1' width='{max(right - left, 2):.1f}' height='8' rx='2' fill='{color}'/></svg>"
+    )
+
+
+def _range_cell(low, avg, high, unit: str, limit: dict) -> str:
+    if low is None and high is None:
+        return "<span class='mr-muted'>sem dado</span>"
+    text = f"{_esc(_fmt_num(low, 2))} – {_esc(_fmt_num(high, 2))} {_esc(unit)}"
+    if avg is not None:
+        text += f"<div class='mr-sub'>média {_esc(_fmt_num(avg, 2))}</div>"
+    return text + _range_bar(low, high, limit.get("min"), limit.get("max"))
+
+
+def _pi_range_cell(rng: dict | None, unit: str) -> str:
+    if not rng:
+        return "<span class='mr-muted'>—</span>"
+    return f"{_esc(_fmt_num(rng['min'], 2))} – {_esc(_fmt_num(rng['max'], 2))} {_esc(unit)}"
+
+
+def _out_param_text(name: str) -> str:
+    # Acima de 95 % de GVF o MPFM sai do modo multifásico e entra em Wet Gas (modelo Anexo 1).
+    return "GVF > 95% (modo Wet Gas)" if name == "GVF" else name
+
+
+def _envelope_section(envelope: dict, groups: list[dict]) -> str:
+    if not envelope:
+        return ""
+    if envelope.get("error"):
+        return f"""
+    <section class="mr-section">
+      <h2>Envelope operacional</h2>
+      <div class='mr-empty'>{_esc(envelope['error'])}</div>
+    </section>"""
+    limits = envelope.get("limits") or {}
+    limit_rows = [
+        [
+            _esc(item.get("label") or key),
+            _esc(item.get("unit") or ""),
+            _esc(_fmt_num(item.get("min")) if item.get("min") is not None else "—"),
+            _esc(_fmt_num(item.get("max")) if item.get("max") is not None else "—"),
+            _esc(item.get("basis") or ""),
+        ]
+        for key, item in limits.items()
+    ]
+    by_tag = {point["tag"]: point for point in envelope.get("points") or []}
+
+    def point_row(point: dict | None, group: dict, role: str) -> list[str]:
+        if not point:
+            return [_esc(group.get(f"{role}_tag") or ""), _esc("sem cadastro de envelope")] + [""] * 11
+        ranges = point.get("pi_ranges") or {}
+        pi_status = point.get("pi_status") or {}
+        bad = pi_status.get("bad_pct")
+        out_params = ", ".join(f"{_out_param_text(name)}: {count}" for name, count in (point.get("params_out") or {}).items()) or "—"
+        return [
+            _esc(point.get("label") or point.get("tag")),
+            _esc(f"{point.get('days_with_data', 0)}/{point.get('days', 0)}"),
+            _esc(point.get("days_producing", 0)),
+            _range_cell(point.get("pressure_min"), point.get("pressure_avg"), point.get("pressure_max"), "barg", limits.get("pressure") or {}),
+            _range_cell(point.get("temperature_min"), point.get("temperature_avg"), point.get("temperature_max"), "°C", limits.get("temperature") or {}),
+            _pi_range_cell(ranges.get("GVF"), "%"),
+            _pi_range_cell(ranges.get("WLR"), "%"),
+            _pi_range_cell(ranges.get("Velocity Mix"), "m/s"),
+            _pi_range_cell(ranges.get("dP Inlet"), "mbar"),
+            _esc(point.get("days_pi_collected", 0)),
+            _esc(f"{point.get('days_out_of_range', 0)} ({out_params})" if point.get("days_out_of_range") else "0"),
+            _esc(point.get("days_incomplete", 0)),
+            _esc(f"{_fmt_num(bad, 1)}%" if bad is not None else "—"),
+        ]
+
+    headers = [
+        "Ponto", "Dias com dado", "Dias produzindo", "Pressão (mín–máx)", "Temperatura (mín–máx)",
+        "GVF PI", "WLR PI", "Vel. mistura PI", "dP entrada PI", "Dias com PI",
+        "Dias fora da faixa", "Dias horas incompletas", "PI leituras Bad",
+    ]
+    group_blocks = []
+    for group in groups:
+        rows = [
+            point_row(by_tag.get(str(group.get("subsea_tag") or "").strip()), group, "subsea"),
+            point_row(by_tag.get(str(group.get("topside_tag") or "").strip()), group, "topside"),
+        ]
+        group_blocks.append(
+            f"<div class='mr-subsection'><h3>{_esc(group.get('title') or '')}</h3>{_section_table(headers, rows, 'Sem dados de envelope.')}</div>"
+        )
+
+    attention = [
+        [
+            _esc(_fmt_day(item.get("day") or "")),
+            _esc(item.get("label") or item.get("tag") or ""),
+            _esc(item.get("status") or ""),
+            _esc(", ".join(_out_param_text(name) for name in item.get("params_out") or []) or "—"),
+            _esc(item.get("hours_data")),
+            _esc(_fmt_num(item.get("pressure_max"), 2)),
+            _esc(_fmt_num(item.get("temperature_max"), 2)),
+            _esc(_fmt_num(item.get("gvf"), 2)),
+            _esc(_fmt_num(item.get("wlr"), 2)),
+            _esc(_fmt_num(item.get("velocity"), 2)),
+            _esc(item.get("pi_quality") or "—"),
+            _esc(_fmt_num(item.get("mass_total_t"), 1)),
+        ]
+        for item in envelope.get("attention_rows") or []
+    ]
+
+    quality_rows = []
+    for point in envelope.get("points") or []:
+        status = point.get("pi_status") or {}
+        if not status:
+            continue
+        bad_days = ", ".join(_fmt_day(day)[:5] for day in status.get("bad_days") or []) or "—"
+        quality_rows.append([
+            _esc(point.get("label") or point.get("tag")),
+            _esc(status.get("days", 0)),
+            _esc(status.get("readings", 0)),
+            _esc(f"{_fmt_num(status.get('bad_pct'), 1)}%"),
+            _esc(bad_days),
+        ])
+
+    flag_rows = []
+    for point in envelope.get("points") or []:
+        status = point.get("pi_status") or {}
+        for variable, counter in (status.get("flags") or {}).items():
+            values = ", ".join(f"{value} (×{count})" for value, count in counter.items())
+            flag_rows.append([_esc(point.get("label") or point.get("tag")), _esc(variable), _esc(values)])
+
+    skipped = envelope.get("skipped_tags") or []
+    skipped_note = f"<p class='mr-copy'>Sem cadastro de envelope: {_esc(', '.join(skipped))}.</p>" if skipped else ""
+    return f"""
+    <section class="mr-section">
+      <h2>Envelope operacional · condições de contorno</h2>
+      <p class="mr-copy">Pressão e temperatura vêm das horas do MPFM no banco; GVF, WLR, velocidade e dP vêm do PI Vision e só existem nos dias coletados ({_esc(envelope.get('pi_days', 0))} dia(s) no recorte).
+      Barra azul = faixa observada no mês; cinza = faixa calibrada; vermelha = observada fora da faixa. Dia fora da faixa considera pressão, temperatura (horas) e GVF, WLR, velocidade (PI).
+      <strong>Origem das faixas:</strong> aba Contorno do Anexo 1 do PW-104DA (MPFM subsea, Bank B15), aplicadas aqui a todos os pontos; confirmar por instrumento. GVF acima de 95% indica mudança para o modo Wet Gas, não falha por si só.</p>
+      {skipped_note}
+      <div class="mr-sections-grid">
+        <div class="mr-subsection"><h3>Faixas de referência (modelo Anexo 1)</h3>{_section_table(["Variável", "Unidade", "Mínimo", "Máximo", "Base"], limit_rows, "Sem limites.")}</div>
+        {"".join(group_blocks)}
+        <div class="mr-subsection"><h3>Dias com atenção no envelope</h3>
+          <p class="mr-copy">GVF/WLR/velocidade são leituras instantâneas do PI Vision: com qualidade Bad ou com o ponto sem fluxo (massa do dia zero), um valor fora da faixa deve ser lido com cautela.</p>
+          {_section_table(["Data", "Ponto", "Status", "Variáveis fora", "Horas c/ dado", "P máx (barg)", "T máx (°C)", "GVF PI (%)", "WLR PI (%)", "Vel. PI (m/s)", "Qualidade PI", "Massa total (t/d)"], attention, "Nenhum dia fora da faixa ou com horas incompletas.")}</div>
+        <div class="mr-subsection"><h3>Qualidade das leituras PI Vision</h3>{_section_table(["Ponto", "Dias coletados", "Leituras", "Leituras Bad", "Dias com leituras Bad (dd/mm)"], quality_rows, "Sem leituras PI Vision no recorte.")}</div>
+        <div class="mr-subsection"><h3>Códigos de status do medidor (PI Vision) diferentes de zero</h3>
+          <p class="mr-copy">Valores brutos (bitfield) lidos do PI Vision; a interpretação depende do manual do FCS320. Leituras Bad = qualidade ruim do PI.</p>
+          {_section_table(["Ponto", "Variável", "Valores (ocorrências)"], flag_rows, "Nenhum código de status diferente de zero nos dias coletados.")}</div>
+      </div>
+    </section>
+    """
+
+
 def _exception_block(title: str, rows: list[dict], empty_message: str) -> str:
     payload = [
         [
@@ -260,6 +425,9 @@ def render_monthly_report_html(payload: dict) -> str:
   .mr-col-resizer:hover::after, .mr-col-resizer.is-dragging::after {{ background:rgba(11,116,222,.62); }}
   .mr-empty {{ padding:16px 20px; color:var(--muted); border:1px dashed var(--line); border-radius:12px; font-size:13px; }}
   .mr-sections-grid {{ display:flex; flex-direction:column; gap:14px; }}
+  .mr-sub {{ font-size:10px; color:var(--muted); }}
+  .mr-muted {{ color:var(--muted); }}
+  .mr-bar {{ display:block; margin:3px auto 0; }}
   .mr-balance-row {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:10px; margin-top:18px; }}
   .mr-balance-card {{ border-radius:14px; padding:14px 18px; border:1px solid var(--line); }}
   .mr-balance-card.oil {{ background:linear-gradient(160deg,#fff9f0,#fef3e2); border-color:#f5d89a; }}
@@ -300,6 +468,7 @@ def render_monthly_report_html(payload: dict) -> str:
     </section>
     {_xml_section(payload.get("xml_rows") or [])}
     {"".join(_group_section(group) for group in groups)}
+    {_envelope_section(payload.get("envelope") or {}, groups)}
     <section class="mr-section">
       <h2>Exceções e validação do mês</h2>
       <p class="mr-copy">Leitura operacional para pendências de cobertura, XML, reconciliação e aderência do separador.</p>

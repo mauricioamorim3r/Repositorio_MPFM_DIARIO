@@ -1,18 +1,21 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pt-BR" xmlns:mso="urn:schemas-microsoft-com:office:office" xmlns:msdt="uuid:C2F41010-65B3-11d1-A29F-00AA00C14882">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Painel local para monitoramento, validação e gestão operacional dos dados MPFM.">
 <title>MPFM Manager Local</title>
 <link rel="icon" type="image/png" href="/static/icons/summary.png">
 <script src="/static/chart.local.js?v=20260720summarybars3"></script>
-<script src="/static/app.i18n.js?v=20260828i18n1"></script>
+<script src="/static/app.i18n.js?v=20261025i18n3"></script>
 <link rel="stylesheet" href="/static/app.base.css?v=20260327theme1">
 <link rel="stylesheet" href="/static/app.layout.css?v=20260721stickycols1">
 <link rel="stylesheet" href="/static/app.methodology_flow.css?v=20260706flow3">
 <link rel="stylesheet" href="/static/app.twin.css?v=20260705twin4">
 <link rel="stylesheet" href="/static/app.dynamic_diagrams.css?v=20260706diag1">
 <link rel="stylesheet" href="/static/app.painel_operador_help.css?v=20260707help1">
+<link rel="stylesheet" href="/static/app.agentes.css?v=1">
+<link rel="stylesheet" href="/static/app.pi_envelope.css?v=20261022bc1">
 
 
 <!--[if gte mso 9]><xml>
@@ -60,6 +63,7 @@
           <button class="navbtn active" type="button" data-page="resumo" aria-current="page"><img class="nav-icon" src="/static/icons/summary.png" alt=""><span data-i18n="page.resumo">Resumo do Mês</span></button>
           <button class="navbtn" type="button" data-page="mpfm"><img class="nav-icon" src="/static/icons/mpfm.png" alt=""><span data-i18n="page.mpfm">Dados MPFM</span></button>
           <button class="navbtn" type="button" data-page="monitoramento"><img class="nav-icon" src="/static/icons/pipeline.png" alt=""><span data-i18n="page.monitoramento">Monitoramento MPFM</span></button>
+          <button class="navbtn" type="button" data-page="envelope"><img class="nav-icon" src="/static/icons/charts.png" alt=""><span>Envelope Operacional</span></button>
           <button class="navbtn" type="button" data-page="cards"><img class="nav-icon" src="/static/icons/cards.png" alt=""><span>Cards Diários</span></button>
           <button class="navbtn" type="button" data-page="graficos"><img class="nav-icon" src="/static/icons/charts.png" alt=""><span>Gráficos</span></button>
         </div>
@@ -72,6 +76,7 @@
           <button class="navbtn" type="button" data-page="xml042"><img class="nav-icon" src="/static/icons/hc.png" alt=""><span data-i18n="page.xml042">XML 042</span></button>
           <button class="navbtn" type="button" data-page="alertas"><img class="nav-icon" src="/static/icons/alerts.png" alt=""><span>Alarmes MPFM</span></button>
           <button class="navbtn" type="button" data-page="painel-operador"><img class="nav-icon" src="/static/icons/pipeline.png" alt=""><span>Painel Operador</span></button>
+          <button class="navbtn" type="button" id="btnOpenMeteringEngineerDashboard"><img class="nav-icon" src="/static/icons/pipeline.png" alt=""><span>Status Diário SGM-FM ↗</span></button>
         </div>
       </section>
       <section class="nav-group" aria-labelledby="nav-recon">
@@ -96,6 +101,7 @@
           <button class="navbtn" type="button" data-page="prazos"><img class="nav-icon" src="/static/icons/deadlines.png" alt=""><span>Prazos</span></button>
           <button class="navbtn" type="button" data-page="cadastro"><img class="nav-icon" src="/static/icons/cadastro.png" alt=""><span>Cadastro</span></button>
           <button class="navbtn" type="button" data-page="assistente"><img class="nav-icon" src="/static/icons/summary.png" alt=""><span>Assistente IA</span></button>
+          <button class="navbtn" type="button" data-page="agentes"><img class="nav-icon" src="/static/icons/pipeline.png" alt=""><span>Agentes IA</span></button>
         </div>
       </section>
     </nav>
@@ -148,8 +154,15 @@
           <button class="btn secondary sm" id="btnToggleSummaryAll" type="button" data-i18n="resumo.btn.collapse">Recolher tudo</button>
           <button class="btn secondary sm" id="btnToggleSummaryCards" type="button" data-i18n="resumo.btn.hide-cards">Ocultar cards</button>
           <button class="btn sm" id="btnRelatorioMesResumo" type="button" data-i18n="resumo.btn.report" data-i18n-title="tooltip.html-report">📋 Relatório HTML do Mês</button>
+          <button class="btn secondary sm" id="btnRelatorioCompletoResumo" type="button" data-i18n="resumo.btn.report-full" data-i18n-title="tooltip.html-report-full">Relatório completo (lento)</button>
+          <button class="btn sm" id="btnRunDataAutomationResumo" type="button" title="Busca no e-mail os PDFs do MPFM e os TXT do separador de testes, organiza na rede, verifica as pastas locais/rede monitoradas e importa os dados novos para o banco.">▶ Executar Automação de Dados</button>
+          <label class="muted fs11" for="piVisionCollectionDay">Dia PI</label>
+          <input class="input" id="piVisionCollectionDay" type="date" aria-label="Dia operacional para coleta PI Vision" style="width:150px">
+          <button class="btn secondary sm" id="btnCollectPiVisionResumo" type="button" title="Coleta o PI Vision para o dia selecionado e grava as leituras na aplicação.">📡 Coletar PI Vision</button>
         </div>
       </div>
+      <div class="muted fs11" id="dataAutomationStatus" style="margin:-6px 0 10px"></div>
+      <div class="muted fs11" id="piVisionCollectionStatus" role="status" aria-live="polite" style="margin:-6px 0 10px"></div>
       <div id="summaryCards" class="summary-kpi-grid"></div>
       <div class="card ops-card mb14">
         <div class="row row--sb-ac-mb10">
@@ -170,6 +183,27 @@
           </div>
         </div>
         <div id="monthCalendar" class="calendar summary-calendar"></div>
+      </div>
+      <div class="card ops-card ops-card--accent mb14">
+        <div class="row row--sb-ac-mb12-wrap">
+          <div>
+            <h3 class="section-title modal-h3">Envelope operacional PI Vision — valores diários</h3>
+            <div class="muted text-muted-11-mt4">Leituras coletadas diretamente do PI por dia e medidor. A qualidade exibida representa o pior estado encontrado na linha.</div>
+          </div>
+          <div class="row row--fe-wrap">
+            <select id="summaryPiEnvelopeTag" class="input f-160" aria-label="Medidor do envelope operacional">
+              <option value="">Todos os medidores</option>
+            </select>
+            <button class="btn secondary sm" type="button" onclick="setPage('envelope')">Abrir análise completa</button>
+          </div>
+        </div>
+        <div id="summaryPiEnvelopeMeta" class="muted fs11 mb10">Carregando leituras PI...</div>
+        <div class="tablewrap pi-envelope-summary-wrap">
+          <table class="table pi-envelope-table">
+            <thead id="summaryPiEnvelopeHead"></thead>
+            <tbody id="summaryPiEnvelopeRows"></tbody>
+          </table>
+        </div>
       </div>
       <div class="summary-split-grid mb14">
         <!-- By bank -->
@@ -248,6 +282,11 @@
           <div id="sumDailyChartLegend" class="text-muted-11 mb8">Aguardando atualização.</div>
           <div id="sumDailyChartHover" class="summary-chart-hover muted">Passe o mouse nas barras para ver os valores do dia. Clique em um dia para sincronizar a composição abaixo.</div>
           <div id="sumDailyChartWrap" class="summary-chart-wrap summary-daily-chart-wrap">
+            <div class="chart-zoom-controls">
+              <button id="sumDailyChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+              <button id="sumDailyChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+              <button id="sumDailyChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+            </div>
             <div id="sumDailyChartStage" class="summary-chart-stage">
               <canvas id="sumDailyChart"></canvas>
             </div>
@@ -313,6 +352,11 @@
           <div id="desvioPairFilterList" class="summary-pair-filter__list"></div>
         </div>
         <div id="desvioChartWrap" class="summary-chart-wrap">
+          <div class="chart-zoom-controls">
+            <button id="desvioChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+            <button id="desvioChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+            <button id="desvioChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+          </div>
           <div id="desvioChartStage" class="summary-chart-stage">
             <canvas id="desvioChart"></canvas>
           </div>
@@ -459,17 +503,19 @@
             <div class="row">
               <label for="folderPath" class="sr-only">Caminho da pasta</label>
               <input id="folderPath" placeholder="Caminho da pasta (ex: C:\dados\2026-03)"
-                class="inp-flex1">
+                class="inp-flex1" list="folderPathHistory" autocomplete="off">
+              <datalist id="folderPathHistory"></datalist>
               <button class="btn" id="processFolderBtn">▶ Processar pasta</button>
             </div>
-            <div class="text-muted-11">Busca PDFs e TXTs em subpastas automaticamente.</div>
+            <div class="text-muted-11">Busca PDFs e TXTs em subpastas automaticamente. Caminhos já usados ficam disponíveis para seleção neste campo.</div>
           </div>
           <div class="card ops-card">
             <h3 class="section-title">Importar SEP diário por pasta</h3>
             <div class="text-muted-11 mb10">A busca manual varre apenas as subpastas FC13, FC14 e FC17. Dentro delas, só analisa arquivos TXT com <strong>Run_24Hours</strong> no nome e ignora arquivos de alarmes, configuração, hourly, daily e monthly.</div>
             <div class="field mb10">
               <label for="sepFolderRoot">Pasta raiz dos Daily Reports</label>
-              <input id="sepFolderRoot" placeholder="Caminho da pasta (ex: C:\Users\...\05. Maio)">
+              <input id="sepFolderRoot" placeholder="Caminho da pasta (ex: C:\Users\...\05. Maio)" list="sepFolderRootHistory" autocomplete="off">
+              <datalist id="sepFolderRootHistory"></datalist>
             </div>
             <div class="field mb10">
               <label for="sepFolderNames">Subpastas pesquisadas</label>
@@ -723,6 +769,133 @@
               <tbody id="monitoringRows"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ PAGE: ENVELOPE OPERACIONAL PI VISION ═══════════════════════════ -->
+    <section class="page page-ops page-pi-envelope" id="page-envelope">
+      <div class="ops-intro ops-intro-monitoring">
+        <div class="ops-intro__copy">
+          <div class="ops-eyebrow">PI Vision · Daily Control</div>
+          <h2 class="ops-intro__title">Envelope operacional diário dos MPFMs</h2>
+          <p class="ops-intro__text">Consulte as variáveis coletadas no PI Vision, preserve a qualidade original e rastreie o arquivo de origem de cada leitura.</p>
+        </div>
+        <div class="ops-intro__meta">
+          <div class="ops-stat">
+            <span class="ops-stat__label">Fonte</span>
+            <strong class="ops-stat__value">PI Vision Daily Control</strong>
+          </div>
+          <div class="ops-stat">
+            <span class="ops-stat__label">Persistência</span>
+            <strong class="ops-stat__value">Excel + SQLite integrado</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card ops-card ops-card--accent mb14" id="boundaryConditionsCard">
+        <div class="row row--sb-ac-mb12-wrap">
+          <div>
+            <h3 class="section-title modal-h3">Condições de contorno diárias por ponto de medição</h3>
+            <div class="muted text-muted-11-mt4">Pressão, temperatura, densidades e vazões (dados horários) e frações, velocidades e dP (PI Vision) por dia e ponto, com status contra as faixas de referência. Escolha uma janela para coletar o PI Vision automaticamente, gerar o relatório e exportar.</div>
+          </div>
+        </div>
+        <div class="row ops-filter-row mb12 row--fe-wrap">
+          <div class="field f-160">
+            <label for="bcDateFrom">De</label>
+            <input class="input" id="bcDateFrom" type="date" aria-label="Data inicial da janela">
+          </div>
+          <div class="field f-160">
+            <label for="bcDateTo">Até</label>
+            <input class="input" id="bcDateTo" type="date" aria-label="Data final da janela">
+          </div>
+          <div class="field" style="flex:0 0 230px">
+            <label for="bcPoint">Ponto de medição</label>
+            <select id="bcPoint"><option value="">Todos os pontos</option></select>
+          </div>
+        </div>
+        <div class="row mb12 row--fe-wrap" role="group" aria-label="Janelas rápidas">
+          <button class="btn secondary sm" type="button" data-bc-preset="yesterday">Ontem</button>
+          <button class="btn secondary sm" type="button" data-bc-preset="7">Últimos 7 dias</button>
+          <button class="btn secondary sm" type="button" data-bc-preset="30">Últimos 30 dias</button>
+          <button class="btn secondary sm" type="button" data-bc-preset="month">Mês atual</button>
+          <button class="btn secondary sm" type="button" data-bc-preset="prevmonth">Mês anterior</button>
+        </div>
+        <div class="row mb12 row--fe-wrap">
+          <button class="btn sm" id="btnBcCollect" type="button" title="Coleta o PI Vision dia a dia para a janela escolhida (máx. 31 dias) e grava as leituras na aplicação.">📡 Coletar PI Vision da janela</button>
+          <button class="btn secondary sm" id="btnBcCancel" type="button" disabled>Cancelar coleta</button>
+          <label class="muted fs11" for="bcForce"><input type="checkbox" id="bcForce"> Recoletar dias já coletados</label>
+          <button class="btn sm" id="btnBcRun" type="button">📋 Gerar relatório</button>
+          <button class="btn secondary sm" id="btnBcXlsx" type="button">⬇ Exportar Excel</button>
+          <button class="btn secondary sm" id="btnBcCsv" type="button">⬇ Exportar CSV</button>
+        </div>
+        <div id="bcStatus" class="muted fs12" role="status" aria-live="polite">Escolha a janela e gere o relatório.</div>
+        <ul id="bcJobDays" class="bc-job-days" aria-label="Andamento da coleta por dia"></ul>
+        <div id="bcSummary" class="monitoring-summary-grid mt14" aria-live="polite"></div>
+        <div class="tablewrap bc-table-wrap mt14">
+          <table class="table pi-envelope-table">
+            <thead>
+              <tr>
+                <th>Data</th><th>Ponto</th><th>Horas</th><th>P mín</th><th>P méd</th><th>P máx</th><th>T méd</th>
+                <th>GVF PI</th><th>WLR PI</th><th>Vel. PI</th><th>dP ent. PI</th><th>Vazão máx. (t/h)</th><th>PI</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="bcRows"><tr><td colspan="14" class="muted">Sem relatório gerado.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="row ops-filter-row mb12 row--fe-wrap">
+        <div class="field f-180">
+          <label for="piEnvelopeTag">Medidor</label>
+          <select id="piEnvelopeTag"><option value="">Todos</option></select>
+        </div>
+        <div class="field f-160">
+          <label for="piEnvelopeQuality">Qualidade</label>
+          <select id="piEnvelopeQuality">
+            <option value="">Todas</option>
+            <option value="Good">Good</option>
+            <option value="Uncertain">Uncertain</option>
+            <option value="Bad">Bad</option>
+            <option value="Error">Error</option>
+            <option value="Unknown">Unknown</option>
+          </select>
+        </div>
+        <button class="btn" id="btnLoadPiEnvelope">Carregar envelope</button>
+        <span id="piEnvelopeStatus" class="muted fs12" role="status" aria-live="polite">Aguardando carga.</span>
+      </div>
+
+      <div id="piEnvelopeSummary" class="monitoring-summary-grid" aria-live="polite"></div>
+
+      <div class="card ops-card ops-card--accent mt14">
+        <div class="row row--sb-ac-mb12-wrap">
+          <div>
+            <h3 class="section-title modal-h3">Valores diários por medidor</h3>
+            <div class="muted text-muted-11-mt4">Uma linha por dia e medidor, com as variáveis do envelope operacional lado a lado.</div>
+          </div>
+        </div>
+        <div class="tablewrap pi-envelope-daily-wrap">
+          <table class="table pi-envelope-table">
+            <thead id="piEnvelopeDailyHead"></thead>
+            <tbody id="piEnvelopeDailyRows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card ops-card mt14">
+        <div class="row row--sb-ac-mb12-wrap">
+          <div>
+            <h3 class="section-title modal-h3">Leituras detalhadas e rastreabilidade</h3>
+            <div class="muted text-muted-11-mt4">Detalhamento por variável, canal, grupo, qualidade e arquivo de origem.</div>
+          </div>
+        </div>
+        <div class="tablewrap pi-envelope-detail-wrap">
+          <table class="table pi-envelope-detail-table">
+            <thead>
+              <tr><th>Dia</th><th>Medidor</th><th>Variável</th><th>Valor</th><th>Qualidade</th><th>Canal</th><th>Grupo</th><th>Arquivo de origem</th></tr>
+            </thead>
+            <tbody id="piEnvelopeDetailRows"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1790,6 +1963,11 @@
             <div class="po-table-meta" id="poTankBalanceMeta">Balanço de tanques normalizado a partir da aba Tank.</div>
             <div id="poTankBalanceSummary" class="po-status-grid"></div>
             <div class="po-trend-wrap mb14">
+              <div class="chart-zoom-controls">
+                <button id="poTankBalanceChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                <button id="poTankBalanceChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+                <button id="poTankBalanceChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+              </div>
               <canvas id="poTankBalanceChart"></canvas>
             </div>
             <div class="tablewrap po-tablewrap mb14">
@@ -1801,6 +1979,11 @@
             <div class="po-table-meta" id="poOffspecTankMeta">Off Spec Tank normalizado a partir do checklist.</div>
             <div id="poOffspecTankSummary" class="po-status-grid"></div>
             <div class="po-trend-wrap mb14">
+              <div class="chart-zoom-controls">
+                <button id="poOffspecTankChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                <button id="poOffspecTankChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+                <button id="poOffspecTankChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+              </div>
               <canvas id="poOffspecTankChart"></canvas>
             </div>
             <div class="tablewrap po-tablewrap mb14">
@@ -1814,6 +1997,11 @@
             <div class="po-table-meta" id="poQualityMeta">Lab-Report/API normalizados para qualidade do óleo.</div>
             <div id="poQualitySummary" class="po-status-grid"></div>
             <div class="po-trend-wrap mb14">
+              <div class="chart-zoom-controls">
+                <button id="poQualityChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                <button id="poQualityChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+                <button id="poQualityChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+              </div>
               <canvas id="poQualityChart"></canvas>
             </div>
             <div class="po-overview-grid mb14">
@@ -1841,6 +2029,11 @@
             <div class="po-table-meta" id="poMpfmFiscalOilMeta">MPFM Subsea x Fiscal-Óleo normalizado a partir do checklist.</div>
             <div id="poMpfmFiscalOilSummary" class="po-status-grid"></div>
             <div class="po-trend-wrap mb14">
+              <div class="chart-zoom-controls">
+                <button id="poMpfmFiscalOilChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                <button id="poMpfmFiscalOilChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+                <button id="poMpfmFiscalOilChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+              </div>
               <canvas id="poMpfmFiscalOilChart"></canvas>
             </div>
             <div class="tablewrap po-tablewrap mb14">
@@ -1854,6 +2047,11 @@
             <div class="po-table-meta" id="poGasBalanceMeta">Balanço de Gás normalizado a partir do checklist.</div>
             <div id="poGasBalanceSummary" class="po-status-grid"></div>
             <div class="po-trend-wrap mb14">
+              <div class="chart-zoom-controls">
+                <button id="poGasBalanceChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+                <button id="poGasBalanceChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+                <button id="poGasBalanceChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+              </div>
               <canvas id="poGasBalanceChart"></canvas>
             </div>
             <div class="tablewrap po-tablewrap mb14">
@@ -1921,6 +2119,11 @@
           </div>
           <div id="poTechnicalRadar" class="po-radar-grid mb14"></div>
           <div class="po-trend-wrap mb14">
+            <div class="chart-zoom-controls">
+              <button id="poTechnicalTrendChartZoomIn" class="chart-zoom-btn" title="Aumentar zoom" aria-label="Aumentar zoom">+</button>
+              <button id="poTechnicalTrendChartZoomOut" class="chart-zoom-btn" title="Diminuir zoom" aria-label="Diminuir zoom">−</button>
+              <button id="poTechnicalTrendChartZoomReset" class="chart-zoom-btn" title="Resetar zoom" aria-label="Resetar zoom">⟲</button>
+            </div>
             <canvas id="poTechnicalTrendChart"></canvas>
           </div>
           <div class="po-overview-grid mb14">
@@ -2214,6 +2417,23 @@
           <input id="deadlineImportPath" value="C:\Users\mauri\Downloads\controle_prazos_RANP44_MPFM_v5_1_corrigido_tabelas.xlsx">
         </div>
         <div id="deadlineImportStatus" class="muted fs12 mt10"></div>
+      </div>
+      <div class="card mb14">
+        <div class="row row--sb-mb10">
+          <div>
+            <h3 class="section-title modal-h3">Importação Calendário Regulatório (marcos por MPFM)</h3>
+            <div class="muted fs12 mt4">Carrega os marcos ANP, D+180, comissionamento e verificações do calendário HTML único (fonte: exportação "Publicar HTML" do calendário). Reimportar atualiza os itens já existentes em vez de duplicar.</div>
+          </div>
+          <div class="row row--8">
+            <button class="btn secondary sm" id="btnPreviewDeadlineCalendar" type="button">Prévia</button>
+            <button class="btn sm" id="btnImportDeadlineCalendar" type="button">Importar / atualizar</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="deadlineCalendarPath">Arquivo HTML do calendário</label>
+          <input id="deadlineCalendarPath" placeholder="Caminho do Calendario_Regulatorio_Bacalhau_*.html exportado">
+        </div>
+        <div id="deadlineCalendarStatus" class="muted fs12 mt10"></div>
       </div>
       <div class="card mb14">
         <div class="row row--10-fe-wrap">
@@ -2829,7 +3049,6 @@
             <label for="aiProviderSel">Provider</label>
             <select id="aiProviderSel" class="input">
               <option value="gemini">Google Gemini</option>
-              <option value="kimi">Moonshot Kimi</option>
             </select>
           </div>
           <div class="field mt10">
@@ -2898,6 +3117,54 @@
           </div>
           <div class="ai-footer-note muted fs11" id="aiFooterNote"></div>
         </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-agentes">
+      <div class="card mb14">
+        <div class="row row--sb-mb10">
+          <div>
+            <h3 class="section-title modal-h3">Ciclo automático</h3>
+            <div class="muted fs12 mt4" id="agentesSchedulerStatus">Carregando…</div>
+          </div>
+          <div class="row row--8">
+            <button class="btn secondary sm" id="btnAgentesPauseAll" type="button">⏸ Pausar todos</button>
+            <button class="btn secondary sm" id="btnAgentesResumeAll" type="button">▶ Retomar todos</button>
+            <button class="btn secondary sm" id="btnAgentesRefresh" type="button">↻ Atualizar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb14">
+        <div class="row row--sb-mb10">
+          <h3 class="section-title modal-h3">Agentes — visão geral</h3>
+          <div class="muted fs12" id="agentesGridSummary"></div>
+        </div>
+        <div id="agentesGrid"></div>
+      </div>
+
+      <div class="card" id="agentesDetailCard" style="display:none">
+        <div class="row row--sb-mb10">
+          <div>
+            <h3 class="section-title modal-h3" id="agentesDetailTitle">—</h3>
+            <div class="muted fs12 mt4" id="agentesDetailSubtitle"></div>
+          </div>
+          <div class="row row--8">
+            <button class="btn sm" id="btnAgentesRunNow" type="button">▶ Rodar agora</button>
+            <button class="btn secondary sm" id="btnAgentesPauseToggle" type="button">⏸ Pausar</button>
+            <button class="btn secondary sm" id="btnAgentesCloseDetail" type="button">✕ Fechar</button>
+          </div>
+        </div>
+        <div class="agentes-tabs" id="agentesTabs">
+          <button class="agentes-tab active" type="button" data-tab="visao">Visão Geral</button>
+          <button class="agentes-tab" type="button" data-tab="achados">Achados</button>
+          <button class="agentes-tab" type="button" data-tab="acoes">Ações/Propostas</button>
+          <button class="agentes-tab" type="button" data-tab="config">Configuração</button>
+        </div>
+        <div class="agentes-tabpane active" id="agentesTab-visao"></div>
+        <div class="agentes-tabpane" id="agentesTab-achados"></div>
+        <div class="agentes-tabpane" id="agentesTab-acoes"></div>
+        <div class="agentes-tabpane" id="agentesTab-config"></div>
       </div>
     </section>
 
@@ -3136,7 +3403,8 @@
       </div>
       <div class="monitor-folder-form">
         <div class="cfg-folder-row">
-          <input id="autoFolderPath" class="input flex1" placeholder="Caminho da pasta monitorada (ex: C:\\dados\\MPFM\\Mar-2026)" aria-label="Caminho da pasta monitorada">
+          <input id="autoFolderPath" class="input flex1" placeholder="Caminho da pasta monitorada (ex: C:\\dados\\MPFM\\Mar-2026)" aria-label="Caminho da pasta monitorada" list="autoFolderPathHistory" autocomplete="off">
+          <datalist id="autoFolderPathHistory"></datalist>
           <button class="btn secondary sm" id="btnBrowseFolder" type="button" title="Abrir explorador para escolher a pasta" aria-label="Procurar pasta no explorador">📂 Procurar</button>
         </div>
         <input id="autoFolderLabel" class="input" placeholder="Descrição opcional (ex: Bacalhau março)" aria-label="Descrição opcional da pasta monitorada">
@@ -3296,16 +3564,16 @@
   </div>
 </div>
 
-<script src="/static/app.shared.js?v=20260730summaryboot1"></script>
-<script src="/static/app.summary.js?v=20260730summaryboot1"></script>
-<script src="/static/app.system.js?v=20260702recovery1"></script>
-<script src="/static/app.main.js?v=20260730summaryboot1"></script>
+<script src="/static/app.shared.js?v=20261016modalfocus1"></script>
+<script src="/static/app.summary.js?v=20261025report3"></script>
+<script src="/static/app.system.js?v=20260928recentpaths1"></script>
+<script src="/static/app.main.js?v=20261022bc1"></script>
 <!-- ── Painel Operador: Ajuda Contextual ────────────────────── -->
 <!-- Overlay escuro -->
 <div id="poHelpOverlay" class="po-help-overlay" role="presentation" aria-hidden="true"></div>
 
 <!-- Drawer lateral de ajuda -->
-<aside id="poHelpDrawer" class="po-help-drawer" role="complementary" aria-label="Ajuda do Painel Operador" aria-hidden="true">
+<aside id="poHelpDrawer" class="po-help-drawer" role="complementary" aria-label="Ajuda do Painel Operador" aria-hidden="true" inert>
   <div class="po-help-header">
     <span class="po-help-header__icon" id="poHelpHeaderIcon">❓</span>
     <div class="po-help-header__titles">

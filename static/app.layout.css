@@ -629,6 +629,12 @@
   background:rgba(18,33,51,.74);
   overflow:hidden;
 }
+.monitoring-focus-panel--full{
+  grid-column:1 / -1;
+}
+.monitoring-focus-deviation-table td.num{
+  white-space:nowrap;
+}
 .monitoring-focus-panel__title{
   padding:10px 12px;
   font-size:12px;
@@ -4156,10 +4162,15 @@ body[data-theme="light"] .file-item{
 .f-1-minw140{flex:1;min-width:140px}.f-1-minw220{flex:1;min-width:220px}
 .f-11-220{flex:1 1 220px}.f-11-280{flex:1 1 280px}
 /* Poço x Riser daily table alert cells */
-.poco-riser-alert{background:rgba(239,90,90,.18);color:#ef5a5a;font-weight:700;border-radius:4px}
-/* Poco-riser table with two-row sticky header */
-.poco-riser-table thead .poco-riser-header-row-1 th{position:sticky!important;top:0!important;z-index:11!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
-.poco-riser-table thead .poco-riser-header-row-2 th{position:sticky!important;top:42px!important;z-index:10!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+.poco-riser-alert{background:rgba(239,90,90,.18);color:#ef5a5a;font-weight:700;border-radius:4px;padding:2px 6px}
+.poco-riser-ok{background:rgba(35,193,107,.16);color:var(--green);font-weight:700;border-radius:4px;padding:2px 6px}
+.poco-riser-tier-icon{margin-left:4px;font-size:12px;cursor:help}
+.poco-riser-group-header td{background:var(--panel2)!important;color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.03em;font-size:12px;padding:8px 10px;border-top:2px solid var(--accent);position:sticky;left:0}
+/* Poco-riser table with two-row sticky header. Row 1 gets an explicit height
+   (fits the 2-line "% Desvio HC / ±10%" label) so Row 2's sticky offset is a
+   reliable, matching value instead of guessing a magic number independently. */
+.poco-riser-table thead .poco-riser-header-row-1 th{position:sticky!important;top:0!important;height:54px!important;z-index:11!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
+.poco-riser-table thead .poco-riser-header-row-2 th{position:sticky!important;top:54px!important;z-index:10!important;box-shadow:0 1px 0 rgba(255,255,255,.06)!important}
 .poco-riser-subsea-head{background:#173a58!important;color:#8fd3ff!important}
 .poco-riser-topside-head{background:#3a275a!important;color:#e0c8ff!important}
 .poco-riser-subsea-cell{background:rgba(38,160,255,.06)}
@@ -4195,10 +4206,6 @@ body[data-theme="dark"] .poco-riser-subsea-head{background:rgba(38,160,255,.15)!
 body[data-theme="dark"] .poco-riser-topside-head{background:rgba(168,85,247,.15)!important;color:#b794f6!important}
 body[data-theme="dark"] .poco-riser-subsea-cell{background:rgba(38,160,255,.08)}
 body[data-theme="dark"] .poco-riser-topside-cell{background:rgba(168,85,247,.08)}
-/* Sticky headers for poco-riser table */
-.poco-riser-table thead th{position:sticky;z-index:10}
-.poco-riser-header-row-1 th{top:0}
-.poco-riser-header-row-2 th{top:41px}
 #pocoRiserTableWrap{overflow:auto;max-height:calc(100vh - 280px)}
 /* Select/input */
 .sel-month{width:140px;background:var(--panel2);border-color:var(--line);padding:8px 10px}

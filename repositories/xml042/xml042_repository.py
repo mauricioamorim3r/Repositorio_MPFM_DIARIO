@@ -182,7 +182,7 @@ class Xml042Repository:
                     MAX(CASE WHEN metric_name='PVT mass Água (t)' THEN metric_value END)
                 ) AS water_t,
                 COUNT(DISTINCT CASE WHEN row_kind='hourly' THEN hour_ref END) AS hours_available
-            FROM measurements_curated
+            FROM measurements_active
             WHERE row_kind IN ('daily', 'hourly')
               AND day_ref BETWEEN ? AND ?
               AND bank<>'' AND bank<>'SEP'

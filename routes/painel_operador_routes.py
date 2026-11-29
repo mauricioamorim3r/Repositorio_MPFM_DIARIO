@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from fastapi import Body, HTTPException
@@ -794,10 +794,18 @@ def register_painel_operador_routes(app, ctx: dict) -> None:
             falhas_path = base_path / "Falha de Medição.xlsx"
             parecer_path = base_path / "Parecer.xlsx"
             
-            if not falhas_path.exists():
-                raise HTTPException(status_code=404, detail=f"Arquivo não encontrado: {falhas_path}")
-            if not parecer_path.exists():
-                raise HTTPException(status_code=404, detail=f"Arquivo não encontrado: {parecer_path}")
+            missing = [str(path) for path in (falhas_path, parecer_path) if not path.exists()]
+            if missing:
+                return {
+                    "available": False,
+                    "status": "source_not_configured",
+                    "message": "Fonte de NFSM não configurada. O restante do painel permanece disponível.",
+                    "missing_sources": missing,
+                    "total_falhas": None,
+                    "total_com_parecer": None,
+                    "total_abertas": None,
+                    "abertas": [],
+                }
             
             # Ler arquivos Excel
             df_falhas = pd.read_excel(falhas_path)
@@ -844,6 +852,7 @@ def register_painel_operador_routes(app, ctx: dict) -> None:
                 })
             
             return {
+                "available": True,
                 "total_falhas": len(todas_falhas),
                 "total_com_parecer": len(com_parecer),
                 "total_abertas": len(codigos_abertos),
@@ -945,7 +954,7 @@ def register_painel_operador_routes(app, ctx: dict) -> None:
             
             # Verificar se há dados dos últimos 3 dias
             for i in range(1, 4):
-                dia_check = date(hoje.year, hoje.month, hoje.day - i)
+                dia_check = hoje - timedelta(days=i)
                 dia_str = dia_check.isoformat()
                 tem_dados = any(str(c.get("data", "")) == dia_str for c in comparacoes_mes)
                 if not tem_dados:

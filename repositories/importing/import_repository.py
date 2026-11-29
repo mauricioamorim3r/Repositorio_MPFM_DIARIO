@@ -3,13 +3,15 @@ from __future__ import annotations
 from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
+import shutil
 
 
 class ImportRepository:
-    def __init__(self, db_conn, file_sha1_fn, infer_metric_unit_fn):
+    def __init__(self, db_conn, file_sha1_fn, infer_metric_unit_fn, evidence_dir: Path | None = None):
         self._db_conn = db_conn
         self._file_sha1 = file_sha1_fn
         self._infer_metric_unit = infer_metric_unit_fn
+        self._evidence_dir = Path(evidence_dir) if evidence_dir else None
         self._batch_conn = None
         self._batch_depth = 0
 
@@ -77,8 +79,9 @@ class ImportRepository:
             conn.execute(
                 """INSERT INTO files_imported(
                     run_id, filename, ext, file_type, unit_code, meter_id, location, content_date, report_start,
-                    report_end, excel_month, identity_key, time_source, file_hash, processed_ok, message, created_at
-                ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    report_end, excel_month, identity_key, time_source, file_hash, processed_ok,
+                    publication_status, message, created_at
+                ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (
                     run_id,
                     filename,
@@ -95,6 +98,7 @@ class ImportRepository:
                     time_source or "",
                     file_hash or "",
                     1 if processed_ok else 0,
+                    "validated" if processed_ok else "rejected",
                     message,
                     datetime.now().isoformat(timespec="seconds"),
                 ),
@@ -109,6 +113,15 @@ class ImportRepository:
         except Exception:
             file_hash = ""
             file_size = 0
+        archived_path = source_path
+        if file_hash and self._evidence_dir and source_path.is_file():
+            suffix = source_path.suffix.lower()
+            archived_path = self._evidence_dir / file_hash[:2] / f"{file_hash}{suffix}"
+            archived_path.parent.mkdir(parents=True, exist_ok=True)
+            if not archived_path.exists():
+                temp_path = archived_path.with_suffix(archived_path.suffix + ".tmp")
+                shutil.copy2(source_path, temp_path)
+                temp_path.replace(archived_path)
         conn, owns_conn = self._borrow_conn()
         try:
             cur = conn.cursor()
@@ -121,7 +134,7 @@ class ImportRepository:
                 (
                     run_id,
                     source_path.name,
-                    str(source_path),
+                    str(archived_path),
                     source_type,
                     meta.get("ext", ""),
                     meta.get("file_type", ""),
@@ -154,6 +167,7 @@ class ImportRepository:
                        processed_ok, message, created_at
                 FROM files_imported
                 WHERE identity_key=? AND COALESCE(processed_ok,1)=1
+                  AND COALESCE(publication_status,'legacy') IN ('published','legacy')
                 ORDER BY id DESC
                 LIMIT 1
                 """,
@@ -175,6 +189,7 @@ class ImportRepository:
                        processed_ok, message, created_at
                 FROM files_imported
                 WHERE file_hash=? AND COALESCE(processed_ok,1)=1
+                  AND COALESCE(publication_status,'legacy') IN ('published','legacy')
                   AND (
                     ext<>'pdf'
                     OR EXISTS (
@@ -197,6 +212,24 @@ class ImportRepository:
             return dict(row) if row else None
         finally:
             self._finish_read(conn, owns_conn)
+
+    def mark_run_publication(self, run_id: int, status: str, excel_month: str = "") -> None:
+        if status not in {"published", "failed"}:
+            raise ValueError(f"publication status inválido: {status}")
+        conn, owns_conn = self._borrow_conn()
+        try:
+            month_sql = " AND excel_month=?" if excel_month else ""
+            params = [status, int(run_id)]
+            if excel_month:
+                params.append(excel_month)
+            conn.execute(
+                """UPDATE files_imported SET publication_status=?
+                   WHERE run_id=? AND COALESCE(processed_ok,1)=1
+                     AND COALESCE(publication_status,'legacy')='validated'""" + month_sql,
+                params,
+            )
+        finally:
+            self._finish_write(conn, owns_conn)
 
     def log_parsing_event(
         self,
@@ -323,8 +356,11 @@ class ImportRepository:
                 "Status Óleo",
                 "Status HC",
                 "Status Água",
+                "_source_file_raw_id",
+                "_source_filename",
             }
             metric_rows = []
+            raw_metric_rows = []
             for row in rows:
                 day_ref = row.get("Dia ref.") or row.get("Dia") or ""
                 hour_ref = row.get("Hora")
@@ -333,6 +369,8 @@ class ImportRepository:
                 tipo = row.get("Tipo", "")
                 tag = row.get("TAG", "")
                 instrument = row.get("Instrumento", "")
+                source_filename = row.get("_source_filename") or row.get("Fonte") or row.get("SourceFile") or ""
+                source_file_raw_id = row.get("_source_file_raw_id")
                 row_kind = "hourly" if sheet_name.startswith("HOURLY_") else "daily" if sheet_name.startswith("DAILY_") else "recon"
                 for col, value in row.items():
                     if col in protected:
@@ -341,7 +379,7 @@ class ImportRepository:
                         metric_rows.append(
                             (
                                 run_id,
-                                instrument or "",
+                                source_filename,
                                 excel_file,
                                 sheet_name,
                                 row_kind,
@@ -357,8 +395,11 @@ class ImportRepository:
                                 self._infer_metric_unit(col),
                                 1,
                                 now,
+                                source_file_raw_id,
                             )
                         )
+                        if source_file_raw_id:
+                            raw_metric_rows.append((run_id, int(source_file_raw_id), row_kind, day_ref, int(hour_ref) if isinstance(hour_ref, (int, float)) else None, bank, tag, instrument, col, str(value), self._infer_metric_unit(col), now))
             if metric_rows:
                 targets = {
                     (
@@ -366,29 +407,54 @@ class ImportRepository:
                         item[5],
                         item[7],
                         item[6],
+                        item[10],
+                        item[11],
                     )
                     for item in metric_rows
                 }
-                for row_kind, day_ref, bank, hour_ref in targets:
+                for row_kind, day_ref, bank, hour_ref, tag, instrument in targets:
                     if hour_ref is None:
                         conn.execute(
                             """DELETE FROM measurements_curated
-                               WHERE row_kind=? AND day_ref=? AND bank=? AND hour_ref IS NULL""",
-                            (row_kind, day_ref, bank),
+                               WHERE row_kind=? AND day_ref=? AND bank=? AND hour_ref IS NULL
+                                 AND tag=? AND instrument=?""",
+                            (row_kind, day_ref, bank, tag, instrument),
                         )
                     else:
                         conn.execute(
                             """DELETE FROM measurements_curated
-                               WHERE row_kind=? AND day_ref=? AND bank=? AND hour_ref=?""",
-                            (row_kind, day_ref, bank, hour_ref),
+                               WHERE row_kind=? AND day_ref=? AND bank=? AND hour_ref=?
+                                 AND tag=? AND instrument=?""",
+                            (row_kind, day_ref, bank, hour_ref, tag, instrument),
                         )
-                conn.executemany(
-                    """INSERT INTO measurements_curated(
-                        run_id, source_file, excel_file, sheet_name, row_kind, day_ref, hour_ref,
-                        bank, loop, tipo, tag, instrument, metric_name, metric_value, metric_unit, is_official, created_at
-                    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
-                    metric_rows,
-                )
+                curated_columns = {row[1] for row in conn.execute("PRAGMA table_info(measurements_curated)")}
+                if "source_file_raw_id" in curated_columns:
+                    conn.executemany(
+                        """INSERT INTO measurements_curated(
+                            run_id, source_file, excel_file, sheet_name, row_kind, day_ref, hour_ref,
+                            bank, loop, tipo, tag, instrument, metric_name, metric_value, metric_unit,
+                            is_official, created_at, source_file_raw_id
+                        ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        metric_rows,
+                    )
+                else:
+                    conn.executemany(
+                        """INSERT INTO measurements_curated(
+                            run_id, source_file, excel_file, sheet_name, row_kind, day_ref, hour_ref,
+                            bank, loop, tipo, tag, instrument, metric_name, metric_value, metric_unit,
+                            is_official, created_at
+                        ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        [item[:17] for item in metric_rows],
+                    )
+                has_raw = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='measurements_raw'").fetchone()
+                if has_raw and raw_metric_rows:
+                    conn.executemany(
+                        """INSERT INTO measurements_raw(
+                            run_id, source_file_raw_id, row_kind, content_date, hour_ref, bank, tag,
+                            instrument, metric_name, metric_value_raw, metric_unit_raw, created_at
+                        ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        raw_metric_rows,
+                    )
         finally:
             self._finish_write(conn, owns_conn)
 

@@ -1,0 +1,30 @@
+[
+  {
+    "tag": "PE_1",
+    "groups_n": 22,
+    "nonzero": 0,
+    "first_day": "2026-07-20",
+    "last_day": "2026-07-20"
+  },
+  {
+    "tag": "PI_1",
+    "groups_n": 22,
+    "nonzero": 0,
+    "first_day": "2026-07-20",
+    "last_day": "2026-07-20"
+  },
+  {
+    "tag": "PI_2",
+    "groups_n": 22,
+    "nonzero": 0,
+    "first_day": "2026-07-20",
+    "last_day": "2026-07-20"
+  },
+  {
+    "tag": "PW-104DA",
+    "groups_n": 27,
+    "nonzero": 25,
+    "first_day": "2026-07-20",
+    "last_day": "2026-07-20"
+  }
+]

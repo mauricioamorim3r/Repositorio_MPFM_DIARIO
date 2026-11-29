@@ -172,20 +172,329 @@ function bindSummaryVisibilityControls() {
 function bindSummaryMonthReportButton() {
   if (window.__summaryMonthReportButtonBound) return;
   window.__summaryMonthReportButtonBound = true;
-  const btn = document.getElementById('btnRelatorioMesResumo');
-  if (!btn) return;
-  btn.onclick = () => {
+  const setStatus = (html) => {
+    const statusHost = document.getElementById('dataAutomationStatus');
+    if (statusHost) statusHost.innerHTML = html;
+  };
+  const selectedMonth = () => {
     const month = document.getElementById('globalMonth')?.value || '';
-    const params = new URLSearchParams();
+    if (/^\d{4}-\d{2}$/.test(month)) return month;
+    const now = new Date();
+    return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  };
+
+  // Relatório rápido (banco da aplicação). Antes de abrir, coleta no PI Vision os dias do mês sem leituras.
+  // A aba é aberta já no clique (antes de qualquer await) para não ser bloqueada como pop-up.
+  const quickBtn = document.getElementById('btnRelatorioMesResumo');
+  if (quickBtn) {
+    quickBtn.onclick = async () => {
+      if (quickBtn.disabled) return;
+      const month = selectedMonth();
+      const reportUrl = `${API}/monthly-reports/html?` + new URLSearchParams({ month }).toString();
+      const originalLabel = quickBtn.textContent;
+      const win = window.open('', '_blank');
+      const tabMessage = (text) => {
+        try {
+          if (!win || win.closed) return;
+          if (!win.document.getElementById('msg')) {
+            win.document.write('<title>Relatório mensal</title><p id="msg" style="font:16px sans-serif;padding:24px"></p>');
+          }
+          win.document.getElementById('msg').textContent = text;
+        } catch (_) { /* aba fechada ou navegada */ }
+      };
+      let opened = false;
+      const openReport = () => {
+        if (opened) return;
+        opened = true;
+        if (win && !win.closed) win.location.href = reportUrl;
+      };
+      const sleep = (ms) => new Promise(resolve => window.setTimeout(resolve, ms));
+      const fmtDay = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+      const dayCounts = (job) => {
+        const days = job?.days || [];
+        const count = (status) => days.filter(item => item.status === status).length;
+        return { ok: count('ok'), skipped: count('skipped'), failed: count('error') + count('partial'), cancelled: count('cancelled') };
+      };
+
+      quickBtn.disabled = true;
+      quickBtn.textContent = '⏳ Preparando…';
+      try {
+        setStatus(`Verificando dias de ${month} sem coleta do PI Vision…`);
+        tabMessage('Verificando dias sem coleta do PI Vision…');
+        const prepResp = await fetch(`${API}/monthly-reports/prepare`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ month }),
+        });
+        const prep = await prepResp.json().catch(() => ({}));
+        if (!prepResp.ok) throw new Error(prep.detail || `HTTP ${prepResp.status}`);
+
+        let job = prep.job;
+        let skipWaiting = false;
+        let collectionNote = '';
+        if (prep.needs_collection && job && job.status === 'running') {
+          quickBtn.textContent = '⏳ Coletando PI Vision…';
+          const missingTxt = (prep.missing_days || []).map(fmtDay).join(', ');
+          while (job.status === 'running' && !skipWaiting) {
+            const current = (job.days || []).find(item => item.status === 'running');
+            const progress = `Coletando PI Vision: ${job.done}/${job.total} dia(s)` + (current ? ` · coletando ${fmtDay(current.day)}` : '');
+            tabMessage(`${progress}. O relatório abre ao terminar.`);
+            setStatus(`${progress}. Dias sem coleta: ${missingTxt}. ` +
+              `<a href="#" id="piPrepOpenNow">Abrir agora</a> (a coleta continua em segundo plano) · ` +
+              `<a href="#" id="piPrepCancel">Cancelar a coleta e abrir</a>`);
+            document.getElementById('piPrepOpenNow')?.addEventListener('click', (event) => { event.preventDefault(); skipWaiting = true; });
+            document.getElementById('piPrepCancel')?.addEventListener('click', (event) => {
+              event.preventDefault();
+              skipWaiting = true;
+              fetch(`${API}/ops/boundary-conditions/collect/${job.id}/cancel`, { method: 'POST' }).catch(() => {});
+            });
+            await sleep(3000);
+            if (skipWaiting) break;
+            const poll = await fetch(`${API}/ops/boundary-conditions/collect/${job.id}`);
+            if (!poll.ok) throw new Error(`Falha ao consultar a coleta (HTTP ${poll.status}).`);
+            job = await poll.json();
+          }
+          const counts = dayCounts(job);
+          collectionNote = skipWaiting
+            ? ' Coleta PI Vision em andamento; o relatório mostra só os dias já coletados.'
+            : ` PI Vision: ${counts.ok} dia(s) coletado(s)` + (counts.failed ? `, ${counts.failed} com falha (veja a seção Envelope operacional)` : '') + '.';
+        } else if (prep.busy) {
+          collectionNote = ` Já havia uma coleta PI Vision em andamento (${prep.message || ''}); o relatório mostra os dias já coletados.`;
+        }
+        openReport();
+        const done = `✓ Relatório mensal de ${month} ` + (win ? 'aberto em outra aba.' : `pronto: <a href="${reportUrl}" target="_blank" rel="noopener">abrir o relatório</a> (pop-up bloqueado pelo navegador).`);
+        setStatus(done + collectionNote);
+      } catch (err) {
+        if (win) win.close();
+        setStatus(`⚠ Não foi possível preparar o relatório mensal: ${err?.message || err} ` +
+          `<a href="${reportUrl}" target="_blank" rel="noopener">Abrir mesmo assim</a>.`);
+      } finally {
+        quickBtn.disabled = false;
+        quickBtn.textContent = originalLabel;
+      }
+    };
+  }
+
+  const btn = document.getElementById('btnRelatorioCompletoResumo');
+  if (!btn) return;
+  const reportUrl = (from, to) => `${API}/automacao/relatorio-base-unica?` + new URLSearchParams({ date_from: from, date_to: to }).toString();
+  btn.onclick = async () => {
+    if (btn.disabled) return;
+    const statusHost = document.getElementById('dataAutomationStatus');
+    const setStatus = (html) => { if (statusHost) statusHost.innerHTML = html; };
+    const month = document.getElementById('globalMonth')?.value || '';
     const m = /^(\d{4})-(\d{2})$/.exec(month);
+    let dateFrom = '';
+    let dateTo = '';
     if (m) {
-      const year = Number(m[1]);
-      const monthIdx = Number(m[2]) - 1;
-      const lastDay = new Date(year, monthIdx + 1, 0).getDate();
-      params.set('date_from', `${m[1]}-${m[2]}-01`);
-      params.set('date_to', `${m[1]}-${m[2]}-${String(lastDay).padStart(2, '0')}`);
+      const lastDay = new Date(Number(m[1]), Number(m[2]), 0).getDate();
+      dateFrom = `${m[1]}-${m[2]}-01`;
+      dateTo = `${m[1]}-${m[2]}-${String(lastDay).padStart(2, '0')}`;
     }
-    window.open('/api/automacao/relatorio-base-unica?' + params.toString(), '_blank');
+    // A aba é aberta já no clique: depois de um await o navegador bloquearia o pop-up.
+    const win = window.open('', '_blank');
+    if (win) {
+      win.document.write('<title>Relatório completo</title><p style="font:16px sans-serif;padding:24px">Gerando o relatório completo… pode levar alguns minutos.</p>');
+    }
+    btn.disabled = true;
+    const originalLabel = btn.textContent;
+    btn.textContent = '⏳ Gerando…';
+    try {
+      const availResp = await fetch(`${API}/automacao/relatorio-base-unica/disponibilidade?` + new URLSearchParams({ date_from: dateFrom, date_to: dateTo }).toString());
+      const avail = await availResp.json().catch(() => ({}));
+      if (!availResp.ok) throw new Error(avail.detail || `HTTP ${availResp.status}`);
+      if (!avail.days_in_range) {
+        if (win) win.close();
+        const lastMonth = avail.last_day ? avail.last_day.slice(0, 7) : '';
+        const fallback = lastMonth
+          ? ` <a href="${reportUrl(lastMonth + '-01', avail.last_day)}" target="_blank" rel="noopener">Abrir o último período disponível (${lastMonth}-01 a ${avail.last_day})</a>.`
+          : '';
+        setStatus(`⚠ Relatório completo: o consolidado ${avail.master || 'BASE_UNICA_TOTAL'} cobre ${avail.first_day || '?'} a ${avail.last_day || '?'} ` +
+          `(atualizado em ${avail.master_updated_at || '?'}) e não tem dias de ${month || 'este mês'}. Atualize-o pela automação Base_Única.${fallback}`);
+        return;
+      }
+      if (!win) {
+        setStatus(`Pop-up bloqueado pelo navegador. <a href="${reportUrl(dateFrom, dateTo)}" target="_blank" rel="noopener">Abrir o relatório do mês</a>.`);
+        return;
+      }
+      win.location.href = reportUrl(dateFrom, dateTo);
+      setStatus(`✓ Relatório completo de ${month || 'últimos dias'}: ${avail.days_in_range} dia(s) com dados.`);
+    } catch (err) {
+      if (win) win.close();
+      setStatus(`⚠ Não foi possível abrir o relatório completo: ${err?.message || err}`);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
+  };
+}
+
+function bindDataAutomationButton() {
+  if (window.__dataAutomationButtonBound) return;
+  window.__dataAutomationButtonBound = true;
+  const btn = document.getElementById('btnRunDataAutomationResumo');
+  const statusHost = document.getElementById('dataAutomationStatus');
+  if (!btn || !statusHost) return;
+  btn.onclick = async () => {
+    if (btn.disabled) return;
+    btn.disabled = true;
+    const originalLabel = btn.textContent;
+    const month = document.getElementById('globalMonth')?.value || '';
+    let emailSummary = '';
+    let folderSummary = '';
+    const startedAt = Date.now();
+    let phaseLabel = '1/2: buscando no e-mail e na rede';
+    const renderProgress = () => {
+      const elapsed = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+      const minutes = Math.floor(elapsed / 60);
+      const seconds = String(elapsed % 60).padStart(2, '0');
+      btn.textContent = `⏳ ${phaseLabel} (${minutes}:${seconds})`;
+    };
+    renderProgress();
+    const progressTimer = window.setInterval(renderProgress, 1000);
+    try {
+      // 1/2: e-mail (Outlook) -> organiza ZIPs -> importa PDFs MPFM/TXT separador
+      // encontrados na rede nos últimos dias.
+      statusHost.textContent = 'Buscando PDFs do MPFM e TXT do separador no e-mail, organizando na rede e importando dados novos. Esta etapa pode levar alguns minutos.';
+      const resp = await fetch(`${API}/metering-engineer/collect-daily-data`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ days: 3 })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+      if (data.ok !== true) {
+        const failedStages = [
+          ['e-mail', data.email_download],
+          ['ZIP', data.zip_processing],
+          ['importação', data.import_result],
+        ].filter(([, result]) => result?.ok !== true).map(([name]) => name);
+        throw new Error(`Coleta interrompida nas etapas: ${failedStages.join(', ') || 'relatórios'}. Verifique os logs antes de continuar.`);
+      }
+      const before = (data.status_before || {}).summary || {};
+      const after = (data.status_after || {}).summary || {};
+      const links = [];
+      if (data.report_files?.html) links.push(`<a href="/api/download/${encodeURIComponent(data.report_files.html)}" target="_blank">📄 Relatório HTML</a>`);
+      if (data.report_files?.xlsx) links.push(`<a href="/api/download/${encodeURIComponent(data.report_files.xlsx)}" target="_blank">📊 Relatório Excel</a>`);
+      emailSummary = `E-mail/rede: MPFM faltando ${before.mpfm_missing ?? '?'} → ${after.mpfm_missing ?? '?'} · ` +
+        `SEP faltando ${before.sep_missing ?? '?'} → ${after.sep_missing ?? '?'} · ` +
+        `${data.total_validated || 0} arquivo(s) validado(s).` +
+        (links.length ? ` ${links.join(' · ')}` : '');
+
+      // 2/2: pastas monitoradas (locais/rede configuradas em Config.) — cobre
+      // arquivos deixados manualmente fora do fluxo de e-mail.
+      phaseLabel = '2/2: verificando pastas monitoradas';
+      renderProgress();
+      statusHost.innerHTML = `✓ ${emailSummary}<br>Verificando pastas locais/rede monitoradas...`;
+      const repairResp = await fetch(`${API}/calendar-repair/run`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ month, run_monitor: true }),
+      });
+      const repairData = await repairResp.json().catch(() => ({}));
+      if (!repairResp.ok) throw new Error(repairData.detail || `HTTP ${repairResp.status}`);
+      if (repairData.ok !== true || (repairData.monitor_results || []).some(item => item.ok !== true)) {
+        throw new Error('A verificação das pastas monitoradas terminou com falha; consulte o log antes de considerar a automação concluída.');
+      }
+      const monitorProcessed = (repairData.monitor_results || []).reduce((acc, item) => acc + Number(item.processed || 0), 0);
+      const importProcessed = Number(repairData.import_result?.processed || 0);
+      folderSummary = `Pastas monitoradas: ${(repairData.monitor_results || []).length} pasta(s), ${monitorProcessed + importProcessed} arquivo(s) validado(s).` +
+        (repairData.monitor_message ? ` ${repairData.monitor_message}` : '');
+
+      statusHost.innerHTML = `✓ ${emailSummary}<br>✓ ${folderSummary}`;
+      await loadSummary(true);
+    } catch (err) {
+      const partial = emailSummary ? `✓ ${emailSummary}<br>` : '';
+      statusHost.innerHTML = `${partial}Erro na automação: ${err.message || err}`;
+    } finally {
+      window.clearInterval(progressTimer);
+      btn.disabled = false;
+      btn.textContent = originalLabel;
+    }
+  };
+}
+
+function bindPiVisionCollectionButton() {
+  if (window.__piVisionCollectionButtonBound) return;
+  window.__piVisionCollectionButtonBound = true;
+  const btn = document.getElementById('btnCollectPiVisionResumo');
+  const dayInput = document.getElementById('piVisionCollectionDay');
+  const statusHost = document.getElementById('piVisionCollectionStatus');
+  if (!btn || !dayInput || !statusHost) return;
+
+  const currentDay = typeof parseBrDateToIso === 'function'
+    ? parseBrDateToIso(dayInput.value || dayInput.dataset.isoValue || '')
+    : dayInput.value;
+  if (!currentDay) {
+    const today = new Date();
+    const todayIso = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`;
+    dayInput.dataset.isoValue = todayIso;
+    dayInput.value = todayIso;
+    if (typeof refreshDateInputDisplay === 'function') refreshDateInputDisplay(document);
+  }
+
+  btn.onclick = async () => {
+    if (btn.disabled) return;
+    const day = typeof parseBrDateToIso === 'function'
+      ? parseBrDateToIso(dayInput.value || dayInput.dataset.isoValue || '')
+      : dayInput.value;
+    if (!day) {
+      statusHost.textContent = 'Informe uma data operacional válida no formato dd/mm/aaaa.';
+      return;
+    }
+    dayInput.dataset.isoValue = day;
+
+    btn.disabled = true;
+    dayInput.disabled = true;
+    const originalLabel = btn.textContent;
+    btn.textContent = '⏳ Coletando PI Vision...';
+    statusHost.textContent = `Abrindo/consultando PI Vision para ${day}. A coleta pode levar alguns minutos; evite iniciar outra execução.`;
+    try {
+      const response = await fetch(`${API}/metering-engineer/collect-pi-vision`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ day }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.detail || `HTTP ${response.status}`);
+
+      const collection = result.result || {};
+      const database = collection.database || {};
+      if (result.partial) {
+        const missing = (collection.missing_meters || []).join(', ');
+        const failed = (collection.failed_meters || []).join(', ');
+        const fields = Object.entries(collection.missing_fields || {})
+          .map(([meter, names]) => `${meter}: ${(names || []).join(', ')}`)
+          .join(' | ');
+        statusHost.textContent =
+          `Coleta parcial de ${day}. Os dados disponíveis foram gravados` +
+          (missing ? `; medidores faltantes: ${missing}` : '') +
+          (failed ? `; com falha: ${failed}` : '') +
+          (fields ? `; campos do display sem valor: ${fields}` : '') +
+          (!missing && !failed && !fields ? '; sem detalhe do motivo' : '') +
+          `. Novas: ${database.inserted || 0}, atualizadas: ${database.updated || 0}, inalteradas: ${database.unchanged || 0}.`;
+        await loadSummary(true);
+        return;
+      }
+      if (result.ok !== true) {
+        const log = String(result.log || '').slice(-1200);
+        throw new Error([result.error, log].filter(Boolean).join('\n'));
+      }
+
+      const issues = Object.entries(collection.quality_issues || {})
+        .map(([meter, status]) => `${meter}: ${status}`)
+        .join(', ');
+      const variables = collection.variables || [];
+      statusHost.textContent =
+        `PI ${day} coletado e persistido. Linhas: ${collection.rows || 0}. ` +
+        `Novas: ${database.inserted || 0}, ` +
+        `atualizadas: ${database.updated || 0}, inalteradas: ${database.unchanged || 0}, ` +
+        `ignoradas: ${database.skipped || 0}. Medidores: ${(collection.meters || []).join(', ') || '—'}.` +
+        (variables.length ? ` Variáveis: ${variables.join(', ')}.` : '') +
+        (issues ? ` Alertas de qualidade: ${issues}.` : '');
+      await loadSummary(true);
+    } catch (error) {
+      statusHost.textContent = `Falha na coleta PI ${day}: ${error.message || error}. Confirme a autenticação no Edge de automação e tente novamente.`;
+    } finally {
+      btn.disabled = false;
+      dayInput.disabled = false;
+      btn.textContent = originalLabel;
+    }
   };
 }
 
@@ -610,16 +919,76 @@ window.repairCalendarNow = async () => {
   }
 };
 
+const SUMMARY_PI_ENVELOPE_COLUMNS = [
+  'Oil Rate t/h', 'Gas Rate t/h', 'Water Rate t/h',
+  'WLR', 'WVF', 'GVF', 'GOR', 'Velocity Mix',
+  'Pressure', 'Temperature', 'Density Mixture', 'dP Inlet', 'dP Outlet', 'Water Conductivity',
+];
+
+function summaryPiEnvelopeValue(value) {
+  if (value == null || value === '') return '—';
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return value.toLocaleString('pt-BR', { maximumFractionDigits: 4 });
+  }
+  return summaryEscapeHtml(value);
+}
+
+function summaryPiEnvelopeQuality(quality) {
+  const text = String(quality || 'Unknown');
+  const normalized = text.toLowerCase();
+  const css = normalized === 'good' ? 'ok'
+    : ['bad', 'error'].includes(normalized) ? 'err'
+      : 'warn';
+  return `<span class="badge ${css}">${summaryEscapeHtml(text)}</span>`;
+}
+
+function renderSummaryPiEnvelope(payload = {}) {
+  state.summaryPiEnvelope = payload;
+  const select = document.getElementById('summaryPiEnvelopeTag');
+  const head = document.getElementById('summaryPiEnvelopeHead');
+  const body = document.getElementById('summaryPiEnvelopeRows');
+  const meta = document.getElementById('summaryPiEnvelopeMeta');
+  if (!select || !head || !body || !meta) return;
+
+  const current = select.value;
+  const tags = payload.tags || [];
+  select.innerHTML = '<option value="">Todos os medidores</option>' +
+    tags.map(tag => `<option value="${summaryEscapeHtml(tag)}">${summaryEscapeHtml(tag)}</option>`).join('');
+  if (current && tags.includes(current)) select.value = current;
+
+  const renderRows = () => {
+    const selectedTag = select.value;
+    const rows = (payload.daily_rows || []).filter(row => !selectedTag || row.tag === selectedTag);
+    head.innerHTML = `<tr><th>Dia</th><th>Medidor</th><th>Qualidade</th>${SUMMARY_PI_ENVELOPE_COLUMNS.map(name => `<th>${summaryEscapeHtml(name)}</th>`).join('')}</tr>`;
+    body.innerHTML = rows.map(row => `
+      <tr>
+        <td class="mono">${fmtDate(row.day)}</td>
+        <td>${tagChip(row.tag)}</td>
+        <td>${summaryPiEnvelopeQuality(row.quality)}</td>
+        ${SUMMARY_PI_ENVELOPE_COLUMNS.map(name => {
+          const cell = row.values?.[name];
+          return `<td class="num" title="${summaryEscapeHtml(`${name} · ${cell?.quality || 'sem dado'}`)}">${summaryPiEnvelopeValue(cell?.display_value)}</td>`;
+        }).join('')}
+      </tr>
+    `).join('') || `<tr><td colspan="${SUMMARY_PI_ENVELOPE_COLUMNS.length + 3}" class="muted">Sem dados PI para o mês e medidor selecionados.</td></tr>`;
+    meta.textContent = `${rows.length} linha(s) diária(s) · ${payload.total_readings || 0} leitura(s) PI no mês.`;
+  };
+  select.onchange = renderRows;
+  renderRows();
+}
+
 async function loadSummary(silent = false) {
   if (!silent) setLoading('page-resumo', true);
   try {
   const month = document.getElementById('globalMonth')?.value || '';
-  const [d, alertsPayload] = await Promise.all([
+  const [d, alertsPayload, piEnvelopePayload] = await Promise.all([
     j(`${API}/ops/month-summary?month=${month}`).catch(() => ({})),
     j(`${API}/ops/mpfm-monitoring/daily-alerts?month=${month}`).catch(() => ({ days: [] })),
+    j(`${API}/ops/pi-envelope?month=${month}`).catch(() => ({ daily_rows: [], tags: [], total_readings: 0 })),
   ]);
   state.summaryMonthData = d;
   state.summaryDeviationAlerts = alertsPayload.days || [];
+  renderSummaryPiEnvelope(piEnvelopePayload);
   const p = d.production || {};
   const mesLabel = summaryMonthLabel(month || d.month);
   const conversion = d.conversion || {
@@ -743,6 +1112,8 @@ async function loadSummary(silent = false) {
   renderSummaryDayDetail();
   bindSummaryVisibilityControls();
   bindSummaryMonthReportButton();
+  bindDataAutomationButton();
+  bindPiVisionCollectionButton();
   summaryApplyVisibility();
   renderSummaryDailyChart();
 
@@ -1994,6 +2365,20 @@ function pocoRiserAvailabilityBadge(status = {}) {
   return `<span class="badge ${css}">${label}</span>`;
 }
 
+function pocoRiserDeviationTierIcon(tier) {
+  if (tier === 'protocol') return '🚨';
+  if (tier === 'urgent') return '⚠️';
+  if (tier === 'attention') return '🔶';
+  return '';
+}
+
+function pocoRiserDeviationTierTitle(tier, days) {
+  if (tier === 'protocol') return `${days} dia(s) consecutivos fora do limite — protocolo SGM-FM (10+ dias)`;
+  if (tier === 'urgent') return `${days} dia(s) consecutivos fora do limite — atenção (8-9 dias)`;
+  if (tier === 'attention') return `${days} dia(s) consecutivos fora do limite (5-7 dias)`;
+  return '';
+}
+
 function pocoRiserDeviationCell(row, key, isAlert) {
   const value = row?.[key];
   if (value == null || Number.isNaN(Number(value))) {
@@ -2001,7 +2386,13 @@ function pocoRiserDeviationCell(row, key, isAlert) {
       ? '<span class="badge warn">Sem métrica</span>'
       : '<span class="badge warn">Sem par</span>';
   }
-  return `<span${isAlert ? ' class="poco-riser-alert"' : ''}>${summaryPctLabel(value)}</span>`;
+  const tier = row?.deviation_tier || 'none';
+  const icon = pocoRiserDeviationTierIcon(tier);
+  const iconHtml = icon
+    ? `<span class="poco-riser-tier-icon" title="${summaryEscapeHtml(pocoRiserDeviationTierTitle(tier, row?.days_outside_limits))}">${icon}</span>`
+    : '';
+  const cls = isAlert ? 'poco-riser-alert' : 'poco-riser-ok';
+  return `<span class="${cls}">${summaryPctLabel(value)}</span>${iconHtml}`;
 }
 
 function pocoRiserChartState() {
@@ -2373,7 +2764,21 @@ function renderPocoRiserTable(payload) {
   const sourceLabel = payload.source_label || pocoRiserSourceLabel(payload.source_kind);
   const missingCount = rows.filter(row => !row.has_counterpart).length;
 
-  const mainRowsHtml = rows.map(row => `
+  // Tabela organizada por par Poço × Riser e, dentro de cada par, por dia
+  // (ordem já vem assim do backend). Insere uma linha de separação sempre
+  // que o par muda, para deixar o agrupamento visualmente claro quando
+  // "Todos" os pares estão sendo exibidos juntos.
+  const pocoRiserGroupHeaderHtml = (row, colspan) => `
+    <tr class="poco-riser-group-header"><td colspan="${colspan}">${summaryEscapeHtml(row.poco_label)} × ${summaryEscapeHtml(row.riser_label)}</td></tr>
+  `;
+  let lastMainPairKey = null;
+  const mainRowsHtml = rows.map(row => {
+    let groupHeader = '';
+    if (row.pair_key !== lastMainPairKey) {
+      groupHeader = pocoRiserGroupHeaderHtml(row, 17);
+      lastMainPairKey = row.pair_key;
+    }
+    return groupHeader + `
     <tr>
       <td>${fmtDate(row.day)}</td>
       <td>${summaryEscapeHtml(row.poco_label)}</td>
@@ -2393,9 +2798,17 @@ function renderPocoRiserTable(payload) {
       <td class="num">${pocoRiserDeviationCell(row, 'desvio_hc_pct', row.alerta_hc)}</td>
       <td class="num">${pocoRiserDeviationCell(row, 'desvio_total_pct', row.alerta_total)}</td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 
-  const referenceRowsHtml = rows.map(row => `
+  let lastRefPairKey = null;
+  const referenceRowsHtml = rows.map(row => {
+    let groupHeader = '';
+    if (row.pair_key !== lastRefPairKey) {
+      groupHeader = pocoRiserGroupHeaderHtml(row, 15);
+      lastRefPairKey = row.pair_key;
+    }
+    return groupHeader + `
     <tr>
       <td>${fmtDate(row.day)}</td>
       <td>${summaryEscapeHtml(row.poco_label)}</td>
@@ -2413,7 +2826,8 @@ function renderPocoRiserTable(payload) {
       <td class="num poco-riser-topside-cell">${numFmt(row.reference_20c?.riser?.water_vol20_m3)}</td>
       <td class="num poco-riser-topside-cell">${numFmt(row.reference_20c?.riser?.water_mass20_t)}</td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 
   wrap.innerHTML = `
     <table class="table poco-riser-table">
@@ -2639,3 +3053,22 @@ function resetPocoRiserCepZoom() {
 document.getElementById('pocoRiserCepZoomIn')?.addEventListener('click', () => adjustPocoRiserCepZoom(1.3));
 document.getElementById('pocoRiserCepZoomOut')?.addEventListener('click', () => adjustPocoRiserCepZoom(1 / 1.3));
 document.getElementById('pocoRiserCepZoomReset')?.addEventListener('click', resetPocoRiserCepZoom);
+
+// Zoom genérico (app.shared.js) para os demais gráficos do Resumo do Mês
+if (typeof createChartZoomBinding === 'function') {
+  createChartZoomBinding(() => _summaryDailyChart, { in: 'sumDailyChartZoomIn', out: 'sumDailyChartZoomOut', reset: 'sumDailyChartZoomReset' });
+  createChartZoomBinding(() => _desvioChart, { in: 'desvioChartZoomIn', out: 'desvioChartZoomOut', reset: 'desvioChartZoomReset' });
+}
+
+// Liga os botões do topo do Resumo assim que o DOM está pronto; antes só eram ligados
+// ao fim de loadSummary (dezenas de segundos), deixando os cliques sem efeito.
+(function bindSummaryToolbarEarly() {
+  const run = () => {
+    bindSummaryVisibilityControls();
+    bindSummaryMonthReportButton();
+    bindDataAutomationButton();
+    bindPiVisionCollectionButton();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+  else run();
+})();

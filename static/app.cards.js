@@ -367,6 +367,32 @@ async function runDeadlineExcelImport(dryRun) {
 }
 document.getElementById('btnPreviewDeadlineExcel')?.addEventListener('click', () => runDeadlineExcelImport(true));
 document.getElementById('btnImportDeadlineExcel')?.addEventListener('click', () => runDeadlineExcelImport(false));
+
+async function runDeadlineCalendarImport(dryRun) {
+  const pathEl = document.getElementById('deadlineCalendarPath');
+  const statusEl = document.getElementById('deadlineCalendarStatus');
+  if (!pathEl || !statusEl) return;
+  const path = pathEl.value.trim();
+  statusEl.textContent = dryRun ? 'Lendo prévia do calendário...' : 'Importando e atualizando prazos...';
+  try {
+    const res = await j(`${API}/deadlines/import-calendar`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({path: path || undefined, dry_run: dryRun}),
+    });
+    const categories = Object.entries(res.by_category || {}).map(([k, v]) => `${k}: ${v}`).join(' · ');
+    const action = dryRun ? 'Prévia' : `Importação concluída (${res.inserted || 0} novos, ${res.updated || 0} atualizados)`;
+    statusEl.textContent = `${action}. ${res.events_found || 0} evento(s) lido(s), ${res.items_built || 0} item(ns) mapeado(s). ${categories}`;
+    if (!dryRun) {
+      await loadDeadlines();
+      await loadDeadlinesSummary();
+    }
+  } catch (err) {
+    statusEl.textContent = `Falha na importação: ${err.message || err}`;
+  }
+}
+document.getElementById('btnPreviewDeadlineCalendar')?.addEventListener('click', () => runDeadlineCalendarImport(true));
+document.getElementById('btnImportDeadlineCalendar')?.addEventListener('click', () => runDeadlineCalendarImport(false));
 document.getElementById('dlStart').addEventListener('change', syncDeadlineDueDate);
 // blur covers the case where the user types a date manually (text mode) and tabs away
 document.getElementById('dlStart').addEventListener('blur', () => setTimeout(syncDeadlineDueDate, 0));

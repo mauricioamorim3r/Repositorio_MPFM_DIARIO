@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import math
 from datetime import datetime
 
 _SEP_CANONICAL_TAG_BY_PHASE: dict[str, str] = {
@@ -8,6 +9,15 @@ _SEP_CANONICAL_TAG_BY_PHASE: dict[str, str] = {
     "sep_agua": "20FT0251",
     "sep_gas":  "20FT0244",
 }
+_MPFM_BANKS = {"B03", "B05", "B08", "B10", "B13", "B15"}
+
+
+def _has_finite_metric(value) -> bool:
+    if isinstance(value, dict):
+        return any(_has_finite_metric(item) for item in value.values())
+    if isinstance(value, (list, tuple)):
+        return any(_has_finite_metric(item) for item in value)
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(float(value))
 
 
 def _parse_iso_date(value: str):
@@ -36,10 +46,12 @@ def validate_pdf_import_rule(record: dict, unit_code: str, report_type: str, met
     errors: list[str] = []
     meta = meta or {}
     tags = record.get("tags") or {}
-    if not str(unit_code or "").strip():
+    if str(unit_code or "").strip() not in _MPFM_BANKS:
         errors.append("Banco/unidade do PDF não identificado.")
     if not isinstance(tags, dict) or not tags:
         errors.append("PDF sem TAGs de medição reconhecidas.")
+    elif not any(_has_finite_metric((tag_data or {}).get("metrics")) for tag_data in tags.values() if isinstance(tag_data, dict)):
+        errors.append("PDF sem valores numéricos de medição reconhecidos.")
 
     date_from = str(record.get("date_from") or "").strip()
     if not _parse_iso_date(date_from):
@@ -59,7 +71,9 @@ def validate_pdf_import_rule(record: dict, unit_code: str, report_type: str, met
             errors.append("Data final da janela diária não encontrada no conteúdo do PDF.")
         elif parsed_date_from and parsed_date_to <= parsed_date_from:
             errors.append("Janela diária inválida: término menor ou igual ao início.")
-        if dt_start and dt_end:
+        if not dt_start or not dt_end:
+            errors.append("Horários inicial e final da janela diária não foram encontrados no conteúdo do PDF.")
+        else:
             if int((dt_end - dt_start).total_seconds()) != 86400:
                 errors.append("Janela diária inválida: o PDF deveria cobrir 24 horas.")
             if parsed_date_from and dt_start.date() != parsed_date_from.date():

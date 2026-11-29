@@ -1,0 +1,59 @@
+<!-- @dsCard group="Documentos" viewport="816x1056" name="Relatório técnico" subtitle="Página A4/Letter com cabeçalho, tabela e bloco de assinatura" -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Memorial de cálculo</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body{background:var(--nk-grey-200);padding:24px}
+  .page{width:816px;min-height:1056px;margin:0 auto;background:#fff;padding:64px 72px;box-sizing:border-box;font-size:12pt;line-height:1.55}
+  h1{font-family:var(--nk-font-display);font-size:26pt;font-weight:700;letter-spacing:-.02em;margin:0}
+  h2{font-family:var(--nk-font-display);font-size:14pt;font-weight:600;margin:32px 0 10px}
+  p{margin:0 0 12px;max-width:66ch}
+  table{width:100%;border-collapse:collapse;font-size:11pt;margin-top:8px}
+  th{text-align:left;font:var(--nk-type-label);letter-spacing:var(--nk-tracking-label);text-transform:uppercase;color:var(--nk-text-secondary);padding:8px 10px;border-bottom:2px solid var(--nk-navy-700)}
+  td{padding:9px 10px;border-bottom:1px solid var(--nk-border-subtle)}
+  td.n,th.n{text-align:right;font-family:var(--nk-font-mono);font-variant-numeric:tabular-nums}
+  .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:28px 0 0;padding-top:16px;border-top:1px solid var(--nk-border-default)}
+  .meta .eb{font:var(--nk-type-label);letter-spacing:var(--nk-tracking-label);text-transform:uppercase;color:var(--nk-text-muted)}
+  .meta .v{font-family:var(--nk-font-mono);font-size:11pt;margin-top:4px}
+  @media print{body{background:#fff;padding:0}.page{box-shadow:none;margin:0}@page{size:letter;margin:0}}
+</style></head>
+<body><div class="page">
+  <header style="display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--nk-navy-700);padding-bottom:16px">
+    <img src="../assets/logo.png" alt="Logo" style="height:32px;width:auto;display:block">
+    <span style="font-family:var(--nk-font-mono);font-size:10pt;color:var(--nk-text-muted)">MC-2026-Q3-014</span>
+  </header>
+
+  <div style="font:var(--nk-type-label);letter-spacing:var(--nk-tracking-label);text-transform:uppercase;color:var(--nk-red-600);margin-top:40px">Memorial de cálculo</div>
+  <h1 style="margin-top:10px">Reconciliação de volumes<br>3.º trimestre de 2026</h1>
+
+  <div class="meta">
+    <div><div class="eb">Período</div><div class="v">01/07 – 30/09</div></div>
+    <div><div class="eb">Ativos</div><div class="v">Norte, Sul</div></div>
+    <div><div class="eb">Pontos fiscais</div><div class="v">34</div></div>
+    <div><div class="eb">Revisão</div><div class="v">02</div></div>
+  </div>
+
+  <h2>1. Objetivo</h2>
+  <p>Documentar o cálculo de reconciliação dos volumes medidos e apropriados no período, os fatores de ajuste aplicados por campo e as condições que restringiram o uso de pontos de medição específicos.</p>
+
+  <h2>2. Resultado consolidado</h2>
+  <table>
+    <thead><tr><th>Campo</th><th class="n">Medido (m³)</th><th class="n">Fator</th><th class="n">Alocado (m³)</th><th class="n">Δ (%)</th></tr></thead>
+    <tbody>
+      <tr><td>Campo Norte</td><td class="n">214 880</td><td class="n">0,9982</td><td class="n">214 493</td><td class="n">-0,18</td></tr>
+      <tr><td>Campo Sul</td><td class="n">186 210</td><td class="n">0,9979</td><td class="n">185 819</td><td class="n">-0,21</td></tr>
+      <tr><td>Campo Leste</td><td class="n">108 460</td><td class="n">0,9985</td><td class="n">108 297</td><td class="n">-0,15</td></tr>
+      <tr><td>Campo Oeste</td><td class="n">52 790</td><td class="n">0,9976</td><td class="n">52 649</td><td class="n">-0,27</td></tr>
+      <tr><td style="font-weight:600">Total</td><td class="n" style="font-weight:600">562 340</td><td class="n">—</td><td class="n" style="font-weight:600">561 258</td><td class="n" style="font-weight:600">-0,19</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Restrições e observações</h2>
+  <p>O medidor multifásico MPFM-31 operou com fração de água acima do limite declarado em certificado (78,4% contra 70,0%) entre 12 e 30 de setembro. No período, a apropriação do poço 7-RJS-441 usou o último teste de poço válido, realizado em 11 de setembro.</p>
+  <p>O laudo de BSW da amostra de 28 de setembro do Campo Oeste permanece pendente na data de emissão. O valor adotado é o da amostra anterior, de 21 de setembro.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:64px;padding-top:56px">
+    <div style="border-top:1px solid var(--nk-text-primary);padding-top:8px;font-size:10pt;color:var(--nk-text-secondary)">Elaboração · Engenharia de Medição</div>
+    <div style="border-top:1px solid var(--nk-text-primary);padding-top:8px;font-size:10pt;color:var(--nk-text-secondary)">Aprovação · Gerência de Produção</div>
+  </div>
+</div></body></html>

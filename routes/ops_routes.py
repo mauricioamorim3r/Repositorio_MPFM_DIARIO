@@ -7,6 +7,7 @@ import time
 from pathlib import Path, PurePosixPath
 import re
 import shutil
+import sqlite3
 import tempfile
 import zipfile
 
@@ -15,8 +16,11 @@ from routes.date_utils import normalize_date_input, normalize_date_range, normal
 from services.ops import build_dashboard_months
 from cache_manager import cached, _cache
 from services.ops.monitoring_service import (
+    ATTENTION_TRIGGER_DAYS,
+    CONSECUTIVE_WARNING_DAYS,
     HC_LIMIT_PCT,
     MONITORING_BOOL_FIELDS,
+    PROTOCOL_TRIGGER_DAYS,
     TOTAL_LIMIT_PCT,
     delete_monitoring_annotation,
     invalidate_months_cache,
@@ -25,6 +29,7 @@ from services.ops.monitoring_service import (
     normalize_meter_type,
     upsert_monitoring_annotation,
 )
+from services.ops.pi_envelope_service import list_pi_envelope_readings
 
 
 def register_ops_routes(app, ctx: dict) -> None:
@@ -183,6 +188,8 @@ def register_ops_routes(app, ctx: dict) -> None:
                 return work_dir / name
             if re.fullmatch(r"state_\d{4}_\d{2}\.json", name):
                 return work_dir / name
+            if name == "backup_manifest.json":
+                return work_dir / name
             return None
         if len(parts) == 2 and parts[0] == "outputs" and parts[1].lower().endswith(".xlsx"):
             return output_dir / parts[1]
@@ -216,20 +223,39 @@ def register_ops_routes(app, ctx: dict) -> None:
 
     def _restore_backup_zip(zip_path: Path):
         inspected = _inspect_backup_zip(zip_path)
-        safety_backup = build_backup_zip()
-        restart_local_data(keep_backup_zip=True)
         restored = []
-        with zipfile.ZipFile(zip_path, "r") as zf:
-            for item in inspected["allowed"]:
+        with tempfile.TemporaryDirectory(prefix="mpfm_restore_validate_") as stage_dir_raw:
+            stage_dir = Path(stage_dir_raw)
+            staged = []
+            with zipfile.ZipFile(zip_path, "r") as zf:
+                for idx, item in enumerate(inspected["allowed"]):
+                    staged_path = stage_dir / f"{idx:04d}_{Path(item['name']).name}"
+                    with zf.open(item["name"], "r") as src, open(staged_path, "wb") as dst:
+                        shutil.copyfileobj(src, dst)
+                    staged.append((item, staged_path))
+            staged_db = next(path for item, path in staged if item["name"] == Path(db_path).name)
+            try:
+                validation_conn = sqlite3.connect(f"file:{staged_db.as_posix()}?mode=ro", uri=True)
+                check = validation_conn.execute("PRAGMA quick_check").fetchone()
+                required = validation_conn.execute(
+                    "SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name IN ('processing_runs','measurements_curated')"
+                ).fetchone()[0]
+                validation_conn.close()
+            except Exception as exc:
+                raise HTTPException(status_code=400, detail=f"Banco do backup inválido: {exc}") from exc
+            if not check or check[0] != "ok" or required != 2:
+                raise HTTPException(status_code=400, detail=f"Banco do backup não passou na validação: quick_check={check}, schema={required}/2")
+
+            safety_backup = build_backup_zip()
+            restart_local_data(keep_backup_zip=True)
+            for item, staged_path in staged:
+                if item["name"] == "backup_manifest.json":
+                    continue
                 target = Path(item["target"])
                 target.parent.mkdir(parents=True, exist_ok=True)
-                if target.exists():
-                    if target.is_file():
-                        target.unlink()
-                    else:
-                        shutil.rmtree(target)
-                with zf.open(item["name"], "r") as src, open(target, "wb") as dst:
-                    shutil.copyfileobj(src, dst)
+                temp_target = target.with_suffix(target.suffix + ".restore-tmp")
+                shutil.copy2(staged_path, temp_target)
+                temp_target.replace(target)
                 restored.append(str(target))
         init_db()
         return {
@@ -1945,7 +1971,32 @@ def register_ops_routes(app, ctx: dict) -> None:
                     "alerta_total": desvio_total is not None and abs(desvio_total) > limits["total_pct"],
                 })
 
-        result_rows.sort(key=lambda item: (item["day"], item["pair_key"]))
+        # `result_rows` foi construído acima em ordem "por par, depois por dia"
+        # (loop externo em CHART_FOCUS_PAIRS, loop interno em `days` ascendente).
+        # A sequência de dias consecutivos fora do limite é calculada aqui,
+        # nessa mesma ordem, antes de qualquer reordenação — mesma regra de
+        # negócio (5/8/10 dias) usada no Monitoramento MPFM (SGM-FM).
+        streak_state: dict[str, tuple[int, object]] = {}
+        for item in result_rows:
+            is_outside = bool(item["alerta_hc"] or item["alerta_total"])
+            prev_count, prev_date = streak_state.get(item["pair_key"], (0, None))
+            current_date = datetime.strptime(item["day"], "%Y-%m-%d").date()
+            is_consecutive_calendar_day = prev_date is not None and current_date == prev_date + timedelta(days=1)
+            count = (prev_count + 1 if is_consecutive_calendar_day else 1) if is_outside else 0
+            streak_state[item["pair_key"]] = (count, current_date)
+            item["days_outside_limits"] = count
+            if count >= PROTOCOL_TRIGGER_DAYS:
+                item["deviation_tier"] = "protocol"
+            elif count >= CONSECUTIVE_WARNING_DAYS:
+                item["deviation_tier"] = "urgent"
+            elif count >= ATTENTION_TRIGGER_DAYS:
+                item["deviation_tier"] = "attention"
+            else:
+                item["deviation_tier"] = "none"
+
+        # Organização solicitada: agrupado por par Poço × Riser e, dentro de
+        # cada par, por dia — a ordem em que `result_rows` já foi construído.
+        # (Antes ordenava por dia primeiro, intercalando os 3 pares.)
         return {
             "date_from": date_from,
             "date_to": date_to,
@@ -2218,6 +2269,121 @@ def register_ops_routes(app, ctx: dict) -> None:
             load_cadastro_fn=load_cadastro,
             normalize_tag_name=normalize_tag_name,
         )
+
+    @app.get("/api/ops/pi-envelope")
+    def api_ops_pi_envelope(
+        month: str = "",
+        tag: str = "",
+        quality: str = "",
+    ):
+        conn = db_conn()
+        try:
+            return list_pi_envelope_readings(
+                conn,
+                month=month,
+                tag=tag,
+                quality=quality,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        finally:
+            conn.close()
+
+    @app.get("/api/ops/boundary-conditions/points")
+    def api_ops_boundary_points():
+        from services.ops import boundary_conditions_service as bcs
+
+        conn = db_conn()
+        try:
+            latest = conn.execute(
+                "SELECT MAX(day_ref) FROM measurements_active WHERE row_kind='hourly' AND bank<>'' AND bank<>'SEP'"
+            ).fetchone()[0] or ""
+        finally:
+            conn.close()
+        return {
+            "points": bcs.list_points(),
+            "latest_day": latest,
+            "max_report_days": bcs.MAX_REPORT_DAYS,
+            "max_collection_days": bcs.MAX_COLLECTION_DAYS,
+        }
+
+    @app.get("/api/ops/boundary-conditions")
+    def api_ops_boundary_conditions(date_from: str = "", date_to: str = "", tag: str = ""):
+        from services.ops import boundary_conditions_service as bcs
+
+        conn = db_conn()
+        try:
+            return bcs.build_boundary_conditions(conn, date_from, date_to, [tag] if tag else None)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        finally:
+            conn.close()
+
+    @app.get("/api/ops/boundary-conditions/export")
+    def api_ops_boundary_conditions_export(date_from: str = "", date_to: str = "", tag: str = "", format: str = "xlsx"):
+        from fastapi.responses import Response
+        from services.ops import boundary_conditions_service as bcs
+
+        fmt = str(format or "xlsx").strip().lower()
+        if fmt not in {"xlsx", "csv"}:
+            raise HTTPException(status_code=400, detail="Formato inválido. Use xlsx ou csv.")
+        conn = db_conn()
+        try:
+            report = bcs.build_boundary_conditions(conn, date_from, date_to, [tag] if tag else None)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        finally:
+            conn.close()
+        if fmt == "csv":
+            content, media = bcs.export_csv(report), "text/csv; charset=utf-8"
+        else:
+            content, media = bcs.export_xlsx(report), "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        return Response(
+            content=content,
+            media_type=media,
+            headers={"Content-Disposition": f'attachment; filename="{bcs.export_filename(report, fmt)}"'},
+        )
+
+    @app.post("/api/ops/boundary-conditions/collect")
+    def api_ops_boundary_conditions_collect(body: dict | None = None):
+        from services.ops import boundary_conditions_service as bcs
+
+        body = body or {}
+        try:
+            return bcs.start_collection_job(
+                str(body.get("date_from") or ""),
+                str(body.get("date_to") or ""),
+                force=bool(body.get("force")),
+                conn_factory=db_conn,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        except RuntimeError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @app.get("/api/ops/boundary-conditions/collect")
+    def api_ops_boundary_conditions_collect_latest():
+        from services.ops import boundary_conditions_service as bcs
+
+        return {"job": bcs.get_collection_job()}
+
+    @app.get("/api/ops/boundary-conditions/collect/{job_id}")
+    def api_ops_boundary_conditions_collect_status(job_id: str):
+        from services.ops import boundary_conditions_service as bcs
+
+        job = bcs.get_collection_job(job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail="Coleta não encontrada.")
+        return job
+
+    @app.post("/api/ops/boundary-conditions/collect/{job_id}/cancel")
+    def api_ops_boundary_conditions_collect_cancel(job_id: str):
+        from services.ops import boundary_conditions_service as bcs
+
+        job = bcs.cancel_collection_job(job_id)
+        if not job:
+            raise HTTPException(status_code=404, detail="Coleta não encontrada.")
+        return job
 
     @app.get("/api/ops/mpfm-monitoring/daily-alerts")
     def api_ops_mpfm_monitoring_daily_alerts(month: str = ""):

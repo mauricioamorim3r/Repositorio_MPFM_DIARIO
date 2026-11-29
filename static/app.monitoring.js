@@ -177,6 +177,71 @@ function monitoringFocusTable(rows, label) {
   `;
 }
 
+function monitoringFocusDeviationStatusCell(row) {
+  if (!row.limit_status) return '—';
+  const kind = row.limit_status === 'Fora do limite' ? 'error' : row.limit_status === 'Dentro do limite' ? 'ok' : 'attention';
+  const sublabel = row.status_label && row.status_label !== row.limit_status
+    ? `<span class="muted" style="display:block;font-size:11px;margin-top:4px">${monitoringEscape(row.status_label)}</span>`
+    : '';
+  return `${badge(kind)}${sublabel}`;
+}
+
+function monitoringFocusDeviationRows(subseaRows, topsideRows) {
+  const byDate = new Map();
+  [...(subseaRows || []), ...(topsideRows || [])].forEach((row) => {
+    if (!row?.production_date) return;
+    if (row.hc_deviation_pct == null && row.total_deviation_pct == null && !row.limit_status) return;
+    if (byDate.has(row.production_date)) return;
+    byDate.set(row.production_date, {
+      production_date: row.production_date,
+      hc_deviation_pct: row.hc_deviation_pct,
+      total_deviation_pct: row.total_deviation_pct,
+      limit_status: row.limit_status,
+      status_label: row.status_label,
+    });
+  });
+  return Array.from(byDate.values()).sort((a, b) => String(a.production_date).localeCompare(String(b.production_date)));
+}
+
+function monitoringFocusDeviationTable(subseaRows, topsideRows, limits = { hc_pct: 10, total_pct: 7 }) {
+  const deviationRows = monitoringFocusDeviationRows(subseaRows, topsideRows);
+  if (!deviationRows.length) {
+    return `
+      <div class="monitoring-focus-panel monitoring-focus-panel--full">
+        <div class="monitoring-focus-panel__title">Desvios diários · HC e Total</div>
+        <div class="soft-empty monitoring-focus-empty">Sem dias pareados no recorte atual.</div>
+      </div>
+    `;
+  }
+  return `
+    <div class="monitoring-focus-panel monitoring-focus-panel--full">
+      <div class="monitoring-focus-panel__title">Desvios diários · HC e Total</div>
+      <div class="monitoring-focus-tablewrap" role="region" aria-label="Desvios diários HC e Total">
+        <table class="table monitoring-focus-table monitoring-focus-deviation-table">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Desvio HC (%)</th>
+              <th>Desvio Total (%)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${deviationRows.map(row => `
+              <tr class="${monitoringLimitClass(row)}">
+                <td class="mono">${fmtDate(row.production_date)}</td>
+                <td class="num">${monitoringDeviationCell(row.hc_deviation_pct, limits.hc_pct || 10)}</td>
+                <td class="num">${monitoringDeviationCell(row.total_deviation_pct, limits.total_pct || 7)}</td>
+                <td>${monitoringFocusDeviationStatusCell(row)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
 function renderMonitoringFocusPairs(rows = [], limits = { hc_pct: 10, total_pct: 7 }, monthlyPairs = []) {
   const host = document.getElementById('monitoringFocusPairs');
   if (!host) return;
@@ -217,6 +282,7 @@ function renderMonitoringFocusPairs(rows = [], limits = { hc_pct: 10, total_pct:
           </div>
         </div>
         <div class="monitoring-focus-card__body">
+          ${monitoringFocusDeviationTable(subseaRows, topsideRows, limits)}
           ${monitoringFocusTable(subseaRows, def.subseaLabel)}
           ${monitoringFocusTable(topsideRows, def.topsideLabel)}
         </div>

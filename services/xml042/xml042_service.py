@@ -13,7 +13,10 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
 DEFAULT_XML042_CNPJ8 = "04028583"
 DEFAULT_AUTHOR = "local-user"
-DEFAULT_XML042_DEST_DIR = r"C:\Users\MAUAM\OneDrive - Equinor\DPB FPSO Bacalhau - Metering - 02 MULTIPHASE MANAGEMENT SYSTEM\3. Registros de Operação SGM Multifasico\3.7 Registros XML 042"
+DEFAULT_XML042_DEST_DIR = str(
+    Path.home() / "OneDrive - Equinor" / "DPB FPSO Bacalhau - Metering - 02 MULTIPHASE MANAGEMENT SYSTEM"
+    / "3. Registros de Operação SGM Multifasico" / "3.7 Registros XML 042"
+)
 
 
 def _norm_tag(normalize_tag_name, value: str) -> str:

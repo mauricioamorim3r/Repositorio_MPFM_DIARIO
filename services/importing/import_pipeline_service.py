@@ -79,8 +79,8 @@ def prepare_ingestion_batches(
 
     def _pdf_report_meta(record: dict, unit_code: str, report_type: str) -> dict:
         if report_type == "daily":
-            report_start = f"{record.get('date_from', '')} 00:00:00" if record.get("date_from") else ""
-            report_end = f"{record.get('date_to', '')} 00:00:00" if record.get("date_to") else ""
+            report_start = str(record.get("dt_from") or "").strip()
+            report_end = str(record.get("dt_to") or "").strip()
         else:
             report_start = str(record.get("dt_from") or "").strip()
             report_end = str(record.get("dt_to") or "").strip()
@@ -196,6 +196,8 @@ def prepare_ingestion_batches(
             overwrite_existing = bool(existing and ((existing.get("file_hash") or "") != (file_hash or "") or force_overwrite))
             info["_overwrite_existing"] = overwrite_existing
             info["_previous_import_id"] = existing.get("id") if existing else None
+            info["_source_file_raw_id"] = raw_file_id
+            info["_source_filename"] = name
             txt_files.append((path, name, file_type, unit, meter_id, location, content_date, file_hash, dict(info)))
             log_parsing_event_fn(run_id, raw_file_id, "classify_input", "classify_txt", "ok", info)
             if overwrite_existing:
@@ -264,6 +266,7 @@ def prepare_ingestion_batches(
                     )
                     log.append(f"ℹ️  {name}  →  PDF identico ja importado - parse ignorado")
                     continue
+                seen_file_hashes[file_hash] = name
             try:
                 record = parse_pdf_fn(str(path), report_type)
                 unit_code = resolve_bank_from_record(record, unit)
@@ -393,11 +396,11 @@ def prepare_ingestion_batches(
                     continue
                 if meta["identity_key"]:
                     seen_identity_hashes[meta["identity_key"]] = file_hash or ""
-                if file_hash and not force_overwrite:
-                    seen_file_hashes[file_hash] = name
                 overwrite_existing = bool(existing and ((existing.get("file_hash") or "") != (file_hash or "") or force_overwrite))
                 record["_overwrite_existing"] = overwrite_existing
                 record["_previous_import_id"] = existing.get("id") if existing else None
+                record["_source_file_raw_id"] = raw_file_id
+                record["_source_filename"] = name
                 parsed_pdfs.append((record, unit_code, report_type, name, date_from))
                 log_file_fn(
                     run_id,
@@ -427,7 +430,7 @@ def prepare_ingestion_batches(
                 )
                 tags = list((record.get("tags") or {}).keys())
                 if report_type == "daily":
-                    cadastro = build_cadastro_index_fn()
+                    cadastro = build_cadastro_index_fn(date_from)
                     expected = cadastro["expected_tags"].get(unit_code, set())
                     normalized_tags = {_normalize_tag_name(tag) for tag in tags if _normalize_tag_name(tag)}
                     unknown = [tag for tag in sorted(normalized_tags - expected) if tag]

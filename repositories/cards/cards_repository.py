@@ -23,7 +23,7 @@ class CardsRepository:
     def get_latest_daily_day(self) -> str:
         conn = self._db_conn()
         cur = conn.cursor()
-        value = cur.execute("SELECT MAX(day_ref) FROM measurements_curated WHERE row_kind='daily'").fetchone()[0] or ""
+        value = cur.execute("SELECT MAX(day_ref) FROM measurements_active WHERE row_kind='daily'").fetchone()[0] or ""
         conn.close()
         return value
 
@@ -110,7 +110,7 @@ class CardsRepository:
         """
         conn = self._db_conn()
         params = [date_from, date_to]
-        sql = "SELECT day_ref, bank, loop, tipo, tag, instrument, metric_name, metric_value FROM measurements_curated WHERE row_kind='daily' AND day_ref BETWEEN ? AND ?"
+        sql = "SELECT day_ref, bank, loop, tipo, tag, instrument, metric_name, metric_value FROM measurements_active WHERE row_kind='daily' AND day_ref BETWEEN ? AND ?"
         if bank:
             sql += " AND bank=?"
             params.append(bank)
@@ -135,7 +135,7 @@ class CardsRepository:
         """
         conn = self._db_conn()
         params = [date_from, date_to]
-        sql = "SELECT day_ref, bank, tag, metric_name, metric_value FROM measurements_curated WHERE row_kind='recon' AND day_ref BETWEEN ? AND ?"
+        sql = "SELECT day_ref, bank, tag, metric_name, metric_value FROM measurements_active WHERE row_kind='recon' AND day_ref BETWEEN ? AND ?"
         if bank:
             sql += " AND bank=?"
             params.append(bank)
@@ -159,7 +159,7 @@ class CardsRepository:
         """
         conn = self._db_conn()
         params = [date_from, date_to]
-        sql = "SELECT day_ref, bank, tag, metric_name, metric_value FROM measurements_curated WHERE row_kind='sep' AND bank='SEP' AND COALESCE(is_official,1)=1 AND day_ref BETWEEN ? AND ?"
+        sql = "SELECT day_ref, bank, tag, metric_name, metric_value FROM measurements_active WHERE row_kind='sep' AND bank='SEP' AND COALESCE(is_official,1)=1 AND day_ref BETWEEN ? AND ?"
 
         # Adiciona paginação se solicitado
         if limit is not None:

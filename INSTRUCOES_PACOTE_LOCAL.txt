@@ -1,0 +1,12 @@
+MPFM MANAGER - HOMOLOGACAO LOCAL
+
+1. Extraia todo o ZIP para uma pasta local, fora de uma pasta sincronizada.
+2. Tenha Python 3.11 ou superior instalado.
+3. Execute iniciar_simples.bat e aguarde a verificacao das dependencias.
+4. A aplicacao abre em http://127.0.0.1:8765, sem login adicional neste modo local.
+5. Na tela Upload/Importacao, selecione os PDFs e TXTs da maquina e confira o resultado
+   da carga antes de iniciar a homologacao entre telas e relatorios.
+
+O pacote contem uma copia consistente do banco MPFM existente e do cadastro vigente.
+Os arquivos de origem PDF/TXT nao estao incluidos; selecione-os na maquina de destino.
+O modo local atende somente esta maquina. Nao use iniciar_rede.bat para este teste.
